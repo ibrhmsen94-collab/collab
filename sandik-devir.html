@@ -123,7 +123,7 @@ de:{title:'Kistensturz',tag:'Feuere die Kanone ab und räume den Sockel.',play:'
   last:'Mit der letzten Kugel geschafft.',next:'Nächstes Level',loseT:'Keine Kugeln mehr',lose:'Noch {n} Teile auf dem Sockel.',retry:'Nochmal',nogl:'3D-Grafik konnte auf diesem Gerät nicht starten.'}
 };
 const LANGS=['tr','en','de'], DIFFS=['easy','normal','hard'], GFX=['high','low'];
-const DIFF={easy:{balls:1.6,mass:5,pts:1,heavy:.1},normal:{balls:1.15,mass:4,pts:1.5,heavy:.14},hard:{balls:.85,mass:3.5,pts:2,heavy:.2}};
+const DIFF={easy:{balls:1.07,mass:5,pts:1,heavy:.1},normal:{balls:.77,mass:4,pts:1.5,heavy:.14},hard:{balls:.57,mass:3.5,pts:2,heavy:.2}};
 
 /* ---------- settings (validated on load) ---------- */
 const LS='sandikdevir.v2';
@@ -287,11 +287,23 @@ function start(saved){
 
   /* physics */
   const G=22, world=new CANNON.World({gravity:new CANNON.Vec3(0,-G,0)});
-  world.broadphase=new CANNON.SAPBroadphase(world); world.allowSleep=true; world.solver.iterations=14;
+  world.broadphase=new CANNON.SAPBroadphase(world); world.allowSleep=true; world.solver.iterations=10;
   world.defaultContactMaterial.friction=.5; world.defaultContactMaterial.restitution=.05;
   const gb=new CANNON.Body({mass:0,shape:new CANNON.Plane()}); gb.quaternion.setFromEuler(-Math.PI/2,0,0); world.addBody(gb);
   const ballShape=new CANNON.Sphere(.38), shapeCache=new Map();
   const boxShape=(w,h,d)=>{const k=w+'|'+h+'|'+d; if(!shapeCache.has(k)) shapeCache.set(k,new CANNON.Box(new CANNON.Vec3(w/2,h/2,d/2))); return shapeCache.get(k);};
+
+  /* fixed 120 Hz steps plus a swept ray per ball, so fast balls cannot pass through a crate between steps */
+  const H=1/120, rayRes=new CANNON.RaycastResult(), rFrom=new CANNON.Vec3(), rTo=new CANNON.Vec3(), rOpt={collisionFilterMask:1,skipBackfaces:true};
+  let acc=0;
+  function sweep(){
+    for(const s of shots){
+      const b=s.body, v=b.velocity, sp=v.length(); if(sp<10) continue;
+      const reach=sp*H+.38; rFrom.copy(b.position); rTo.set(b.position.x+v.x/sp*reach,b.position.y+v.y/sp*reach,b.position.z+v.z/sp*reach);
+      rayRes.reset(); world.raycastClosest(rFrom,rTo,rOpt,rayRes);
+      if(rayRes.hasHit&&rayRes.distance>.38){ const m=(rayRes.distance-.36)/sp; b.position.x+=v.x*m; b.position.y+=v.y*m; b.position.z+=v.z*m; }
+    }
+  }
 
   /* plinth */
   const TOP=2, slabMat=new THREE.MeshStandardMaterial({color:0xfbe9d2,roughness:.6}), pillarMat=new THREE.MeshStandardMaterial({color:0xe7c9a3,roughness:.7});
@@ -321,7 +333,7 @@ function start(saved){
   function resize(){
     const w=stage.clientWidth||1, h=stage.clientHeight||1;
     renderer.setSize(w,h,false); camera.aspect=w/h;
-    const t=Math.tan(FOV*Math.PI/360), dist=Math.max((fitX+.9)/(t*camera.aspect),(fitH/2+3.6)/t,11.5);
+    const t=Math.tan(FOV*Math.PI/360), fit=Math.max((fitX+.9)/(t*camera.aspect),(fitH/2+3.6)/t,11.5), dist=CDEPTH+1.5*(fit-CDEPTH);
     const cy=TOP+fitH/2-.2*dist*t;
     camBase.set(0,cy+1.3,dist); camera.position.copy(camBase); camera.lookAt(0,cy,0); camera.updateProjectionMatrix();
     rig.position.set(0,-CDEPTH*t*.8,-CDEPTH);
@@ -465,9 +477,9 @@ function start(saved){
     if(hit) target.copy(hit.point); else if(!ray.ray.intersectPlane(plane,target)) return;
     aimAt.copy(target); gun.position.set(0,0,0); gun.lookAt(aimAt); gun.updateWorldMatrix(true,false);
     muzzle.set(0,0,1.75).applyMatrix4(gun.matrixWorld);
-    const dir=target.clone().sub(muzzle), d=dir.length(), V=40, t=d/V; dir.multiplyScalar(V/d); dir.y+=.5*G*t;
+    const dir=target.clone().sub(muzzle), d=dir.length(), V=48, t=d/V; dir.multiplyScalar(V/d); dir.y+=.5*G*t;
     const body=new CANNON.Body({mass:DIFF[S.diff].mass,shape:ballShape}); body.position.set(muzzle.x,muzzle.y,muzzle.z);
-    body.velocity.set(dir.x,dir.y,dir.z); body.allowSleep=false; world.addBody(body);
+    body.velocity.set(dir.x,dir.y,dir.z); body.allowSleep=false; body.collisionFilterGroup=2; world.addBody(body);
     const mesh=new THREE.Mesh(ballGeo,ballMat); mesh.castShadow=true; mesh.position.copy(muzzle); scene.add(mesh);
     shots.push({body,mesh,t:0});
     balls--; shotsFired++; recoil=.55; shake=Math.max(shake,.12); lastFireT=clock; muzzleFx.material.opacity=1; hud();
@@ -517,7 +529,7 @@ function start(saved){
     if(document.hidden) return;
     const live=!paused;
     if(live){
-      clock+=dt; world.step(1/60,dt,3);
+      clock+=dt; acc+=dt; let n=0; while(acc>=H&&n<8){ sweep(); world.step(H); acc-=H; n++; } if(n===8) acc=0;
       while(boomQ.length) explode(boomQ.pop());
       if(hitQ){ if(clock-lastHitT>.045){ lastHitT=clock; const v=clamp(hitQ.v/22,.12,1), c=hitQ.c;
           if(c.t===1) A.stone(v); else if(c.t===3) A.plank(v); else A.wood(v);
