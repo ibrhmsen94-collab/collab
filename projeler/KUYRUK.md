@@ -31,6 +31,16 @@ Yeni proje eklemek için aşağıdaki şablonu kopyala. Ajan `BEKLIYOR` olanlar�
 - Teknoloji: HyperFrames (HTML→video) + Node
 - Bitti sayılır: o günün iki videosu + PAYLASIM.md commit/push edilmiş, kullanıcıya bildirilmiş.
 
+## uyku-takibi
+- Durum: DEVAM (denetim bulguları uygulanıyor)
+- Amaç: Ek cihaz gerektirmeyen, gizlilik öncelikli uyku takibi ve akıllı alarm (iOS + Android + web/PWA).
+- Gereksinimler:
+  - Telefon sensörleri (ivmeölçer, isteğe bağlı mikrofon seviyesi) veya sensörsüz pasif tahminle uyku algılama.
+  - Hedef uyku dolunca hafif uykuda uyandırma; yatış hatırlatması, alarm, sabah özeti bildirimleri.
+  - İzinler, güvenlik (veri yalnızca cihazda), Apple tarzı arayüz; popüler uygulamalar araştırılır (`projeler/uyku-takibi/ARASTIRMA.md`).
+- Teknoloji: Expo (React Native) + TypeScript
+- Bitti sayılır: testler geçer, web önizlemede uçtan uca akış çalışır, RAPOR.md yazılmıştır.
+
 ## ai-para-takip
 - Durum: DEVAM (zamanlanmış görevlerle sürekli)
 - Amaç: Yapay zekâ ile para kazanma fırsatlarını takip edip haftalık rapor ve günlük fırsat bildirimi üretmek.
