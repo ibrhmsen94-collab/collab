@@ -1,5 +1,5 @@
 import { inferSleep, recordUsage } from './passive';
-import { MIN, accelToActivity, asleepSoFar, dbToLevel, nextAt, scoreSleep, suggestedBedtime, summarize, wakeDecision } from './sleep';
+import { MIN, NO_DATA, appendMinute, accelToActivity, asleepSoFar, dbToLevel, nextAt, scoreSleep, suggestedBedtime, summarize, wakeDecision } from './sleep';
 import { trend, nights, hm, clock } from './stats';
 import { parseData, sanitizeSession, serialize, withSession, emptyData } from './storage';
 import { DEFAULT_SETTINGS, type Session } from './types';
@@ -26,7 +26,7 @@ describe('accelToActivity', () => {
     const moving = Array.from({ length: 600 }, (_, i) => ({ x: Math.sin(i) * 0.3, y: 0, z: 1 }));
     expect(accelToActivity(still)).toBeLessThan(0.05);
     expect(accelToActivity(moving)).toBeGreaterThan(0.5);
-    expect(accelToActivity([])).toBe(0);
+    expect(accelToActivity([])).toBe(-1); // veri yok ≠ hareketsiz
   });
   it('dB → seviye sınırlı', () => {
     expect(dbToLevel(-160)).toBe(0);
@@ -135,7 +135,7 @@ describe('depolama', () => {
     const d = emptyData();
     d.sessions = withSession([], { id: 'a', start: T0, end: T0 + 60 * MIN, source: 'sensor', activity: [0.1, 2, -1], noise: [0.5] });
     const back = parseData(serialize(d));
-    expect(back.sessions[0].activity).toEqual([0.1, 1, 0]);
+    expect(back.sessions[0].activity).toEqual([0.1, 1, -1]);
     expect(() => parseData('[]')).toThrow();
     expect(() => parseData('{"version":2,"sessions":[]}')).toThrow();
   });
@@ -152,5 +152,25 @@ describe('depolama', () => {
     const a: Session = { id: 'a', start: T0, end: T0 + 60 * MIN, source: 'passive', activity: [] };
     const b: Session = { id: 'b', start: T0 + 30 * MIN, end: T0 + 90 * MIN, source: 'sensor', activity: [] };
     expect(withSession([a], b).map((x) => x.id)).toEqual(['b']);
+  });
+});
+
+describe('eksik dakikalar', () => {
+  it('atlanan dakikalar NO_DATA ile doldurulur, saatler kaymaz', () => {
+    let a: number[] = [];
+    a = appendMinute(a, T0, T0 + 1 * MIN, 0.2);
+    a = appendMinute(a, T0, T0 + 2 * MIN, 0.3);
+    a = appendMinute(a, T0, T0 + 6 * MIN, 0.4); // 3 dakika kayıp
+    expect(a).toEqual([0.2, 0.3, NO_DATA, NO_DATA, NO_DATA, 0.4]);
+    expect(appendMinute(a, T0, T0 + 6 * MIN, 0.5)).toHaveLength(7); // aynı dakikada erken tetik: sırayla eklenir
+  });
+  it('veri yok derin uyku sayılmaz', () => {
+    const r = summarize({ id: 'u', start: T0, end: T0 + 120 * MIN, source: 'sensor', activity: [...Array(20).fill(0), ...Array(100).fill(NO_DATA)] }, 420);
+    expect(r.deepMin).toBeLessThanOrEqual(25);
+    expect(r.lightMin).toBeGreaterThan(90);
+  });
+  it('tamamen veri yoksa evre üretilmez', () => {
+    const r = summarize({ id: 'v', start: T0, end: T0 + 60 * MIN, source: 'sensor', activity: Array(60).fill(NO_DATA) }, 420);
+    expect(r.stages).toEqual([]);
   });
 });

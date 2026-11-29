@@ -10,8 +10,10 @@ export const emptyData = (): AppData => ({ version: 1, settings: { ...DEFAULT_SE
 const int = (v: unknown, min: number, max: number, fb: number) =>
   typeof v === 'number' && Number.isFinite(v) ? Math.min(max, Math.max(min, Math.round(v))) : fb;
 const bool = (v: unknown, fb: boolean) => (typeof v === 'boolean' ? v : fb);
-const levels = (v: unknown): number[] | undefined =>
-  Array.isArray(v) ? v.slice(0, MAX_MIN).map((x) => (typeof x === 'number' && Number.isFinite(x) ? Math.min(1, Math.max(0, x)) : 0)) : undefined;
+const levels = (v: unknown, allowNoData = false): number[] | undefined =>
+  Array.isArray(v)
+    ? v.slice(0, MAX_MIN).map((x) => (typeof x === 'number' && Number.isFinite(x) ? (allowNoData && x < 0 ? -1 : Math.min(1, Math.max(0, x))) : allowNoData ? -1 : 0))
+    : undefined;
 
 export function sanitizeSettings(raw: unknown): Settings {
   const r = (raw && typeof raw === 'object' ? raw : {}) as Record<string, unknown>;
@@ -43,7 +45,7 @@ export function sanitizeSession(raw: unknown): Session | null {
   const s: Session = {
     id: typeof r.id === 'string' && /^[\w-]{1,40}$/.test(r.id) ? r.id : `s${start}`,
     start, end, source,
-    activity: levels(r.activity) ?? [],
+    activity: levels(r.activity, true) ?? [],
   };
   const noise = levels(r.noise);
   if (noise?.length) s.noise = noise;

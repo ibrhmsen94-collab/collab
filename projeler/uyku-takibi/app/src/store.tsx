@@ -64,7 +64,7 @@ export function StoreProvider({ children, fallback, renderError }: {
   useEffect(() => {
     if (!data) return;
     // Sık yazımı (ör. kullanım olayları) tek yazıma indir
-    const id = setTimeout(() => AsyncStorage.setItem(STORAGE_KEY, serialize(data)).catch((e) => console.warn('Kayıt yazılamadı', e)), 300);
+    const id = setTimeout(() => AsyncStorage.setItem(STORAGE_KEY, serialize(data)).catch((e) => console.warn('Kayıt yazılamadı', e)), 100);
     return () => clearTimeout(id);
   }, [data]);
 

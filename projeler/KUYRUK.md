@@ -32,7 +32,7 @@ Yeni proje eklemek için aşağıdaki şablonu kopyala. Ajan `BEKLIYOR` olanlar�
 - Bitti sayılır: o günün iki videosu + PAYLASIM.md commit/push edilmiş, kullanıcıya bildirilmiş.
 
 ## uyku-takibi
-- Durum: DEVAM (denetim bulguları uygulanıyor)
+- Durum: BITTI (gerçek cihaz testi ve mağaza yayını kullanıcıda)
 - Amaç: Ek cihaz gerektirmeyen, gizlilik öncelikli uyku takibi ve akıllı alarm (iOS + Android + web/PWA).
 - Gereksinimler:
   - Telefon sensörleri (ivmeölçer, isteğe bağlı mikrofon seviyesi) veya sensörsüz pasif tahminle uyku algılama.

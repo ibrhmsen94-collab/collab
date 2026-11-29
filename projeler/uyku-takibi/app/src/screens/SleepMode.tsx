@@ -3,10 +3,10 @@ import { Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { activateKeepAwakeAsync, deactivateKeepAwake } from 'expo-keep-awake';
 import * as Haptics from 'expo-haptics';
-import { MIN, asleepSoFar, nextAt, wakeDecision, type WakeReason } from '../core/sleep';
+import { MIN, appendMinute, asleepSoFar, hasData, nextAt, wakeDecision, type WakeReason } from '../core/sleep';
 import { clock, clockOf, hm } from '../core/stats';
 import type { Session } from '../core/types';
-import { cancelAlarm, notifyNow, scheduleAlarm } from '../notifications';
+import { cancelAlarm, notifPermission, notifyNow, scheduleAlarm } from '../notifications';
 import { useStore } from '../store';
 import { saveLive, useSensors, type Live } from '../tracker';
 import { font, rounded, useColors } from '../theme';
@@ -44,6 +44,9 @@ export function SleepMode({ initial, onFinish }: { initial: Live; onFinish: (s: 
   const [now, setNow] = useState(Date.now());
   const [wake, setWake] = useState<WakeReason | null>(null);
   const snoozeUntil = useRef(0);
+  /** Alarmın ilk çaldığı an: uyanış ekranı uzun açık kalırsa yatakta süre şişmesin. */
+  const wakeAt = useRef(0);
+  const [notifOk, setNotifOk] = useState(true);
   const liveRef = useRef(live);
   liveRef.current = live;
   const deadline = nextAt(live.start, st.wakeMin);
@@ -51,6 +54,7 @@ export function SleepMode({ initial, onFinish }: { initial: Live; onFinish: (s: 
   useEffect(() => {
     activateKeepAwakeAsync('sleep').catch(() => {}); // izin yoksa ekran kararabilir; takip yine sürer
     void scheduleAlarm(deadline, t);
+    void notifPermission(false).then((p) => setNotifOk(p === 'granted'));
     const id = setInterval(() => setNow(Date.now()), 15_000);
     return () => {
       clearInterval(id);
@@ -62,7 +66,8 @@ export function SleepMode({ initial, onFinish }: { initial: Live; onFinish: (s: 
 
   const ring = useCallback((reason: WakeReason) => {
     setWake(reason);
-    const asleep = hm(asleepSoFar(liveRef.current.activity.map((a) => Math.max(0, a))));
+    if (!wakeAt.current) wakeAt.current = Date.now();
+    const asleep = hm(asleepSoFar(liveRef.current.activity));
     const [title, body] = reason === 'rested'
       ? [t('notif.rested.title'), t('notif.rested.body', { t: asleep })]
       : reason === 'smart' ? [t('notif.smart.title'), t('notif.smart.body')] : [t('notif.alarm.title'), t('notif.alarm.body')];
@@ -70,19 +75,19 @@ export function SleepMode({ initial, onFinish }: { initial: Live; onFinish: (s: 
   }, [t]);
 
   useSensors(!wake, st.useMic, (act, noise) => {
+    const cur = liveRef.current;
+    const t0 = Date.now();
     const next: Live = {
-      ...liveRef.current,
-      activity: [...liveRef.current.activity, act].slice(0, 1440),
-      noise: [...liveRef.current.noise, noise].slice(0, 1440),
-      sensor: liveRef.current.sensor || act >= 0,
+      ...cur,
+      activity: appendMinute(cur.activity, cur.start, t0, act),
+      noise: appendMinute(cur.noise, cur.start, t0, noise).map((x) => Math.max(0, x)),
+      sensor: cur.sensor || act >= 0,
     };
     setLive(next);
     void saveLive(next);
-    const t0 = Date.now();
     if (t0 < snoozeUntil.current) return;
-    const activity = next.activity.map((a) => Math.max(0, a));
     const reason = next.sensor
-      ? wakeDecision(activity, next.start, t0, st)
+      ? wakeDecision(next.activity, next.start, t0, st)
       : t0 >= deadline ? 'deadline' : null;
     if (reason) ring(reason);
   });
@@ -110,11 +115,12 @@ export function SleepMode({ initial, onFinish }: { initial: Live; onFinish: (s: 
   const finish = (rating?: number) => {
     void cancelAlarm();
     const l = liveRef.current;
-    const end = Date.now();
+    const end = wakeAt.current || Date.now();
     if (end - l.start < 10 * MIN) return onFinish(null);
+    const sensor = hasData(l.activity);
     const session: Session = {
-      id: `s${l.start}`, start: l.start, end, source: l.sensor ? 'sensor' : 'manual',
-      activity: l.sensor ? l.activity.map((a) => Math.max(0, a)) : [],
+      id: `s${l.start}`, start: l.start, end, source: sensor ? 'sensor' : 'manual',
+      activity: sensor ? appendMinute(l.activity, l.start, end + MIN - 1, -1).slice(0, -1) : [],
       ...(l.noise.some((x) => x > 0) ? { noise: l.noise } : {}),
       ...(rating ? { rating } : {}),
     };
@@ -124,6 +130,7 @@ export function SleepMode({ initial, onFinish }: { initial: Live; onFinish: (s: 
 
   const snooze = () => {
     snoozeUntil.current = Date.now() + SNOOZE;
+    wakeAt.current = 0;
     setWake(null);
     void cancelAlarm().then(() => scheduleAlarm(snoozeUntil.current, t));
   };
@@ -131,7 +138,7 @@ export function SleepMode({ initial, onFinish }: { initial: Live; onFinish: (s: 
   const d = new Date(now);
   const timeStr = clock(d.getHours() * 60 + d.getMinutes());
   const elapsed = Math.round((now - live.start) / MIN);
-  const asleep = live.sensor ? asleepSoFar(live.activity.map((a) => Math.max(0, a))) : 0;
+  const asleep = live.sensor ? asleepSoFar(live.activity) : 0;
 
   if (wake) {
     const msg = wake === 'rested' ? t('wake.rested', { t: hm(asleep) }) : wake === 'smart' ? t('wake.smart') : t('wake.deadline');
@@ -182,7 +189,8 @@ export function SleepMode({ initial, onFinish }: { initial: Live; onFinish: (s: 
       </View>
       <View style={{ flex: 1 }} />
       <Text style={[s.small, { color: c.nightText, fontFamily: font, textAlign: 'center', marginBottom: 16, paddingHorizontal: 24 }]}>
-        {initial.sensor || live.activity.some((a) => a >= 0) ? t('track.keepOpen') : t('track.noSensor')}
+        {hasData(live.activity) || !live.activity.length ? t('track.keepOpen') : t('track.noSensor')}
+        {notifOk ? '' : `\n${t('track.noNotif')}`}
       </Text>
       <Pressable testID="track-stop" accessibilityRole="button" onPress={() => finish()} style={[s.bigBtn, { backgroundColor: 'rgba(255,255,255,0.10)' }]}>
         <Text style={[s.bigText, { color: c.nightText, fontFamily: font }]}>{t('track.stop')}</Text>

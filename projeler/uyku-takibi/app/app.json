@@ -13,7 +13,8 @@
       "infoPlist": {
         "NSMotionUsageDescription": "Yatağına koyduğun telefonun hareketlerinden uyku evrelerini ölçmek için kullanılır. Veriler cihazdan çıkmaz.",
         "NSFaceIDUsageDescription": "Uygulama kilidini açmak için Face ID kullanılır.",
-        "ITSAppUsesNonExemptEncryption": false
+        "ITSAppUsesNonExemptEncryption": false,
+        "RCTAsyncStorageExcludeFromBackup": true
       },
       "privacyManifests": {
         "NSPrivacyTracking": false,
@@ -35,6 +36,7 @@
       "permissions": [
         "android.permission.POST_NOTIFICATIONS",
         "android.permission.SCHEDULE_EXACT_ALARM",
+        "android.permission.USE_EXACT_ALARM",
         "android.permission.WAKE_LOCK",
         "android.permission.VIBRATE",
         "android.permission.RECEIVE_BOOT_COMPLETED",

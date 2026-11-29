@@ -13,7 +13,8 @@ import { SleepMode } from './src/screens/SleepMode';
 import { Summary } from './src/screens/Summary';
 import { Trends } from './src/screens/Trends';
 import { StoreProvider, deviceLang, useStore } from './src/store';
-import { clearLive, loadLive, motionPermission, saveLive, type Live } from './src/tracker';
+import { MIN, hasData } from './src/core/sleep';
+import { clearLive, loadLive, motionPermission, purgeRecordings, saveLive, type Live } from './src/tracker';
 import { font, useColors } from './src/theme';
 import { Button } from './src/ui/kit';
 
@@ -32,7 +33,7 @@ function useNow(): number {
 }
 
 function Main() {
-  const { data, t, setSettings, logUsage } = useStore();
+  const { data, t, setSettings, logUsage, addSession } = useStore();
   const c = useColors();
   const insets = useSafeAreaInsets();
   const now = useNow();
@@ -44,7 +45,25 @@ function Main() {
   const authing = useRef(false);
 
   // Yarım kalmış takip (uygulama kapanmış/çökmüş) varsa devam et
-  useEffect(() => { void loadLive().then(setLive); }, []);
+  // 16 saatten eski yarım takip (unutulmuş/öldürülmüş) son ölçülen dakikada bitirilip kaydedilir.
+  useEffect(() => {
+    void purgeRecordings();
+    void loadLive().then((l) => {
+      if (!l) return setLive(null);
+      const saved = data.sessions.some((x) => x.id === `s${l.start}`);
+      if (saved || Date.now() - l.start > 16 * 60 * MIN) {
+        if (!saved && l.activity.length >= 10) {
+          const sensor = hasData(l.activity);
+          addSession({ id: `s${l.start}`, start: l.start, end: l.start + l.activity.length * MIN, source: sensor ? 'sensor' : 'manual', activity: sensor ? l.activity : [] });
+        }
+        setTimeout(() => void clearLive(), 2000);
+        return setLive(null);
+      }
+      setLive(l);
+    });
+    // yalnızca açılışta
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   // Pasif tahmin için öne/arka plana geçişleri kaydet
   useEffect(() => {
@@ -116,7 +135,17 @@ function Main() {
     return (
       <>
         <StatusBar style="light" />
-        <SleepMode initial={live} onFinish={() => { void clearLive(); setLive(null); setTab('today'); }} />
+        <SleepMode
+          initial={live}
+          onFinish={() => {
+            // Oturum depoya yazıldıktan sonra silinir; arada kapanırsa açılışta aynı kimlikle tekrar kaydedilmez.
+            setTimeout(() => void clearLive(), 2000);
+            setLive(null);
+            setTab('today');
+            // Uyku modu kilitsiz çalışır; geçmişe dönerken kimlik doğrulama istenir.
+            if (s.appLock && Platform.OS !== 'web') { setLocked(true); setTimeout(() => void unlock(), 300); }
+          }}
+        />
       </>
     );
   }

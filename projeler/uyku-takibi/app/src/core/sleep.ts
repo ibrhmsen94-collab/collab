@@ -17,7 +17,8 @@ export interface Vec { x: number; y: number; z: number }
  * Yerçekimi bileşeni ardışık büyüklük farkıyla atılır; ~0.02 g ortalama değişim tam hareket sayılır.
  */
 export function accelToActivity(samples: Vec[]): number {
-  if (samples.length < 2) return 0;
+  // Örnek gelmediyse (ekran kapalı, uygulama askıda, sensör yok) "veri yok"; hareketsizlik sayılmaz.
+  if (samples.length < 2) return NO_DATA;
   let sum = 0;
   let prev = Math.hypot(samples[0].x, samples[0].y, samples[0].z);
   for (let i = 1; i < samples.length; i++) {
@@ -38,6 +39,26 @@ export function dbToLevel(db: number): number {
   return clamp01((db + 60) / 50);
 }
 
+/** Ölçüm olmayan dakika. */
+export const NO_DATA = -1;
+/** Veri olmayan dakikalar hafif uyku düzeyinde varsayılır: derin uyku şişirilmez, uyanıklık da uydurulmaz. */
+const UNKNOWN_LEVEL = 0.1;
+const norm = (a: number[]) => a.map((x) => (x < 0 ? UNKNOWN_LEVEL : x));
+export const hasData = (a: number[]) => a.some((x) => x >= 0);
+
+/**
+ * Dakika dizisini zamanla hizalı tutar: `now` anına kadar atlanan dakikaları NO_DATA ile doldurup değeri ekler.
+ * Uygulama kapanıp yeniden açıldığında evre saatleri kaymaz.
+ */
+export function appendMinute(activity: number[], start: number, now: number, value: number): number[] {
+  const idx = Math.min(1439, Math.floor((now - start) / MIN) - 1);
+  if (idx < activity.length) return activity.length >= 1440 ? activity : [...activity, value];
+  const out = activity.slice();
+  while (out.length < idx) out.push(NO_DATA);
+  out.push(value);
+  return out;
+}
+
 const CK = [404, 598, 326, 441, 1408, 508, 350];
 const CK_SUM = CK.reduce((a, b) => a + b, 0);
 /** Ağırlıklı aktivite bu eşiğin altındaysa dakika "uyku" sayılır. */
@@ -48,7 +69,8 @@ const LIGHT_MOVE = 0.08;
 const ONSET_RUN = 10;
 
 /** Her dakika için uyku (true) / uyanık (false). */
-export function scoreSleep(activity: number[]): boolean[] {
+export function scoreSleep(input: number[]): boolean[] {
+  const activity = norm(input);
   const n = activity.length;
   const raw = activity.map((_, t) => {
     let d = 0;
@@ -76,8 +98,9 @@ export function scoreSleep(activity: number[]): boolean[] {
   return out;
 }
 
-export function stages(activity: number[]): Stage[] {
-  const sleep = scoreSleep(activity);
+export function stages(input: number[]): Stage[] {
+  const sleep = scoreSleep(input);
+  const activity = input.map((x) => (x < 0 ? 1 : x)); // veri yoksa derin sayılmaz
   return sleep.map((s, t) => {
     if (!s) return 'awake';
     let sum = 0;
@@ -112,7 +135,7 @@ export interface Summary {
 export function summarize(s: Session, goalMin: number): Summary {
   const inBedMin = Math.max(0, Math.round((s.end - s.start) / MIN));
   const noisyMin = (s.noise ?? []).filter((x) => x >= 0.5).length;
-  if (!s.activity.length) {
+  if (!hasData(s.activity)) {
     // Pasif/elle: evre bilgisi yok, tüm süre uyku sayılır.
     const score = Math.round(clamp01(inBedMin / goalMin) * 85);
     return {
@@ -186,7 +209,7 @@ export type WakeReason = 'deadline' | 'smart' | 'rested';
 export function wakeDecision(activity: number[], start: number, now: number, s: Settings): WakeReason | null {
   const deadline = nextAt(start, s.wakeMin);
   if (now >= deadline) return 'deadline';
-  const recent = activity.slice(-3);
+  const recent = norm(activity.slice(-3));
   const lightNow = recent.length === 3 && recent.reduce((a, b) => a + b, 0) / 3 >= LIGHT_MOVE;
   if (!lightNow) return null;
   if (s.smartWindow > 0 && now >= deadline - s.smartWindow * MIN) return 'smart';
