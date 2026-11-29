@@ -35,3 +35,13 @@ Yeni proje eklemek için aşağıdaki şablonu kopyala. Ajan `BEKLIYOR` olanlar�
 - Durum: DEVAM (zamanlanmış görevlerle sürekli)
 - Amaç: Yapay zekâ ile para kazanma fırsatlarını takip edip haftalık rapor ve günlük fırsat bildirimi üretmek.
 - Çıktı: `projeler/ai-para-takip/raporlar/YYYY-MM-DD.md`, günlük notlar `projeler/ai-para-takip/haberler.md`.
+
+## dil-ogren
+- Durum: DEVAM
+- Amaç: Maskotlu (Fino), yapay zekâ destekli, tüm platformlarda çalışan dil öğrenme uygulaması (LingoFox).
+- Gereksinimler:
+  - iOS/Android/Web; popüler dillerin çoğu (35 hedef dil).
+  - Popüler uygulamaların sistemleri (seri, can, XP, rozet, aralıklı tekrar, YZ sohbet).
+  - Google girişi, bildirim, güvenlik.
+- Teknoloji: Expo (React Native) + TypeScript; sunucu Node + Hono + Claude API
+- Bitti sayılır: testler geçer, web'de uçtan uca akış çalışır, RAPOR.md yazılmıştır.

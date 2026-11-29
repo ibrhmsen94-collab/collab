@@ -1,0 +1,31 @@
+{
+  "expo": {
+    "name": "LingoFox",
+    "slug": "lingofox",
+    "scheme": "lingofox",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "splash": { "image": "./assets/splash-icon.png", "resizeMode": "contain", "backgroundColor": "#FFF9F2" },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "app.lingofox",
+      "infoPlist": { "ITSAppUsesNonExemptEncryption": false }
+    },
+    "android": {
+      "package": "app.lingofox",
+      "allowBackup": false,
+      "adaptiveIcon": { "foregroundImage": "./assets/adaptive-icon.png", "backgroundColor": "#FFF9F2" },
+      "predictiveBackGestureEnabled": false
+    },
+    "web": { "favicon": "./assets/favicon.png", "name": "LingoFox", "themeColor": "#F2742B" },
+    "plugins": [
+      "expo-localization",
+      "expo-secure-store",
+      "expo-web-browser",
+      ["expo-notifications", { "color": "#F2742B" }]
+    ],
+    "extra": { "eas": {} }
+  }
+}
