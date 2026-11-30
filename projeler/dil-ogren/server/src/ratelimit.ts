@@ -4,8 +4,21 @@ export class Limiter {
   private daily = new Map<string, { day: string; n: number }>();
   constructor(private perMinute: number, private now: () => number = Date.now) {}
 
+  private calls = 0;
+
+  /** Süresi geçmiş kayıtları temizler (bellek sınırsız büyümesin). */
+  prune() {
+    const t = this.now();
+    const day = new Date(t).toISOString().slice(0, 10);
+    for (const [k, v] of this.minute) if (t - v.start >= 60_000) this.minute.delete(k);
+    for (const [k, v] of this.daily) if (v.day !== day) this.daily.delete(k);
+  }
+
+  size() { return this.minute.size + this.daily.size; }
+
   /** true = izin ver */
   hit(key: string, dailyLimit: number): { ok: boolean; reason?: 'rate' | 'quota' } {
+    if (++this.calls % 1000 === 0) this.prune();
     const t = this.now();
     const m = this.minute.get(key);
     if (!m || t - m.start >= 60_000) this.minute.set(key, { start: t, n: 1 });
@@ -18,10 +31,5 @@ export class Limiter {
     else if (d.n >= dailyLimit) return { ok: false, reason: 'quota' };
     else d.n++;
     return { ok: true };
-  }
-
-  forget(key: string) {
-    this.minute.delete(key);
-    this.daily.delete(key);
   }
 }

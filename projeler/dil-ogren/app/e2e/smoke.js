@@ -84,6 +84,10 @@ const SHOTS = process.argv[3] ?? null;
   await id('tutor-send').click();
   await page.getByText(/Qué quieres tomar/).waitFor().catch(async (e) => { await page.screenshot({ path: '/tmp/claude-0/tutor.png' }); throw e; });
   await page.getByText(/Quiero un café\./).waitFor();
+  // İkinci mesaj: sunucu imzalı asistan turu geri gönderilir ve kabul edilmeli
+  await id('tutor-input').fill('Un té, por favor');
+  await id('tutor-send').click();
+  await page.waitForFunction(() => document.body.innerText.split('Qué quieres tomar').length > 2);
   await shot('06-fino-sohbet');
 
   await id('tab-profile').click();

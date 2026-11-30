@@ -4,6 +4,7 @@ import { check } from '../engine/answer';
 import { buildLesson } from '../engine/exercises';
 import { completeLesson, heartsNow, HEART_REFILL_MS, level, loseHeart, MAX_HEARTS, newProgress, settleStreak } from '../engine/game';
 import { seeded } from '../engine/rng';
+import { parseData } from '../storage';
 import { dueIds, review } from '../engine/srs';
 
 const DAY = 86_400_000;
@@ -105,6 +106,11 @@ describe('oyunlaştırma', () => {
     expect(s).toMatchObject({ streak: 1, freezes: 0 });
     expect(completeLesson(a, res, T0 + 2 * DAY).progress.streak).toBe(2);
   });
+  it('dondurucu "dün"ü takvim günü olarak hesaplar (yaz saati güvenli)', () => {
+    const a = { ...completeLesson(newProgress(T0), res, T0).progress, freezes: 2 };
+    const at = new Date(2026, 10, 4, 0, 30).getTime();
+    expect(settleStreak(a, at).lastActiveDay).toBe('2026-11-03');
+  });
   it('7 günlük seri dondurucu kazandırır', () => {
     let p = newProgress(T0);
     for (let d = 0; d < 7; d++) p = completeLesson(p, res, T0 + d * DAY).progress;
@@ -128,5 +134,14 @@ describe('oyunlaştırma', () => {
   });
   it('seviye', () => {
     expect([level(0), level(49), level(50), level(200)]).toEqual([1, 1, 2, 3]);
+  });
+});
+
+describe('yerel veri', () => {
+  it('bozuk veri varsayılana düşer, hedef dil arayüz diliyle aynı olamaz', () => {
+    expect(parseData('{bozuk', T0, 'tr').settings.onboarded).toBe(false);
+    const d = parseData(JSON.stringify({ v: 1, settings: { ui: 'en', target: 'en', onboarded: true }, progress: { xp: -5, hearts: 99 } }), T0, 'tr');
+    expect(d.settings).toMatchObject({ ui: 'en', target: 'es', onboarded: true });
+    expect(d.progress).toMatchObject({ xp: 0, hearts: 5 });
   });
 });

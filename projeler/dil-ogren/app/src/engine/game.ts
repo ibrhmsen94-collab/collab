@@ -39,7 +39,9 @@ export function settleStreak(p: Progress, now: number): Progress {
   const missed = daysBetween(p.lastActiveDay, dayKey(now)) - 1;
   if (missed <= 0) return p;
   if (missed <= p.freezes) {
-    const yesterday = dayKey(now - 86_400_000);
+    // Takvim günü olarak dün (24 saat çıkarmak yaz saati geçişinde yanlış gün verir)
+    const d = new Date(now);
+    const yesterday = dayKey(new Date(d.getFullYear(), d.getMonth(), d.getDate() - 1, 12).getTime());
     return { ...p, freezes: p.freezes - missed, lastActiveDay: yesterday };
   }
   return { ...p, streak: 0 };

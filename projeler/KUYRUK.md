@@ -37,7 +37,7 @@ Yeni proje eklemek için aşağıdaki şablonu kopyala. Ajan `BEKLIYOR` olanlar�
 - Çıktı: `projeler/ai-para-takip/raporlar/YYYY-MM-DD.md`, günlük notlar `projeler/ai-para-takip/haberler.md`.
 
 ## dil-ogren
-- Durum: DEVAM
+- Durum: BITTI (anahtarlar/yayın kullanıcıda; bkz. projeler/dil-ogren/RAPOR.md → ENGEL)
 - Amaç: Maskotlu (Fino), yapay zekâ destekli, tüm platformlarda çalışan dil öğrenme uygulaması (LingoFox).
 - Gereksinimler:
   - iOS/Android/Web; popüler dillerin çoğu (35 hedef dil).

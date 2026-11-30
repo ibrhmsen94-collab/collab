@@ -1,5 +1,5 @@
 import { createRemoteJWKSet, jwtVerify, SignJWT } from 'jose';
-import { randomUUID } from 'node:crypto';
+import { createHmac, randomUUID, timingSafeEqual } from 'node:crypto';
 
 export type Kind = 'google' | 'guest';
 export interface Session { sub: string; kind: Kind; name?: string }
@@ -45,3 +45,15 @@ export async function readSession(secret: Uint8Array, token: string): Promise<Se
 }
 
 export const guestId = () => `guest:${randomUUID()}`;
+
+/** Modelin ürettiği asistan cevabını oturuma bağlı imzalar (sohbet geçmişi sahteciliğine karşı). */
+export function signTurn(secret: Uint8Array, sub: string, content: string): string {
+  return createHmac('sha256', secret).update(`turn\0${sub}\0${content}`).digest('base64url');
+}
+
+export function verifyTurn(secret: Uint8Array, sub: string, content: string, sig: string | undefined): boolean {
+  if (!sig) return false;
+  const a = Buffer.from(signTurn(secret, sub, content));
+  const b = Buffer.from(sig);
+  return a.length === b.length && timingSafeEqual(a, b);
+}

@@ -8,7 +8,7 @@ import {
 } from './schemas.js';
 
 export interface Ai {
-  tutor(r: TutorReq): Promise<TutorRes>;
+  tutor(r: Omit<TutorReq, 'messages'> & { messages: { role: 'user' | 'assistant'; content: string }[] }): Promise<TutorRes>;
   explain(r: ExplainReq): Promise<ExplainRes>;
   unit(r: UnitReq): Promise<UnitRes>;
 }

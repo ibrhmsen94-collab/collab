@@ -39,8 +39,8 @@ async function req<T>(path: string, init: { method?: string; body?: unknown; tok
   throw new ApiFail('server');
 }
 
-export interface ChatMsg { role: 'user' | 'assistant'; content: string }
-export interface TutorReply { reply: string; translation: string; correction: string | null; tip: string | null }
+export interface ChatMsg { role: 'user' | 'assistant'; content: string; sig?: string }
+export interface TutorReply { reply: string; translation: string; correction: string | null; tip: string | null; sig: string }
 export type Scenario = 'free' | 'cafe' | 'hotel' | 'directions' | 'introductions' | 'shopping' | 'doctor';
 export type Level = 'beginner' | 'elementary' | 'intermediate' | 'advanced';
 
@@ -54,6 +54,7 @@ export const api = {
   unit: (token: string, b: { target: string; words: { id: string; en: string }[] }) =>
     req<{ items: { id: string; text: string; romanization: string | null }[] }>('/v1/ai/unit', { token, body: b }),
   registerPush: (token: string, pushToken: string) => req<{ ok: true }>('/v1/push/register', { token, body: { token: pushToken } }),
+  deletePush: (token: string) => req<{ ok: true }>('/v1/push', { token, method: 'DELETE' }),
   deleteMe: (token: string) => req<{ ok: true }>('/v1/me', { token, method: 'DELETE' }),
 };
 

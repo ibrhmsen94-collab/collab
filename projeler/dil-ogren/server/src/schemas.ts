@@ -13,7 +13,7 @@ export const TutorIn = z.object({
   level: Level,
   scenario: Scenario,
   messages: z
-    .array(z.object({ role: z.enum(['user', 'assistant']), content: text(800) }))
+    .array(z.object({ role: z.enum(['user', 'assistant']), content: text(800), sig: z.string().max(100).optional() }).strict())
     .min(1)
     .max(20)
     .refine((m) => m[m.length - 1].role === 'user', 'son mesaj kullanıcıdan olmalı'),

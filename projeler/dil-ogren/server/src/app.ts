@@ -6,7 +6,7 @@ import { secureHeaders } from 'hono/secure-headers';
 import { timingSafeEqual } from 'node:crypto';
 import type { z } from 'zod';
 import { AiRefusal, type Ai } from './ai.js';
-import { guestId, issueSession, readSession, type GoogleVerifier, type Session } from './auth.js';
+import { guestId, issueSession, readSession, signTurn, verifyTurn, type GoogleVerifier, type Session } from './auth.js';
 import type { Config } from './config.js';
 import { broadcast, type PushStore, type Sender } from './push.js';
 import { Limiter } from './ratelimit.js';
@@ -57,9 +57,10 @@ export function createApp(d: Deps) {
 
   app.get('/health', (c) => c.json({ ok: true }));
 
-  // Vekil arkasındaysa (TRUST_PROXY=true) ilk X-Forwarded-For; değilse soket adresi (sahte başlık yok sayılır)
+  // Vekil arkasındaysa (TRUST_PROXY=true) X-Forwarded-For'un SON değeri (vekilin eklediği gerçek IP;
+  // baştaki değerler istemci tarafından uydurulabilir). Değilse soket adresi.
   const ip = (c: Context) => {
-    if (config.trustProxy) return c.req.header('x-forwarded-for')?.split(',')[0].trim() || 'unknown';
+    if (config.trustProxy) return c.req.header('x-forwarded-for')?.split(',').at(-1)?.trim() || 'unknown';
     try { return getConnInfo(c).remote.address ?? 'unknown'; } catch { return 'unknown'; }
   };
 
@@ -93,23 +94,31 @@ export function createApp(d: Deps) {
     await next();
   });
 
-  const aiRoute = <T extends z.ZodType>(schema: T, run: (b: z.infer<T>) => Promise<unknown>) =>
+  const aiRoute = <T extends z.ZodType>(schema: T, run: (b: z.infer<T>, s: Session) => Promise<unknown>, valid: (b: z.infer<T>, s: Session) => boolean = () => true) =>
     async (c: Context<Env>) => {
       const s = c.get('session');
-      if (!globalLimiter.hit('global', config.globalDailyLimit).ok) return c.json({ error: 'quota' }, 429);
+      // Sıra: önce doğrulama (geçersiz istek kota yemez), sonra kullanıcı sınırı, en son sistem tavanı
+      // (reddedilen istekler sistem tavanını tüketmez)
+      const b = await body(c, schema);
+      if (!b || !valid(b, s)) return c.json({ error: 'invalid' }, 400);
       const lim = limiter.hit(s.sub, s.kind === 'google' ? config.dailyLimitUser : config.dailyLimitGuest);
       if (!lim.ok) return c.json({ error: lim.reason }, 429);
-      const b = await body(c, schema);
-      if (!b) return c.json({ error: 'invalid' }, 400);
+      if (!globalLimiter.hit('global', config.globalDailyLimit).ok) return c.json({ error: 'quota' }, 429);
       try {
-        return c.json(await run(b));
+        return c.json(await run(b, s));
       } catch (e) {
         if (e instanceof AiRefusal) return c.json({ error: 'refused' }, 422);
         throw e;
       }
     };
 
-  authed.post('/ai/tutor', aiRoute(TutorIn, (b) => d.ai.tutor(b)));
+  // Asistan turları sunucu imzası taşımalı: istemci modelin ağzına sahte söz koyamaz
+  authed.post('/ai/tutor', aiRoute(TutorIn, async (b, s) => {
+    const r = await d.ai.tutor({ ...b, messages: b.messages.map(({ role, content }) => ({ role, content })) });
+    const reply = r.reply.trim().slice(0, 800);
+    if (!reply) throw new AiRefusal('empty');
+    return { ...r, reply, sig: signTurn(config.sessionSecret, s.sub, reply) };
+  }, (b, s) => b.messages.every((m) => m.role === 'user' || verifyTurn(config.sessionSecret, s.sub, m.content, m.sig))));
   authed.post('/ai/explain', aiRoute(ExplainIn, (b) => d.ai.explain(b)));
   authed.post('/ai/unit', aiRoute(UnitIn, async (b) => {
     const out = await d.ai.unit(b);
@@ -123,16 +132,22 @@ export function createApp(d: Deps) {
   }));
 
   authed.post('/push/register', async (c) => {
+    const s = c.get('session');
+    if (!authLimiter.hit(`push:${s.sub}`, 10).ok) return c.json({ error: 'rate' }, 429);
     const b = await body(c, PushIn);
     if (!b) return c.json({ error: 'invalid' }, 400);
-    d.push.set(c.get('session').sub, b.token);
+    d.push.set(s.sub, b.token, s.kind === 'guest' ? Date.now() + 86_400_000 : Date.now() + 7 * 86_400_000);
     return c.json({ ok: true });
   });
 
+  authed.delete('/push', (c) => {
+    d.push.delete(c.get('session').sub);
+    return c.json({ ok: true });
+  });
+
+  // Hesap verisini siler. Kota sayaçları bilerek SİLİNMEZ (aksi halde aynı jetonla kota sıfırlanabilir).
   authed.delete('/me', (c) => {
-    const s = c.get('session');
-    d.push.delete(s.sub);
-    limiter.forget(s.sub);
+    d.push.delete(c.get('session').sub);
     return c.json({ ok: true });
   });
 

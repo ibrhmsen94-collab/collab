@@ -48,7 +48,7 @@ export function parseData(raw: string | null, now: number, ui: Ui): Data {
   const s = isObj(j.settings) ? j.settings : {};
   const p = isObj(j.progress) ? j.progress : {};
   const codes = new Set(LANGS.map((l) => l.code));
-  return {
+  const out: Data = {
     v: 1,
     settings: {
       ui: s.ui === 'en' || s.ui === 'tr' || s.ui === 'de' ? s.ui : d.settings.ui,
@@ -72,4 +72,6 @@ export function parseData(raw: string | null, now: number, ui: Ui): Data {
     cards: isObj(j.cards) ? (j.cards as Data['cards']) : {},
     aiTerms: isObj(j.aiTerms) ? (j.aiTerms as AiTerms) : {},
   };
+  if (out.settings.target === out.settings.ui) out.settings.target = out.settings.ui === 'en' ? 'es' : 'en';
+  return out;
 }

@@ -80,6 +80,13 @@ export function AppProvider({ children }: { children: ReactNode }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [remKey]);
 
+  // Oturum varsa (misafir veya Google) her açılışta push jetonunu kaydet
+  useEffect(() => {
+    if (!session || !data?.settings.remindersOn) return;
+    getPushToken().then((push) => { if (push) api.registerPush(session.token, push).catch(() => {}); });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [session?.token, data?.settings.remindersOn]);
+
   const update = useCallback((f: (d: Data) => Data) => setData((d) => (d ? f(d) : d)), []);
 
   const ctx = useMemo<Ctx | null>(() => {
@@ -108,7 +115,12 @@ export function AppProvider({ children }: { children: ReactNode }) {
     };
     return {
       data, t, session, now, hearts: h.hearts, nextHeartMs: h.nextInMs,
-      setSettings: (s) => update((d) => ({ ...d, settings: { ...d.settings, ...s } })),
+      setSettings: (s) => update((d) => {
+        const settings = { ...d.settings, ...s };
+        // Hedef dil arayüz diliyle aynı olamaz
+        if (settings.target === settings.ui) settings.target = settings.ui === 'en' ? 'es' : 'en';
+        return { ...d, settings };
+      }),
       setDailyGoal: (g) => update((d) => ({ ...d, progress: { ...d.progress, dailyGoal: g } })),
       answer: (id, correct, costHeart = true) => update((d) => {
         const cards = d.cards[target] ?? {};
@@ -128,13 +140,12 @@ export function AppProvider({ children }: { children: ReactNode }) {
         return { xp: res.xp, newBadges: res.newBadges, streakUp: res.streakUp, streak: res.progress.streak, accuracy: r.total ? r.correct / r.total : 0 };
       },
       setAiTerms: (lang, terms) => update((d) => ({ ...d, aiTerms: { ...d.aiTerms, [lang]: { ...(d.aiTerms[lang] ?? {}), ...terms } } })),
-      signIn: async (s) => {
-        await saveSession(s);
-        setSession(s);
-        const push = await getPushToken();
-        if (push) api.registerPush(s.token, push).catch(() => {});
+      signIn: async (s) => { await saveSession(s); setSession(s); },
+      signOut: async () => {
+        if (session) await api.deletePush(session.token).catch(() => {});
+        await saveSession(null);
+        setSession(null);
       },
-      signOut: async () => { await saveSession(null); setSession(null); },
       withToken,
       resetAll: async () => {
         if (session) await api.deleteMe(session.token).catch((e) => { if (!(e instanceof ApiFail)) throw e; });

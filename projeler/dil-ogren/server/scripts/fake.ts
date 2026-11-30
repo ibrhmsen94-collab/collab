@@ -8,7 +8,7 @@ const config = loadConfig({ ...process.env, SESSION_SECRET: 'e2e-'.repeat(10), A
 const app = createApp({
   config,
   push: new PushStore(),
-  send: async () => {},
+  send: async () => [],
   verifyGoogle: async () => { throw new Error('no'); },
   ai: {
     tutor: async (r) => ({ reply: `¡Hola! ¿Qué quieres tomar? (${r.scenario})`, translation: 'Merhaba! Ne almak istersin?', correction: r.messages.at(-1)!.content.includes('quiero un cafe') ? 'Quiero un café.' : null, tip: 'café = kahve' }),

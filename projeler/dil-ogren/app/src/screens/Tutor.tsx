@@ -9,7 +9,7 @@ import { useApp } from '../store';
 import { useColors } from '../theme';
 
 const SCENARIOS: Scenario[] = ['free', 'cafe', 'hotel', 'directions', 'introductions', 'shopping', 'doctor'];
-interface Turn { role: 'user' | 'assistant'; content: string; extra?: TutorReply }
+interface Turn { role: 'user' | 'assistant'; content: string; sig?: string; extra?: TutorReply }
 
 export function Tutor() {
   const app = useApp();
@@ -24,6 +24,7 @@ export function Tutor() {
   const [err, setErr] = useState<string | null>(null);
   const [showTr, setShowTr] = useState<Record<number, boolean>>({});
   const scroll = useRef<ScrollViewInstance>(null);
+  const reqId = useRef(0);
 
   if (!apiConfigured) {
     return <View style={{ padding: 20 }}><MascotSays mood="sleep" text={t('tutor.offline')} /></View>;
@@ -34,19 +35,22 @@ export function Tutor() {
     if (!text || busy) return;
     const next: Turn[] = [...turns, { role: 'user', content: text }];
     setTurns(next); setInput(''); setBusy(true); setErr(null);
+    const mine = ++reqId.current;
     try {
       // Sunucu en fazla 20 mesaj kabul eder: son 19 + yeni
-      const messages: ChatMsg[] = next.slice(-19).map(({ role, content }) => ({ role, content }));
+      const messages: ChatMsg[] = next.slice(-19).map(({ role, content, sig }) => (role === 'assistant' ? { role, content, sig } : { role, content }));
       while (messages.length && messages[0].role !== 'user') messages.shift();
       const r = await app.withToken((tk) => api.tutor(tk, { target, ui, level, scenario, messages }));
-      setTurns([...next, { role: 'assistant', content: r.reply.slice(0, 800), extra: r }]);
+      if (mine !== reqId.current) return; // senaryo değişti / sohbet sıfırlandı
+      setTurns([...next, { role: 'assistant', content: r.reply, sig: r.sig, extra: r }]);
       say(r.reply, target);
     } catch (e) {
+      if (mine !== reqId.current) return;
       setErr(t(errKey(e)));
       setTurns(turns);
       setInput(text);
     } finally {
-      setBusy(false);
+      if (mine === reqId.current) setBusy(false);
       setTimeout(() => scroll.current?.scrollToEnd({ animated: true }), 50);
     }
   };
@@ -57,7 +61,7 @@ export function Tutor() {
         <H>{t('tutor.title')}</H>
         <Row style={{ marginBottom: 8 }}>
           {SCENARIOS.map((s) => (
-            <Chip key={s} testID={`sc-${s}`} label={t(`sc.${s}`)} selected={scenario === s} onPress={() => { setScenario(s); setTurns([]); }} />
+            <Chip key={s} testID={`sc-${s}`} label={t(`sc.${s}`)} selected={scenario === s} onPress={() => { reqId.current++; setBusy(false); setScenario(s); setTurns([]); setErr(null); }} />
           ))}
         </Row>
         {turns.length === 0 && <MascotSays mood="happy" text={t('tutor.hint', { lang: lang.native })} />}
@@ -84,7 +88,7 @@ export function Tutor() {
         ))}
         {busy && <Body muted>🦊 …</Body>}
         {err && <Body style={{ color: c.bad }}>{err}</Body>}
-        {turns.length > 0 && <Button small kind="ghost" label={t('tutor.reset')} onPress={() => setTurns([])} />}
+        {turns.length > 0 && <Button small kind="ghost" label={t('tutor.reset')} onPress={() => { reqId.current++; setBusy(false); setTurns([]); }} />}
       </ScrollView>
       <Row style={{ padding: 12, borderTopWidth: 2, borderColor: c.border, flexWrap: 'nowrap', maxWidth: 720, width: '100%', alignSelf: 'center' }}>
         <TextInput

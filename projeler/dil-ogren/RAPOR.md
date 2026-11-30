@@ -18,14 +18,15 @@ Yapay zekâ destekli, maskotlu dil öğrenme uygulaması. **iOS, Android ve Web*
 - Google kimlik jetonu sunucuda Google'ın açık anahtarlarıyla doğrulanır (imza, issuer, audience, email_verified); sonra kısa ömürlü HS256 oturum jetonu verilir (Google 7 gün, misafir 1 gün).
 - Jeton mobilde Keychain/Keystore'da (SecureStore, yalnızca bu cihaz), webde sadece sekme ömrü (sessionStorage).
 - Oran sınırlama: kullanıcı başına dakikalık + günlük kota, IP başına misafir oturumu sınırı, tüm sistem için günlük maliyet tavanı.
+- Sohbet geçmişindeki Fino cevapları sunucu imzalı (HMAC, oturuma bağlı): istemci modelin ağzına sahte söz koyamaz.
 - Zod ile katı girdi doğrulama (bilinmeyen alan red, uzunluk sınırları, dil beyaz listesi), 32 KB gövde sınırı, CORS izin listesi, güvenlik başlıkları, sabit zamanlı yönetici anahtarı karşılaştırması.
 - Prompt injection'a karşı: kullanıcı metni yalnızca veri; sabit sistem kuralları; yapılandırılmış (JSON şemalı) model çıktısı; ünite çıktısı istenen kimliklere ve uzunluğa göre süzülür.
 - Hatalarda içerik/kişisel veri loglanmaz, istemciye ayrıntı sızmaz. Üretimde yalnızca HTTPS sunucu adresi kabul edilir.
 - İlerleme verisi cihazda; “Tüm verilerimi sil” sunucudaki push jetonunu da siler. Bozuk/elle değiştirilmiş yerel veri güvenle varsayılanlara düşer.
 
 ## Doğrulama
-- `app`: `npx jest` → 25 test geçti; `npx tsc --noEmit` hatasız.
-- `server`: `npx vitest run` → 14 test geçti (kimlik, sahte jeton, kota, CORS, gövde sınırı, hata sızıntısı, push); `npx tsc --noEmit` hatasız.
+- `app`: `npx jest` → 27 test geçti; `npx tsc --noEmit` hatasız.
+- `server`: `npx vitest run` → 22 test geçti (kimlik, sahte jeton, kota, CORS, gövde sınırı, hata sızıntısı, push, imzalı sohbet, denetim regresyonları); `npx tsc --noEmit` hatasız.
 - `node app/e2e/smoke.js`: web derlemesi + gerçek güvenlik katmanlı sahte-YZ sunucusu (`server/scripts/fake.ts`) ile uçtan uca: karşılama → dil seçimi → ders → “Neden?” → sonuç/seri/rozet → tekrar → Fino sohbet → profil → YZ dili (Felemenkçe) hazırlama. **Geçti.** Ekranlar: `ekran-goruntuleri/`.
 - Gerçek Claude API, gerçek Google girişi ve gerçek iOS/Android cihaz **denenmedi** (anahtar/kimlik yok).
 
@@ -38,6 +39,11 @@ npm start                                           # :8787
 cd app && npm install && cp .env.example .env       # EXPO_PUBLIC_API_URL=http://localhost:8787
 npx expo start            # telefonda Expo Go ile QR, w = web
 ```
+
+## Denetim
+Denetçi ajanı 13 bulgu raporladı; hepsi düzeltildi ve yüksek önemliler için regresyon testi yazıldı:
+kota sıfırlama (`DELETE /me`), kotası dolan isteklerin sistem tavanını tüketmesi, X-Forwarded-For sahteleme (artık vekilin eklediği son değer), geçersiz isteğin kota yemesi, sınırlayıcı bellek sızıntısı (periyodik temizlik), push kaydının yalnız Google girişinde yapılması / çıkışta silinmemesi / ölü jetonlar (DeviceNotRegistered temizliği, süreli jetonlar, push kaydına oran sınırı, eşzamansız toplu yazma), hedef dilin arayüz diliyle aynı kalması, sahte asistan turu (imza), yaz saatinde dondurucu hesabı, sohbette senaryo değişimi yarışı ve boş model cevabı.
+Açık kalan: uzaktan push, `eas init` ile EAS projectId gelene kadar çalışmaz (yerel hatırlatmalar çalışır).
 
 ## Varsayımlar
 - Model: `claude-opus-5-5`, düşük efor (sohbet hızı/maliyeti), sunucu taraflı yedek model (fallbacks) açık.
