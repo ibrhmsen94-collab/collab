@@ -1,0 +1,34 @@
+{
+  "expo": {
+    "name": "Finans Asistan",
+    "slug": "finans-asistan",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "splash": { "image": "./assets/splash-icon.png", "resizeMode": "contain", "backgroundColor": "#0C121C" },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "app.finansasistan",
+      "infoPlist": {
+        "NSFaceIDUsageDescription": "Face ID is used to unlock the app.",
+        "UIBackgroundModes": ["fetch", "processing"]
+      }
+    },
+    "android": {
+      "adaptiveIcon": { "foregroundImage": "./assets/adaptive-icon.png", "backgroundColor": "#0C121C" },
+      "package": "app.finansasistan",
+      "allowBackup": false,
+      "predictiveBackGestureEnabled": false
+    },
+    "web": { "favicon": "./assets/favicon.png", "name": "Finans Asistan", "themeColor": "#000000" },
+    "plugins": [
+      "expo-localization",
+      "expo-local-authentication",
+      "expo-secure-store",
+      "expo-background-task",
+      ["expo-notifications", { "enableRemoteNotifications": false }]
+    ],
+    "extra": { "defaultServerUrl": "http://localhost:8787" }
+  }
+}
