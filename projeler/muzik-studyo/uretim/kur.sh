@@ -18,5 +18,5 @@ snapshot_download('ACE-Step/Ace-Step1.5', local_dir='ACE-Step-1.5/checkpoints', 
 snapshot_download('ACE-Step/acestep-5Hz-lm-0.6B', local_dir='ACE-Step-1.5/checkpoints/acestep-5Hz-lm-0.6B')
 PY
 GPU=$(python -c "import torch;print(int(torch.cuda.is_available()))")
-if [ "$GPU" = 1 ]; then export LM=1; else export LM=0 VAE_CHUNK=48 ACESTEP_SAVE_MEMORY=1; fi
+if [ "$GPU" = 1 ]; then export LM=1; else export LM=0 VAE_CHUNK=48 ACESTEP_SAVE_MEMORY=1 CPU_BF16=$(grep -qE "avx512_bf16|amx_bf16" /proc/cpuinfo && echo 1 || echo 0); fi
 ACESTEP_GENERATION_TIMEOUT=7200 ACESTEP_DOWNLOAD_SOURCE=huggingface HF_HUB_OFFLINE=1 python uret.py "$@"

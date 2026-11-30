@@ -37,6 +37,14 @@ def main():
                                      device="auto", offload_to_cpu=False)
     if not ok:
         sys.exit(f"DiT yüklenemedi: {msg}")
+    if os.environ.get("CPU_BF16") == "1" and str(dit.device) == "cpu":
+        # AMX/AVX512-BF16 destekli CPU'larda belleği yarıya indirir ve hızlandırır (VAE fp32 kalır).
+        import torch
+        dit.model = dit.model.to(torch.bfloat16)
+        if getattr(dit, "text_encoder", None) is not None:
+            dit.text_encoder = dit.text_encoder.to(torch.bfloat16)
+        dit.dtype = torch.bfloat16
+        import gc; gc.collect()
     llm = LLMHandler()
     use_lm = os.environ.get("LM", "1") == "1"
     if use_lm:

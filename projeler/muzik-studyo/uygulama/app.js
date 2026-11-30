@@ -460,7 +460,17 @@ function wavBlob(buf) {
   let o = 44; for (let i = 0; i < len; i++) for (let c = 0; c < ch; c++) { const v = Math.max(-1, Math.min(1, data[c][i])); dv.setInt16(o, v < 0 ? v * 0x8000 : v * 0x7fff, true); o += 2; }
   return new Blob([dv], { type: 'audio/wav' });
 }
-function download(blob, name) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); }
+// claude.ai Artifact içinde çalışıyorsa indirme yalnızca platformun 'downloads' yeteneğiyle yapılabilir (wav izinli değil, webm/mp4 izinli).
+let DL = null;
+try { if (window.claude && typeof window.claude.use === 'function') window.claude.use('downloads').then((d) => { DL = d; }).catch(() => {}); } catch { /* yok */ }
+const inArtifact = () => !!(window.claude && typeof window.claude.use === 'function');
+async function download(blob, name) {
+  if (inArtifact()) {
+    if (!DL) { toast('Bu görünümde dosya kaydı kullanılamıyor'); return; }
+    try { await DL.save({ filename: name, data: blob }); toast('Kaydedildi ✓'); }
+    catch (e) { toast(e && e.code === 'declined' ? 'Kayıt iptal edildi' : 'Kaydedilemedi: ' + ((e && e.code) || 'hata')); }
+    return;
+  } const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); }
 const safeName = (s) => (s || 'sarki').replace(/[^\p{L}\p{N}\- ]/gu, '').trim().replace(/\s+/g, '-') || 'sarki';
 async function recordFor(seconds, startFn, stopFn, name) {
   const rec = new Tone.Recorder(); Tone.getDestination().connect(rec);
@@ -470,9 +480,9 @@ async function recordFor(seconds, startFn, stopFn, name) {
   await new Promise((r) => setTimeout(r, seconds * 1000 + 600));
   clearInterval(iv); stopFn();
   const blob = await rec.stop(); Tone.getDestination().disconnect(rec); rec.dispose();
-  try { const buf = await Tone.getContext().rawContext.decodeAudioData(await blob.arrayBuffer()); download(wavBlob(buf), name + '.wav'); }
-  catch { download(blob, name + (blob.type.includes('mp4') ? '.m4a' : '.webm')); }
-  toast('Dışa aktarıldı ✓'); btn && btn.focus && btn.focus();
+  const raw = name + (blob.type.includes('mp4') ? (inArtifact() ? '.mp4' : '.m4a') : '.webm');
+  if (inArtifact()) await download(blob, raw);
+  else { try { const buf = await Tone.getContext().rawContext.decodeAudioData(await blob.arrayBuffer()); await download(wavBlob(buf), name + '.wav'); } catch { await download(blob, raw); } toast('Dışa aktarıldı ✓'); } btn && btn.focus && btn.focus();
 }
 async function exportSong() {
   await ensureAudio(); if (T.state === 'started') { T.stop(); setPlayIcon(false); }

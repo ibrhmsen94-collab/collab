@@ -1,5 +1,25 @@
 [
  {
+  "id": "01-gece-yolu",
+  "baslik": "Gece Yolu",
+  "tarz": "Türkçe pop",
+  "language": "tr",
+  "bpm": 112,
+  "keyscale": "A minor",
+  "lyrics": "[Intro]\n\n[Verse 1]\nŞehrin ışıkları sönerken\nBen hâlâ seni düşünürken\nRüzgâr fısıldar adını\nGece yolu bekler beni\n\n[Pre-Chorus]\nKalbim bir şarkı söyler\nSusmaz, hiç durmaz\n\n[Chorus]\nGece yolu, sonsuz yolu\nSensiz geçmez bu gece\nYıldızlar bizim için yanar\nGel benimle, gel bu gece\n\n[Verse 2]\nAynı sokaklar, aynı ay\nZaman akar ama sen yoksun\nBir telefon, bir mesaj\nBelki bu gece sen de uyanıksın\n\n[Chorus]\nGece yolu, sonsuz yolu\nSensiz geçmez bu gece\nYıldızlar bizim için yanar\nGel benimle, gel bu gece\n\n[Outro]",
+  "dosya": "01-gece-yolu.mp3"
+ },
+ {
+  "id": "02-neon-heart",
+  "baslik": "Neon Heart",
+  "tarz": "Synthwave",
+  "language": "en",
+  "bpm": 100,
+  "keyscale": "F# minor",
+  "lyrics": "[Intro]\n\n[Verse 1]\nChrome reflections on the highway\nCity breathing in the rain\nYou were dancing in the static\nI was calling out your name\n\n[Chorus]\nNeon heart, burning in the dark\nEvery light becomes a spark\nHold me close till morning comes\nWe are young and we are one\n\n[Verse 2]\nCassette playing our old summer\nRadio waves across the sky\nIf tomorrow never finds us\nWe will never say goodbye\n\n[Chorus]\nNeon heart, burning in the dark\nEvery light becomes a spark\nHold me close till morning comes\nWe are young and we are one\n\n[Outro]",
+  "dosya": "02-neon-heart.mp3"
+ },
+ {
   "id": "04-golden-hour",
   "baslik": "Golden Hour Coffee",
   "tarz": "Lo-fi chill (enstrümantal)",
