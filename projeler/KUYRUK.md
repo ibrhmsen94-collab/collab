@@ -51,3 +51,13 @@ Yeni proje eklemek için aşağıdaki şablonu kopyala. Ajan `BEKLIYOR` olanlar�
 - Amaç: Her gün TR+EN GTA 6 bilgilendirici dikey video (YouTube Shorts, Instagram Reels, TikTok), otomatik paylaşım.
 - Teknoloji: gunluk-reels hattı, `KANAL=gta6` (veriler `projeler/gunluk-reels/kanallar/gta6/`).
 - Bitti sayılır: o günün iki videosu galeride + push ile GitHub Actions paylaşımı tetiklenmiş.
+
+## dil-ogren
+- Durum: BITTI (anahtarlar/yayın kullanıcıda; bkz. projeler/dil-ogren/RAPOR.md → ENGEL)
+- Amaç: Maskotlu (Fino), yapay zekâ destekli, tüm platformlarda çalışan dil öğrenme uygulaması (LingoFox).
+- Gereksinimler:
+  - iOS/Android/Web; popüler dillerin çoğu (35 hedef dil).
+  - Popüler uygulamaların sistemleri (seri, can, XP, rozet, aralıklı tekrar, YZ sohbet).
+  - Google girişi, bildirim, güvenlik.
+- Teknoloji: Expo (React Native) + TypeScript; sunucu Node + Hono + Claude API
+- Bitti sayılır: testler geçer, web'de uçtan uca akış çalışır, RAPOR.md yazılmıştır.

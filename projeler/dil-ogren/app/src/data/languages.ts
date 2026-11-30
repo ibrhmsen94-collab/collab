@@ -1,0 +1,42 @@
+/** Hedef diller. `course: true` olanların hazır içeriği var; diğerleri yapay zekâ ile oluşturulur. */
+export interface Lang { code: string; name: string; native: string; flag: string; tts: string; course: boolean; rtl?: boolean; latin: boolean }
+
+export const LANGS: Lang[] = [
+  { code: 'en', name: 'English', native: 'English', flag: '🇬🇧', tts: 'en-US', course: true, latin: true },
+  { code: 'es', name: 'Spanish', native: 'Español', flag: '🇪🇸', tts: 'es-ES', course: true, latin: true },
+  { code: 'fr', name: 'French', native: 'Français', flag: '🇫🇷', tts: 'fr-FR', course: true, latin: true },
+  { code: 'de', name: 'German', native: 'Deutsch', flag: '🇩🇪', tts: 'de-DE', course: true, latin: true },
+  { code: 'it', name: 'Italian', native: 'Italiano', flag: '🇮🇹', tts: 'it-IT', course: true, latin: true },
+  { code: 'pt', name: 'Portuguese', native: 'Português', flag: '🇵🇹', tts: 'pt-PT', course: true, latin: true },
+  { code: 'tr', name: 'Turkish', native: 'Türkçe', flag: '🇹🇷', tts: 'tr-TR', course: true, latin: true },
+  { code: 'ru', name: 'Russian', native: 'Русский', flag: '🇷🇺', tts: 'ru-RU', course: true, latin: false },
+  { code: 'ar', name: 'Arabic', native: 'العربية', flag: '🇸🇦', tts: 'ar-SA', course: true, rtl: true, latin: false },
+  { code: 'ja', name: 'Japanese', native: '日本語', flag: '🇯🇵', tts: 'ja-JP', course: true, latin: false },
+  { code: 'ko', name: 'Korean', native: '한국어', flag: '🇰🇷', tts: 'ko-KR', course: true, latin: false },
+  { code: 'zh', name: 'Chinese', native: '中文', flag: '🇨🇳', tts: 'zh-CN', course: true, latin: false },
+  { code: 'nl', name: 'Dutch', native: 'Nederlands', flag: '🇳🇱', tts: 'nl-NL', course: false, latin: true },
+  { code: 'pl', name: 'Polish', native: 'Polski', flag: '🇵🇱', tts: 'pl-PL', course: false, latin: true },
+  { code: 'sv', name: 'Swedish', native: 'Svenska', flag: '🇸🇪', tts: 'sv-SE', course: false, latin: true },
+  { code: 'no', name: 'Norwegian', native: 'Norsk', flag: '🇳🇴', tts: 'nb-NO', course: false, latin: true },
+  { code: 'da', name: 'Danish', native: 'Dansk', flag: '🇩🇰', tts: 'da-DK', course: false, latin: true },
+  { code: 'fi', name: 'Finnish', native: 'Suomi', flag: '🇫🇮', tts: 'fi-FI', course: false, latin: true },
+  { code: 'el', name: 'Greek', native: 'Ελληνικά', flag: '🇬🇷', tts: 'el-GR', course: false, latin: false },
+  { code: 'cs', name: 'Czech', native: 'Čeština', flag: '🇨🇿', tts: 'cs-CZ', course: false, latin: true },
+  { code: 'ro', name: 'Romanian', native: 'Română', flag: '🇷🇴', tts: 'ro-RO', course: false, latin: true },
+  { code: 'hu', name: 'Hungarian', native: 'Magyar', flag: '🇭🇺', tts: 'hu-HU', course: false, latin: true },
+  { code: 'uk', name: 'Ukrainian', native: 'Українська', flag: '🇺🇦', tts: 'uk-UA', course: false, latin: false },
+  { code: 'he', name: 'Hebrew', native: 'עברית', flag: '🇮🇱', tts: 'he-IL', course: false, rtl: true, latin: false },
+  { code: 'fa', name: 'Persian', native: 'فارسی', flag: '🇮🇷', tts: 'fa-IR', course: false, rtl: true, latin: false },
+  { code: 'hi', name: 'Hindi', native: 'हिन्दी', flag: '🇮🇳', tts: 'hi-IN', course: false, latin: false },
+  { code: 'bn', name: 'Bengali', native: 'বাংলা', flag: '🇧🇩', tts: 'bn-BD', course: false, latin: false },
+  { code: 'ur', name: 'Urdu', native: 'اردو', flag: '🇵🇰', tts: 'ur-PK', course: false, rtl: true, latin: false },
+  { code: 'id', name: 'Indonesian', native: 'Bahasa Indonesia', flag: '🇮🇩', tts: 'id-ID', course: false, latin: true },
+  { code: 'ms', name: 'Malay', native: 'Bahasa Melayu', flag: '🇲🇾', tts: 'ms-MY', course: false, latin: true },
+  { code: 'vi', name: 'Vietnamese', native: 'Tiếng Việt', flag: '🇻🇳', tts: 'vi-VN', course: false, latin: true },
+  { code: 'th', name: 'Thai', native: 'ไทย', flag: '🇹🇭', tts: 'th-TH', course: false, latin: false },
+  { code: 'fil', name: 'Filipino', native: 'Filipino', flag: '🇵🇭', tts: 'fil-PH', course: false, latin: true },
+  { code: 'sw', name: 'Swahili', native: 'Kiswahili', flag: '🇰🇪', tts: 'sw-KE', course: false, latin: true },
+  { code: 'az', name: 'Azerbaijani', native: 'Azərbaycanca', flag: '🇦🇿', tts: 'az-AZ', course: false, latin: true },
+];
+
+export const langOf = (code: string) => LANGS.find((l) => l.code === code) ?? LANGS[0];
