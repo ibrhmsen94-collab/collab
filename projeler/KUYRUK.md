@@ -37,7 +37,7 @@ Yeni proje eklemek için aşağıdaki şablonu kopyala. Ajan `BEKLIYOR` olanlar�
 - Çıktı: `projeler/ai-para-takip/raporlar/YYYY-MM-DD.md`, günlük notlar `projeler/ai-para-takip/haberler.md`.
 
 ## finans-asistan
-- Durum: DEVAM
+- Durum: BITTI (canlı veri/API anahtarı/push/broker/yayın: ENGEL — bkz. projeler/finans-asistan/RAPOR.md)
 - Amaç: Tüm piyasaları (hisse, BIST, endeks, kripto, döviz, emtia) kapsayan, yapay zekâ asistanı tüm sisteme entegre, Apple arayüzlü, güvenliği yüksek finans uygulaması.
 - Gereksinimler:
   - Popüler uygulamalar (TradingView, Yahoo Finance, Robinhood, eToro, Trade Republic, Apple Stocks) referans alınır (`arastirma/`).
