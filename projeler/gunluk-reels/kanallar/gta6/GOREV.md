@@ -1,6 +1,6 @@
 # GTA 6 günlük video görevi (her gün 17:00, Europe/Istanbul)
 
-Çalışma dizini: `projeler/gunluk-reels/`. Dal: `claude/affectionate-hawking-t8ex5a`. Tüm komutlar `KANAL=gta6` ile çalışır.
+Çalışma dizini: `projeler/gunluk-reels/`. Dal: `main`. Tüm komutlar `KANAL=gta6` ile çalışır.
 Veriler: `kanallar/gta6/icerik/TARIH.json`, çıktı `kanallar/gta6/cikti/TARIH/`. Şablon (`sablon-gorsel/`), ses ve paylaşım kodu günlük reels ile ortak.
 
 1. `git pull`. `TARIH` = bugün (`node -e "import('./uret.mjs').then(m=>console.log(m.bugun()))"`).
@@ -31,7 +31,7 @@ Veriler: `kanallar/gta6/icerik/TARIH.json`, çıktı `kanallar/gta6/cikti/TARIH/
 7. **Galeri:** `GUNLUK_GOREV.md` 7. madde; farklar: `KANAL=gta6 node galeri.mjs TARIH <tr_url> <en_url>`,
    `doc_id: "gta6-TARIH"`, `file_path: kanallar/gta6/cikti/TARIH/galeri-satir.json`.
 8. `RAPOR.md` "Üretim günlüğü"ne: `- TARIH — [GTA 6] konu — durum`.
-9. Commit (`GTA6 TARIH: <konu>`) ve `git push -u origin claude/affectionate-hawking-t8ex5a`. Push, YouTube/Instagram/TikTok
+9. Commit (`GTA6 TARIH: <konu>`) ve `git push -u origin main`. Push, YouTube/Instagram/TikTok
    paylaşımını GitHub Actions (`reels-paylas.yml`) ile tetikler. Reddedilirse `git pull --no-rebase` + tekrar; ağ hatasında 4 kez dene.
 10. Kısa Türkçe özet: konu + galeri linki https://claude.ai/artifact/HLbVYda1atZmYiADcYyCeS
 
@@ -39,5 +39,5 @@ Kurallar: platformlara kendin yükleme yapma; hata olursa günlüğe `ENGEL` + n
 
 **Önceden üretilmiş gün:** O günün videosu (`kanallar/gta6/cikti/TARIH/reels-TARIH-tr.mp4`) depoda zaten varsa yeniden üretme;
 yalnızca paylaşımı tetikle: `mcp__github__actions_run_trigger` (gerekirse ToolSearch ile yükle) — owner `ibrhmsen94-collab`,
-repo `collab`, method `run_workflow`, workflow_id `reels-paylas.yml`, ref `claude/affectionate-hawking-t8ex5a`,
+repo `collab`, method `run_workflow`, workflow_id `reels-paylas.yml`, ref `main`,
 inputs `{"tarih": "TARIH", "kanal": "gta6"}`. Sonra bitir. (Push ile gelen gelecek tarihli videolar otomatik paylaşılmaz.)

@@ -1,6 +1,6 @@
 # Günlük Reels görevi (her gün 06:00, Europe/Istanbul)
 
-Çalışma dizini: `projeler/gunluk-reels/`. Dal: `claude/affectionate-hawking-t8ex5a` (GTA 6 kanalıyla ortak dal).
+Çalışma dizini: `projeler/gunluk-reels/`. Dal: `main` (tüm projelerin ortak ana dalı).
 
 1. `git pull` ile dalı güncelle. `TARIH` = bugün (Europe/Istanbul, `node -e "import('./uret.mjs').then(m=>console.log(m.bugun()))"`).
 2. **Konu seç:** `icerik/*.json` içindeki `konu` alanlarına bak, son 60 günde işlenmemiş, merak uyandıran, bilgilendirici bir konu seç
@@ -30,7 +30,7 @@
    `action: "set"`, `collection: "videolar"`, `doc_id: TARIH`, `file_path: cikti/TARIH/galeri-satir.json` ile satırı yaz.
    Sayfanın kendisini yeniden yayımlama.
 8. `RAPOR.md` sonundaki "Üretim günlüğü"ne tek satır ekle: `- TARIH — konu — durum`.
-9. Commit (`Reels TARIH: <konu>`) ve `git push -u origin claude/affectionate-hawking-t8ex5a`. Bu push YouTube/Instagram/TikTok
+9. Commit (`Reels TARIH: <konu>`) ve `git push -u origin main`. Bu push YouTube/Instagram/TikTok
    paylaşımını (GitHub Actions) tetikler; reddedilirse `git pull --no-rebase` sonra tekrar, ağ hatasında 4 kez dene.
    Yine olmazsa videolar galeride kalır; özetinde "sosyal medyaya paylaşılamadı" diye belirt.
 10. Kullanıcıya kısa Türkçe özet: konu + galeri linki https://claude.ai/artifact/HLbVYda1atZmYiADcYyCeS
@@ -39,5 +39,5 @@ Kurallar: platformlara kendin yükleme yapma; paylaşımı push sonrası GitHub 
 
 **Önceden üretilmiş gün:** O günün videosu (`cikti/TARIH/reels-TARIH-tr.mp4`) depoda zaten varsa yeniden üretme;
 yalnızca paylaşımı tetikle: `mcp__github__actions_run_trigger` (gerekirse ToolSearch ile yükle) — owner `ibrhmsen94-collab`,
-repo `collab`, method `run_workflow`, workflow_id `reels-paylas.yml`, ref `claude/affectionate-hawking-t8ex5a`,
+repo `collab`, method `run_workflow`, workflow_id `reels-paylas.yml`, ref `main`,
 inputs `{"tarih": "TARIH", "kanal": ""}`. Sonra bitir. (Push ile gelen gelecek tarihli videolar otomatik paylaşılmaz.)

@@ -2,7 +2,7 @@ name: Reels paylaş (YouTube, Instagram, TikTok)
 
 on:
   push:
-    branches: [claude/affectionate-hawking-t8ex5a]
+    branches: [main]
     paths:
       - "projeler/gunluk-reels/cikti/**/reels-*.mp4"
       - "projeler/gunluk-reels/kanallar/*/cikti/**/reels-*.mp4"
@@ -29,6 +29,8 @@ permissions:
 
 jobs:
   paylas:
+    # PR birleştirmeleri (Merge commit) eski videoları tekrar yüklemesin; yalnızca günlük push ve elle tetikleme
+    if: github.event_name == 'workflow_dispatch' || !startsWith(github.event.head_commit.message, 'Merge')
     runs-on: ubuntu-latest
     timeout-minutes: 45
     defaults:

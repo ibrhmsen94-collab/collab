@@ -50,4 +50,4 @@ Kurulmazsa `SES_MOTORU=yedek` ile Piper(TR)/Kokoro(EN) kullanılır — kalitesi
 2. Artifact `asset: true`, `url: https://claude.ai/artifact/HLbVYda1atZmYiADcYyCeS`, `file_paths: [tr.mp4, en.mp4]` (mutlak).
 3. `galeri.mjs` → ArtifactData `set`, `collection: videolar`, `doc_id: TARIH` (GTA: `gta6-TARIH`), `file_path: .../galeri-satir.json`.
 4. Kullanıcı elle yüklüyor: istediğinde mp4'leri `SendUserFile` (display `attach`) ile tek tek gönder, zip'leme.
-5. Commit + push yalnızca `claude/affectionate-hawking-t8ex5a`. Aynı videoyu galeriye iki kez yükleme.
+5. Commit + push yalnızca `main`. Aynı videoyu galeriye iki kez yükleme.
