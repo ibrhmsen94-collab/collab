@@ -1,6 +1,6 @@
 # Otomatik paylaşım kurulumu (YouTube, Instagram, TikTok)
 
-Her sabah yeni video `claude/gracious-pascal-i9slax` dalına geldiğinde GitHub Actions (`.github/workflows/reels-paylas.yml`)
+Her sabah yeni video `main` dalına geldiğinde GitHub Actions (`.github/workflows/reels-paylas.yml`)
 TR ve EN videoyu aynı hesaplara yükler. Gizli anahtarlar yalnızca **GitHub Secrets**'ta durur.
 Secret eklemek: GitHub'da depo → **Settings → Secrets and variables → Actions → New repository secret**.
 
