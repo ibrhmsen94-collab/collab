@@ -1,0 +1,72 @@
+{
+  "expo": {
+    "name": "Uykum",
+    "slug": "uykum",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "backgroundColor": "#000000",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "app.uykum",
+      "infoPlist": {
+        "NSMotionUsageDescription": "Yatağına koyduğun telefonun hareketlerinden uyku evrelerini ölçmek için kullanılır. Veriler cihazdan çıkmaz.",
+        "NSFaceIDUsageDescription": "Uygulama kilidini açmak için Face ID kullanılır.",
+        "ITSAppUsesNonExemptEncryption": false,
+        "RCTAsyncStorageExcludeFromBackup": true
+      },
+      "privacyManifests": {
+        "NSPrivacyTracking": false,
+        "NSPrivacyTrackingDomains": [],
+        "NSPrivacyCollectedDataTypes": [],
+        "NSPrivacyAccessedAPITypes": [
+          { "NSPrivacyAccessedAPIType": "NSPrivacyAccessedAPICategoryUserDefaults", "NSPrivacyAccessedAPITypeReasons": ["CA92.1"] }
+        ]
+      }
+    },
+    "android": {
+      "package": "app.uykum",
+      "allowBackup": false,
+      "adaptiveIcon": {
+        "backgroundColor": "#5856D6",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "monochromeImage": "./assets/android-icon-foreground.png"
+      },
+      "permissions": [
+        "android.permission.POST_NOTIFICATIONS",
+        "android.permission.SCHEDULE_EXACT_ALARM",
+        "android.permission.USE_EXACT_ALARM",
+        "android.permission.WAKE_LOCK",
+        "android.permission.VIBRATE",
+        "android.permission.RECEIVE_BOOT_COMPLETED",
+        "android.permission.USE_BIOMETRIC"
+      ],
+      "blockedPermissions": [
+        "android.permission.ACCESS_FINE_LOCATION",
+        "android.permission.ACCESS_COARSE_LOCATION",
+        "android.permission.READ_CONTACTS",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE",
+        "android.permission.SYSTEM_ALERT_WINDOW"
+      ],
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "bundler": "metro"
+    },
+    "plugins": [
+      "expo-localization",
+      ["expo-local-authentication", { "faceIDPermission": "Uygulama kilidini açmak için Face ID kullanılır." }],
+      ["expo-notifications", { "enableRemoteNotifications": false }],
+      ["expo-sensors", { "motionPermission": "Yatağına koyduğun telefonun hareketlerinden uyku evrelerini ölçmek için kullanılır. Veriler cihazdan çıkmaz." }],
+      ["expo-audio", {
+        "microphonePermission": "İsteğe bağlı: uyurken yalnızca ortam ses seviyesi (horlama/gürültü) ölçülür. Ses kaydı saklanmaz, cihazdan çıkmaz.",
+        "recordAudioAndroid": true,
+        "enableBackgroundRecording": true,
+        "enableBackgroundPlayback": false
+      }]
+    ]
+  }
+}
