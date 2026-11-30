@@ -18,7 +18,7 @@ export interface Alert {
   kind: AlertKind;
   /** portfolio_drawdown için boş */
   symbol?: string;
-  /** Eşik: fiyat, yüzde (change_pct/drawdown: 5 = %5) veya RSI değeri */
+  /** Eşik: fiyat, yüzde (drawdown: 5 = %5; change_pct işaretli: −5 = %5 düşüş) veya RSI değeri */
   threshold: number;
   /** Tetiklendikten sonra tekrar tetiklenmesi için gereken süre (ms) */
   cooldownMs?: number;
@@ -72,7 +72,8 @@ export function evaluateAlert(a: Alert, ctx: AlertContext): Triggered | null {
       if (q) { value = q.price; hit = q.price <= a.threshold; }
       break;
     case 'change_pct':
-      if (q) { value = q.changePct; hit = Math.abs(q.changePct) >= Math.abs(a.threshold); }
+      // İşarete göre: +5 → %5 ve üzeri yükseliş, −5 → %5 ve üzeri düşüş. 0 anlamsız → tetiklenmez.
+      if (q && a.threshold !== 0) { value = q.changePct; hit = a.threshold > 0 ? q.changePct >= a.threshold : q.changePct <= a.threshold; }
       break;
     case 'rsi_above':
     case 'rsi_below': {

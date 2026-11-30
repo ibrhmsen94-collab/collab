@@ -13,14 +13,17 @@ finans-asistan/
                              volatilite, Sharpe, maks. düşüş, korelasyon, tarihsel VaR, teknik özet
     risk.ts                  işlem öncesi risk kontrolü, portföy sağlık puanı, profiller
     alerts.ts                alarm değerlendirici (8 tür, bekleme süresi, tek seferlik)
-    catalog.ts, fx.ts, mock-market.ts, types.ts
+    portfolio-risk.ts        EUR değerleme, tarihe hizalı korelasyon/değer serisi, işlem öncesi rapor (sunucu ve demo modu ortak)
+    fx.ts                    EUR kur çiftleri (13 para birimi), alt birimler (GBp ÷100); kur yoksa null
+    catalog.ts, mock-market.ts, types.ts
   server/                    Node 22 + TypeScript + Fastify
     src/providers/           CoinGecko, Frankfurter (ECB), Yahoo chart, Mock; MarketService (TTL+LRU, in-flight dedupe, toplu fiyat)
     src/news/rss.ts          sabit allowlist RSS/Atom toplayıcı, DTD reddi, HTML temizleme
     src/ai/                  Claude asistanı (toolRunner + betaZodTool, 7 araç, SSE)
     src/security/auth.ts     isteğe bağlı HMAC imzalı cihaz jetonu
+    src/security/budget.ts   asistan için günlük istek/token bütçesi
     src/app.ts               rotalar, helmet, CORS allowlist, rate limit, sıkıştırma, zod doğrulama
-    test/                    vitest (8 dosya)
+    test/                    vitest (11 dosya)
   app/                       Expo SDK 58 + React Native + TypeScript
     App.tsx                  sekmeler (blur tab bar), gezinme, biyometrik kilit, ön planda alarm kontrolü
     src/screens/             Piyasalar, İzleme, Varlık detayı, Kağıt işlem, Portföy, Haberler, Asistan, Ayarlar, Uyarı merkezi
@@ -64,7 +67,7 @@ finans-asistan/
 - `@anthropic-ai/sdk` 1.14.0 kullanılır. Asistan `client.beta.messages.toolRunner` ile çalışır ve 7 aracı `betaZodTool` (zod) ile tanımlanmıştır: `get_quotes`, `get_history`, `technical_analysis`, `get_news`, `portfolio_risk`, `pretrade_check`, `compare_assets`.
 - İstek parametreleri:
   - model `claude-opus-5-5` (`ASSISTANT_MODEL` ile değiştirilebilir)
-  - `stream: true`, `max_tokens: 64000`
+  - `stream: true`, `max_tokens: 16000` (maliyet/kötüye kullanım sınırı; akış korunur)
   - `thinking: {type: "adaptive"}`, `output_config: {effort: "medium"}`
   - `betas: ["server-side-fallback-2026-07-01"]`, `fallbacks: "default"`. SDK tipi bunu doğrudan destekliyor, ek bir uyarlama gerekmedi.
   - `max_iterations: 8`, `thread: false`
@@ -73,6 +76,8 @@ finans-asistan/
 - **Hata yönetimi:** SDK'nın tipli hata sınıfları en özelden genele sıralı bir zincirle eşlenir: Authentication/PermissionDenied, RateLimit, BadRequest, NotFound, ConnectionTimeout, Connection, InternalServer, APIError.
 - **Prompt caching:** Sistem istemi sabittir ve `cache_control: ephemeral` ile önbelleğe alınır. Dil, zaman, ekran ve portföy bağlamı son kullanıcı mesajına eklenir; böylece önbellek öneki bozulmaz.
 - **Sistem istemi:** Yatırım tavsiyesi olmadığını belirtir, risk-önce yaklaşımı uygular, garanti vaadini yasaklar. Kaynak ve veri zamanını söyletir. Kullanıcının dilinde (EN/TR/DE) yanıt verir, varsayılan para birimi EUR'dur.
+- **Bağlantı iptali:** İstemci bağlantıyı yanıt bitmeden kapatırsa (`reply.raw` 'close' + `writableFinished` kontrolü) SDK isteği `AbortSignal` ile iptal edilir. Önceki sürümde `req.raw` 'close' gövde okununca tetiklendiği için her istek iptal oluyordu; gerçek HTTP dinleyicili test eklendi.
+- **Günlük bütçe:** cihaz (geçerli jeton) veya IP başına günlük istek ve token sınırı (`ASSISTANT_DAILY_REQUESTS`=50, `ASSISTANT_DAILY_TOKENS`=400000). Token, tüm araç döngüsü turlarının `usage` toplamından (girdi + çıktı + önbelleğe yazma) sayılır; aşımda 429 `assistant_budget_exceeded`.
 - **Anahtar yoksa:** `POST /api/assistant/chat` 503 `assistant_unavailable` döner. Uygulama bu durumda yerel demo yanıtına geçer.
 - **Testler:** SDK sahte istemciyle değiştirilir, ağ kullanılmaz.
 
@@ -104,17 +109,17 @@ Uygulamanın varsayılan sunucu adresi `app.json` dosyasındaki `extra.defaultSe
 - **Sunucu tip denetimi:** `tsc --noEmit` hatasız.
 - **Sunucu `vitest run`:**
   ```
-  Test Files  8 passed (8)
-       Tests  136 passed (136)
+  Test Files  11 passed (11)
+       Tests  162 passed (162)
   ```
-  Kapsam: göstergeler (bilinen değerler, Wilder RSI örnek serisi dahil), risk motoru, alarmlar, önbellek, sağlayıcı ayrıştırıcıları (sahte fetch), SSRF koruması, RSS (XXE reddi, XSS temizleme), rotalar (inject), güvenlik (başlıklar, CORS, rate limit, boyut sınırı, HMAC jeton, cihaz izolasyonu), asistan (parametreler, akış, refusal, hata zinciri, araçlar).
+  Kapsam: göstergeler (bilinen değerler, Wilder RSI örnek serisi dahil), risk motoru, alarmlar, önbellek, sağlayıcı ayrıştırıcıları (sahte fetch), SSRF koruması, RSS (XXE reddi, XSS temizleme, yalnız https), rotalar (inject), güvenlik (başlıklar, CORS, rate limit, TRUST_PROXY, boyut sınırı, HMAC jeton, cihaz izolasyonu), asistan (parametreler, akış, refusal, hata zinciri, araçlar). Denetim sonrası eklenenler: gerçek HTTP dinleyiciyle SSE (iptal edilmeme + istemci kopunca iptal), günlük bütçe, kur yoksa kritik bulgu, GBp ve sonek→para birimi, tarihe göre hizalama, tek kaldıraç modeli, işaretli değişim alarmı.
 - **Uygulama tip denetimi:** `tsc --noEmit` hatasız.
 - **Uygulama `jest`:**
   ```
   Test Suites: 7 passed, 7 total
-  Tests:       42 passed, 42 total
+  Tests:       49 passed, 49 total
   ```
-  Kapsam: i18n anahtar ve yer tutucu eşitliği (EN/TR/DE), biçimlendirme, kağıt işlem ve değerleme, depolama doğrulaması, grafik geometrisi, alarm ve gelen kutusu, API istemcisi (demo'ya geçiş, toplu sorgu ve birleştirme, 4xx/5xx ayrımı, cihaz jetonu, demo sohbet).
+  Kapsam: i18n anahtar ve yer tutucu eşitliği (EN/TR/DE), sunucu adresi https kuralı, kuru olmayan pozisyonun toplam dışı kalması, işaretli değişim alarmı, biçimlendirme, kağıt işlem ve değerleme, depolama doğrulaması, grafik geometrisi, alarm ve gelen kutusu, API istemcisi (demo'ya geçiş, toplu sorgu ve birleştirme, 4xx/5xx ayrımı, cihaz jetonu, demo sohbet).
 - **Web derlemesi:** `npx expo export --platform web` başarılı (`Exported: dist`, tek bundle ~790 KB).
 - **E2E (`node e2e/smoke.js`):** `E2E OK`. Test edilen akış:
   1. Sunucu modunda piyasalar, kategori ve arama
@@ -123,7 +128,7 @@ Uygulamanın varsayılan sunucu adresi `app.json` dosyasındaki `extra.defaultSe
   4. 5× kaldıraç → engellendi
   5. Portföy ve sağlık puanı, uyarı merkezinde alarmın tetiklenmesi
   6. Haber AI özeti (demo), asistan bağlamı ve ikinci mesaj
-  7. Ayarlar: sunucu durumu, dil DE→TR
+  7. Ayarlar: sunucu durumu, dil DE→TR, localhost dışı http adresinin reddi
   8. Sayfa yenileme sonrası kalıcılık
   9. Koyu tema
   10. Sunucuya ulaşılamayınca demo modu
@@ -139,15 +144,18 @@ Uygulamanın varsayılan sunucu adresi `app.json` dosyasındaki `extra.defaultSe
 - Yapılandırma hataları değer içermez (anahtar sızmaz). Logger `authorization`, `cookie` ve `x-api-key` başlıklarını gizler.
 - `@fastify/helmet` ile CSP `default-src 'none'`, HSTS, nosniff, frame koruması ve CORP uygulanır.
 - CORS yalnızca allowlist'teki kökenlere izin verir (`CORS_ORIGINS`).
-- Rate limit IP + uç nokta bazlıdır (varsayılan 120/dk). Asistan için ayrı ve sıkı bir limit var (10/dk). Cihaz kaydı 5/saat ile sınırlı.
+- Rate limit anahtarı uç noktadan bağımsızdır: geçerli cihaz jetonu varsa cihaz, yoksa istemci IP'si (varsayılan 120/dk). Asistan için ayrı limit (10/dk) ve günlük bütçe var. Cihaz kaydı IP başına 3/saat.
+- `TRUST_PROXY` (varsayılan kapalı): kapalıyken `X-Forwarded-For` yok sayılır; ters vekil arkasında `true`, atlama sayısı veya güvenilir IP/CIDR listesi verilir.
 - Tüm girdiler zod ile doğrulanır. Semboller beyaz liste regex'inden geçer. İstek gövdesi en fazla 64 KB'dır. Bozuk JSON 400 döner, iç hata ayrıntısı sızdırılmaz.
 - **SSRF koruması:** dış istekler yalnızca sabit host allowlist'ine, yalnızca https üzerinden yapılır. Yönlendirme izlenmez (`redirect: error`). Zaman aşımı ve yanıt boyutu sınırı uygulanır. RSS kaynakları sabittir; kullanıcı URL veremez.
-- RSS'te DOCTYPE/ENTITY içeren belge reddedilir (XXE ve "billion laughs" koruması). HTML temizlenir; yalnız http(s) bağlantılar kabul edilir.
+- RSS'te DOCTYPE/ENTITY içeren belge reddedilir (XXE ve "billion laughs" koruması). HTML temizlenir; yalnız https bağlantılar kabul edilir.
 - İsteğe bağlı cihaz kimlik doğrulaması (`REQUIRE_AUTH=true`, `AUTH_SECRET`):
   - Jeton HMAC-SHA256 imzalıdır ve süresi vardır; doğrulamada `timingSafeEqual` kullanılır.
-  - Alarmlar cihazlar arasında yalıtılmıştır.
+  - Alarmlar cihazlar arasında yalıtılmıştır. Alarm ve push uçları geçerli cihaz jetonu ister (jetonsuz 401, kimlik doğrulama yapılandırılmamışsa 503 `device_auth_disabled`).
+  - Authorization başlığı gönderilmişse geçerli olmak zorundadır; geçersiz jeton hiçbir uçta anonime düşmez (401 `invalid_token`).
 - **Uygulama tarafı:**
   - `expo-local-authentication` ile Face ID/Touch ID kilidi; arka plana geçince yeniden kilitlenir ve uygulama değiştiricide içerik örtülür.
+  - Sunucu adresi için https zorunlu; düz http yalnızca localhost/127.0.0.1 için kabul edilir (kayıtlı güvensiz adres varsayılana döner).
   - Hassas ayarlar (sunucu adresi, kilit, cihaz jetonu) `expo-secure-store` içinde, `WHEN_UNLOCKED_THIS_DEVICE_ONLY` ile tutulur.
   - Depolanan veri yüklenirken şema doğrulamasından geçer.
   - Android'de `allowBackup: false`.
@@ -155,7 +163,10 @@ Uygulamanın varsayılan sunucu adresi `app.json` dosyasındaki `extra.defaultSe
 ## Varsayımlar
 - Gezinme için adet-takibi örneğindeki gibi uygulama içi durum kullanıldı, Expo Router kullanılmadı. Varlık detayı bindirme ekran, işlem ve uyarı merkezi pageSheet modal olarak açılıyor.
 - Sanal hesap 10.000 € ile başlıyor. Komisyon ve vergi simüle edilmiyor. Açığa satış ve kaldıraçlı işlem gerçekleştirilmiyor; kaldıraç yalnız risk kontrolünde değerlendiriliyor.
-- Portföy değer serisi, geçmiş fiyatlar güncel kurla çevrilerek yaklaşık hesaplanıyor (kur geçmişi ihmal edildi).
+- Portföy değer serisi ve korelasyonlar ortak işlem günlerine (UTC gün anahtarı) hizalanarak hesaplanıyor; değer serisi güncel kurla yaklaşık (kur geçmişi ihmal edildi).
+- **Kur:** EUR kuru alınamayan para biriminde 1 varsayılmaz. İşlem öncesi kontrol kritik `fx_unavailable` bulgusuyla işlemi engeller; portföyde o pozisyon toplamların dışında kalır ve sağlıkta kritik bulgu olarak görünür. Londra (.L) fiyatları peni (GBp) olarak ÷100 çevrilir. Sonek→para birimi eşlemesi (.T JPY, .HK HKD, .SW CHF, .TO CAD, .ST SEK, .OL NOK, .CO DKK, .AX AUD, .DE/.PA/.AS… EUR); bilinmeyen sonekte teklifteki para birimi kullanılır, USD uydurulmaz.
+- **Kaldıraç (tek model):** teminat = adet × fiyat (nakitten çıkar), maruziyet = teminat × kaldıraç. Nakit kontrolü teminata; risk, pozisyon ağırlığı ve kategori payı maruziyete göre.
+- **Günlük değişim alarmı işaretli:** +5 = %5 ve üzeri yükseliş, −5 = %5 ve üzeri düşüş.
 - Risk profili sınırları:
 
   | Profil | İşlem başına risk | Pozisyon | Kripto payı | Kaldıraç |
@@ -173,6 +184,8 @@ Uygulamanın varsayılan sunucu adresi `app.json` dosyasındaki `extra.defaultSe
 - **Asistan gerçek API ile denenmedi** (anahtar yok). Akış, araçlar ve hata yolları sahte SDK ile test edildi.
 - Sparkline'lar sembol başına ayrı `history` isteği yapıyor (önbellekli). Çok büyük listeler için toplu sparkline uç noktası eklenebilir.
 - Arka plan kontrolü işletim sistemine bağlıdır: en sık ~15 dakikada bir çalışır, gecikebilir veya atlanabilir. Gerçek zamanlı değildir.
+- Sunucu adresi kuralı nedeniyle telefondan yerel ağdaki geliştirme sunucusuna (ör. http://192.168.x.x) bağlanmak için https (ör. tünel) gerekir.
+- Asistan bütçesi ve alarmlar bellek içindedir; çok örnekli dağıtımda paylaşılan depo (ör. Redis) gerekir.
 - Web'de SecureStore yoktur; hassas ayarlar web'de AsyncStorage (localStorage) içinde tutulur.
 - Native (iOS/Android) cihazda çalıştırma testi yapılmadı. Yalnızca web derlemesi ve e2e çalıştırıldı.
 

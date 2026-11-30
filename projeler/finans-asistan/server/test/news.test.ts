@@ -55,3 +55,10 @@ describe('NewsService', () => {
     expect(f.calls).toHaveLength(4);
   });
 });
+
+describe('yalnız https bağlantılar', () => {
+  it('http bağlantılı öğe atılır', () => {
+    const x = `<rss><channel><item><title>A</title><link>http://insecure.example.com/a</link></item><item><title>B</title><link>https://ok.example.com/b</link></item></channel></rss>`;
+    expect(parseFeed(x, 's').map((i) => i.title)).toEqual(['B']);
+  });
+});

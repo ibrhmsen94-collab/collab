@@ -1,4 +1,4 @@
-import { decimalsFor, fmtMoney, fmtPct, fmtPrice, parseDecimal } from './format';
+import { decimalsFor, fmtMoney, fmtPct, fmtPrice, parseDecimal, parseSignedDecimal } from './format';
 
 describe('biçimlendirme', () => {
   it('yüzde dile göre', () => {
@@ -22,5 +22,14 @@ describe('biçimlendirme', () => {
     expect(parseDecimal('1,5')).toBe(1.5);
     expect(parseDecimal(' 10 ')).toBe(10);
     for (const bad of ['', 'abc', '-1', '1e5', '1,2,3', '0x10']) expect(parseDecimal(bad)).toBeNull();
+  });
+});
+
+describe('işaretli ondalık', () => {
+  it('eksi ve unicode eksi', () => {
+    expect(parseSignedDecimal('-5')).toBe(-5);
+    expect(parseSignedDecimal('−2,5')).toBe(-2.5);
+    expect(parseSignedDecimal('3')).toBe(3);
+    for (const bad of ['', '--1', '-', 'x', '1-']) expect(parseSignedDecimal(bad)).toBeNull();
   });
 });

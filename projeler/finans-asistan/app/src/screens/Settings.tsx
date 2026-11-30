@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import { Platform, ScrollView, Text, TextInput, View } from 'react-native';
 import { PROFILES } from '../../../shared/risk';
 import type { RiskProfile } from '../../../shared/types';
+import { serverUrlError } from '../core/storage';
 import { LANGS } from '../i18n';
 import { ensurePermission, expoPushToken, setBackgroundChecks } from '../notifications';
 import { useStore } from '../store';
@@ -28,7 +29,8 @@ export function SettingsScreen({ header }: { header: React.ReactElement }) {
 
   const saveUrl = async () => {
     const u = url.trim().replace(/\/+$/, '');
-    if (!/^https?:\/\/[^\s/]+/.test(u)) return setUrlErr(t('set.invalidUrl'));
+    const err = serverUrlError(u);
+    if (err) return setUrlErr(t(err === 'https_required' ? 'set.httpsRequired' : 'set.invalidUrl'));
     setUrlErr('');
     setSecure({ serverUrl: u });
     setTesting(true);
@@ -89,7 +91,7 @@ export function SettingsScreen({ header }: { header: React.ReactElement }) {
         <SwitchRow testID="set-bio" title={t('set.biometric')} value={sec.biometricLock} onChange={(v) => void toggleBio(v)} disabled={Platform.OS === 'web' || !bioOk} last />
       </Section>
 
-      <Section header={t('set.server')} footer={urlErr || t('set.serverHint')}>
+      <Section header={t('set.server')} footer={<Text testID="set-url-msg">{urlErr || t('set.serverHint')}</Text>}>
         <View style={{ paddingHorizontal: 16, paddingVertical: 10 }}>
           <Text style={[ty.footnote, { color: c.muted }]}>{t('set.serverUrl')}</Text>
           <TextInput testID="set-url" value={url} onChangeText={setUrl} autoCapitalize="none" autoCorrect={false} keyboardType="url" style={[ty.body, { color: c.text, paddingVertical: 6, outlineStyle: 'none' } as object]} accessibilityLabel={t('set.serverUrl')} />

@@ -1,11 +1,18 @@
-// Sunucuya ulaşılamadığında kullanılan yerleşik demo uygulaması (sunucu yanıt şekilleriyle aynı).
+// Sunucuya ulaşılamadığında kullanılan yerleşik demo uygulaması.
+// Değerleme/risk hesapları sunucuyla AYNI ortak koddan (shared/portfolio-risk) gelir.
 import { resolveAsset, searchCatalog } from '../../../shared/catalog';
-import { toEurFactor, fxSymbolsFor } from '../../../shared/fx';
-import { atr, mean, returnCorrelation, technicalSummary, volatility } from '../../../shared/indicators';
+import { technicalSummary } from '../../../shared/indicators';
 import { mockHistory, mockNews, mockQuote, RANGE_SPEC } from '../../../shared/mock-market';
-import { portfolioHealth, pretradeCheck, type HoldingValue } from '../../../shared/risk';
+import { fxSymbolsFor } from '../../../shared/fx';
+import { portfolioReport, pretradeReport } from '../../../shared/portfolio-risk';
 import type { History, NewsItem, Position, Quote, Range, RiskProfile } from '../../../shared/types';
 import type { Analysis, PortfolioRisk, Pretrade, PretradeRequest } from './types';
+
+function quoteMap(symbols: string[], now: number): Map<string, Quote> {
+  const base = local.quotes(symbols, now).quotes;
+  const fx = fxSymbolsFor(base.map((q) => q.currency));
+  return new Map([...base, ...local.quotes(fx, now).quotes].map((q) => [q.symbol, q]));
+}
 
 export const local = {
   quotes(symbols: string[], now = Date.now()): { quotes: Quote[]; errors: { symbol: string; error: string }[] } {
@@ -33,44 +40,12 @@ export const local = {
   },
   portfolio(positions: Position[], cash: number, profile: RiskProfile, now = Date.now()): PortfolioRisk {
     const syms = positions.map((p) => p.symbol);
-    const qs = new Map(local.quotes([...syms, ...fxSymbolsFor(syms.map((s) => resolveAsset(s)?.currency ?? 'USD'))], now).quotes.map((q) => [q.symbol, q]));
-    const holdings: HoldingValue[] = positions.map((p) => {
-      const q = qs.get(p.symbol);
-      const fx = toEurFactor(q?.currency ?? 'USD', qs) ?? 1;
-      return { symbol: p.symbol, value: p.qty * (q?.price ?? p.avgPrice) * fx, category: resolveAsset(p.symbol)?.category, hasStop: p.stopLoss != null };
-    });
-    const series = positions.map((p) => mockHistory(p.symbol, '1y', now).candles.map((c) => c.c));
-    const n = series.length ? Math.min(...series.map((s) => s.length)) : 0;
-    const valueSeries = n > 1 ? Array.from({ length: n }, (_, i) => positions.reduce((s, p, k) => s + series[k][series[k].length - n + i] * p.qty * (holdings[k].value / (p.qty * (qs.get(p.symbol)?.price ?? 1))), cash)) : [];
-    const pairs: number[] = [];
-    for (let a = 0; a < series.length; a++) for (let b = a + 1; b < series.length; b++) pairs.push(returnCorrelation(series[a], series[b]));
-    const vol = valueSeries.length > 2 ? volatility(valueSeries) : 0;
-    const avgCorrelation = pairs.length ? mean(pairs) : null;
-    return { health: portfolioHealth({ holdings, cash, valueSeries, avgCorrelation: avgCorrelation ?? 0, volatility: vol, profile }), volatility: vol, avgCorrelation, valueSeries };
+    const hs = Object.fromEntries(syms.map((s) => [s, mockHistory(s, '1y', now).candles]));
+    return portfolioReport(positions, quoteMap(syms, now), hs, cash, profile);
   },
   pretrade(r: PretradeRequest, now = Date.now()): Pretrade {
-    const asset = resolveAsset(r.symbol);
     const syms = [r.symbol, ...r.positions.map((p) => p.symbol)];
-    const qs = new Map(local.quotes([...syms, ...fxSymbolsFor(syms.map((s) => resolveAsset(s)?.currency ?? 'USD'))], now).quotes.map((q) => [q.symbol, q]));
-    const q = qs.get(r.symbol);
-    const price = r.price ?? q?.price ?? 0;
-    const fx = toEurFactor(q?.currency ?? asset?.currency ?? 'USD', qs) ?? 1;
-    const a = atr(mockHistory(r.symbol, '3mo', now).candles, 14);
-    const atrV = a[a.length - 1] ?? undefined;
-    const target = mockHistory(r.symbol, '1y', now).candles.map((c) => c.c);
-    const correlations: Record<string, number> = {};
-    for (const p of r.positions) if (p.symbol !== r.symbol) correlations[p.symbol] = returnCorrelation(target, mockHistory(p.symbol, '1y', now).candles.map((c) => c.c));
-    const holdings: HoldingValue[] = r.positions.map((p) => {
-      const pq = qs.get(p.symbol);
-      return { symbol: p.symbol, value: p.qty * (pq?.price ?? p.avgPrice) * (toEurFactor(pq?.currency ?? 'USD', qs) ?? 1), category: resolveAsset(p.symbol)?.category, hasStop: p.stopLoss != null };
-    });
-    const res = pretradeCheck({
-      side: r.side, symbol: r.symbol, category: asset?.category, qty: r.qty, price: price * fx,
-      accountValue: holdings.reduce((s, h) => s + h.value, 0) + r.cash, cash: r.cash,
-      stopLoss: r.stopLoss != null ? r.stopLoss * fx : undefined, takeProfit: r.takeProfit != null ? r.takeProfit * fx : undefined,
-      leverage: r.leverage, atr: atrV != null ? atrV * fx : undefined, holdings, correlations,
-      heldQty: r.positions.filter((p) => p.symbol === r.symbol).reduce((s, p) => s + p.qty, 0), profile: r.profile,
-    });
-    return { ...res, symbol: r.symbol, price, currency: q?.currency ?? 'USD', fxToEur: fx, atr: atrV ?? null, suggestedStop: res.suggestedStop != null ? res.suggestedStop / fx : null, priceTime: q?.time ?? null };
+    const hs = r.side === 'buy' ? Object.fromEntries(syms.map((s) => [s, mockHistory(s, '1y', now).candles])) : {};
+    return pretradeReport(r, quoteMap(syms, now), mockHistory(r.symbol, '3mo', now).candles, hs);
   },
 };

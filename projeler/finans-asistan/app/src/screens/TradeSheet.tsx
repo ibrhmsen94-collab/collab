@@ -1,6 +1,6 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Modal, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
-import { toEurFactor } from '../../../shared/fx';
+import { fxSymbolsFor, toEurFactor } from '../../../shared/fx';
 import { PROFILES, type Finding } from '../../../shared/risk';
 import type { Pretrade } from '../api/types';
 import { fmtMoney, fmtNum, fmtPct, fmtPrice, parseDecimal } from '../core/format';
@@ -10,7 +10,6 @@ import type { T, TKey } from '../i18n';
 import { useStore } from '../store';
 import { type as ty, useColors } from '../theme';
 import { Banner, Button, Field, LevelBadge, Section, Segmented, SwitchRow, success, warnHaptic } from '../ui/kit';
-import { EUR_PAIRS } from '../../../shared/fx';
 
 /** Risk bulgusunu kullanıcının dilinde, parametreleri biçimlendirerek gösterir. */
 export function findingText(t: T, f: Finding, fmt: (n: number) => string): string {
@@ -24,9 +23,12 @@ export function findingText(t: T, f: Finding, fmt: (n: number) => string): strin
 export function TradeSheet({ symbol, side, onClose }: { symbol: string; side: 'buy' | 'sell'; onClose: () => void }) {
   const { t, lang, api, data, update } = useStore();
   const c = useColors();
-  const { quotes } = useQuotes([symbol, ...Object.values(EUR_PAIRS)]);
-  const q = quotes.get(symbol);
   const pos = data.account.positions.find((p) => p.symbol === symbol);
+  // Önce sembol, sonra teklifteki para biriminin kuru (bilinmeyen sonekler için de doğru kur)
+  const base = useQuotes([symbol]);
+  const q = base.quotes.get(symbol);
+  const fxq = useQuotes(fxSymbolsFor([q?.currency || pos?.currency || '']));
+  const quotes = useMemo(() => new Map([...base.quotes, ...fxq.quotes]), [base.quotes, fxq.quotes]);
   const [qty, setQty] = useState(side === 'sell' && pos ? String(pos.qty) : '');
   const [stop, setStop] = useState(pos?.stopLoss ? String(pos.stopLoss) : '');
   const [take, setTake] = useState('');
@@ -38,7 +40,8 @@ export function TradeSheet({ symbol, side, onClose }: { symbol: string; side: 'b
   const qn = parseDecimal(qty);
   const sn = stop ? parseDecimal(stop) : undefined;
   const tn = take ? parseDecimal(take) : undefined;
-  const fx = q ? toEurFactor(q.currency, quotes) ?? 1 : 1;
+  // Kur yoksa 1 varsayılmaz: işlem engellenir (risk kontrolü de fx_unavailable döner)
+  const fx = q ? toEurFactor(q.currency, quotes) : null;
   const cur = q?.currency ?? pos?.currency ?? 'USD';
   const invalid = qn == null || qn <= 0 || sn === null || tn === null;
   const reset = () => { setCheck(null); setAck(false); setMsg(null); };
@@ -68,6 +71,7 @@ export function TradeSheet({ symbol, side, onClose }: { symbol: string; side: 'b
   const confirm = () => {
     if (!check || !q || qn == null) return;
     if (lev > 1) return setMsg({ ok: false, text: t('trade.err.leverage') });
+    if (fx == null || check.fxToEur == null) return setMsg({ ok: false, text: t('trade.err.fx') });
     const r = applyTrade(data.account, { id: `tr-${Date.now()}`, symbol, side, qty: qn, price: q.price, currency: q.currency, fxToEur: fx, stopLoss: sn ?? undefined, takeProfit: tn ?? undefined, time: Date.now() });
     if (!r.ok) return setMsg({ ok: false, text: t(`trade.err.${r.error}`) });
     update((d) => {
@@ -101,7 +105,7 @@ export function TradeSheet({ symbol, side, onClose }: { symbol: string; side: 'b
             {side === 'buy' ? <Field testID="trade-take" label={t('trade.take')} value={take} onChangeText={(v) => { setTake(v); reset(); }} placeholder={t('trade.optional')} /> : null}
             <View style={{ flexDirection: 'row', alignItems: 'center', padding: 12, paddingLeft: 16 }}>
               <Text style={[ty.body, { color: c.text, width: 130 }]}>{t('trade.notional')}</Text>
-              <Text testID="trade-notional" style={[ty.body, ty.mono, { color: c.text, flex: 1, textAlign: 'right' }]}>{qn && q ? `${fmtPrice(lang, qn * q.price, cur)} ≈ ${fmtMoney(lang, qn * q.price * fx)}` : '–'}</Text>
+              <Text testID="trade-notional" style={[ty.body, ty.mono, { color: c.text, flex: 1, textAlign: 'right' }]}>{qn && q ? `${fmtPrice(lang, qn * q.price, cur)}${fx != null ? ` ≈ ${fmtMoney(lang, qn * q.price * fx)}` : ''}` : '–'}</Text>
             </View>
           </Section>
           {side === 'buy' ? (

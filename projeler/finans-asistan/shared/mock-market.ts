@@ -8,7 +8,7 @@ const BASE: Record<string, number> = {
   AAPL: 230, MSFT: 470, NVDA: 140, AMZN: 215, GOOGL: 185, TSLA: 330, META: 640, 'SAP.DE': 260, 'SIE.DE': 215, 'ASML.AS': 690,
   'THYAO.IS': 310, 'GARAN.IS': 130, 'ASELS.IS': 150, 'BIMAS.IS': 520, 'KCHOL.IS': 175, 'AKBNK.IS': 68,
   'BTC-USD': 98000, 'ETH-USD': 3400, 'SOL-USD': 190, 'XRP-USD': 2.3, 'BNB-USD': 690, 'ADA-USD': 0.95,
-  EURUSD: 1.08, EURTRY: 38.5, USDTRY: 35.6, EURGBP: 0.84, EURCHF: 0.94, EURJPY: 165,
+  EURUSD: 1.08, EURTRY: 38.5, USDTRY: 35.6, EURGBP: 0.84, EURCHF: 0.94, EURJPY: 165, EURHKD: 8.4, EURCAD: 1.5, EURSEK: 11.4, EURNOK: 11.7, EURDKK: 7.46, EURAUD: 1.65, EURPLN: 4.27, EURCNY: 7.8,
   'GC=F': 2650, 'SI=F': 31, 'CL=F': 71, 'BZ=F': 75, 'NG=F': 3.3, 'HG=F': 4.3,
   SPY: 610, QQQ: 525, 'VWCE.DE': 135, 'EUNL.DE': 105,
 };
@@ -103,7 +103,7 @@ export function mockHistory(symbol: string, range: Range, now = Date.now()): His
     const spread = Math.abs(gauss(r2)) * vol * 0.4 * c;
     return { t: times[i], o, h: Math.max(o, c) + spread, l: Math.max(0, Math.min(o, c) - spread), c, v: Math.round(1e5 + r2() * 1e6) };
   });
-  return { symbol, range, currency: asset?.currency ?? 'USD', candles, source: 'demo', };
+  return { symbol, range, currency: asset?.currency || 'USD', candles, source: 'demo' };
 }
 
 export function mockQuote(symbol: string, now = Date.now()): Quote {
@@ -118,7 +118,7 @@ export function mockQuote(symbol: string, now = Date.now()): Quote {
     price,
     change,
     changePct: (change / prev) * 100,
-    currency: asset?.currency ?? 'USD',
+    currency: asset?.currency || 'USD',
     time: new Date(intraday[intraday.length - 1].t).toISOString(),
     source: 'demo',
     delayed: true,

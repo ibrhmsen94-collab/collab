@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import Svg, { Circle } from 'react-native-svg';
-import { EUR_PAIRS } from '../../../shared/fx';
+import { fxSymbolsFor } from '../../../shared/fx';
 import { fmtMoney, fmtNum, fmtPct, fmtPrice, fmtTime } from '../core/format';
 import { newAccount, pushValueHistory, valuate } from '../core/portfolio';
 import { useAsync, useQuotes } from '../hooks';
@@ -33,7 +33,7 @@ export function PortfolioScreen({ header }: { header: React.ReactElement }) {
   const c = useColors();
   const nav = useNav();
   const acc = data.account;
-  const symbols = useMemo(() => [...acc.positions.map((p) => p.symbol), ...Object.values(EUR_PAIRS)], [acc.positions]);
+  const symbols = useMemo(() => [...acc.positions.map((p) => p.symbol), ...fxSymbolsFor(acc.positions.map((p) => p.currency))], [acc.positions]);
   const { quotes } = useQuotes(symbols);
   const v = useMemo(() => valuate(acc, quotes), [acc, quotes]);
   const positions = useMemo(() => acc.positions.map((p) => ({ symbol: p.symbol, qty: p.qty, avgPrice: p.avgPrice, stopLoss: p.stopLoss })), [acc.positions]);
@@ -60,6 +60,7 @@ export function PortfolioScreen({ header }: { header: React.ReactElement }) {
       {header}
       <LargeTitle>{t('tab.portfolio')}</LargeTitle>
       <Banner testID="paper-banner" level="info">{t('pf.paperBanner', { cash: fmtNum(lang, acc.startCash, 0) })}</Banner>
+      {v.unpriced.length ? <Banner testID="pf-fx-missing" level="critical">{t('pf.fxMissing', { symbols: v.unpriced.join(', ') })}</Banner> : null}
       <View style={s.hero}>
         <Text style={[ty.footnote, { color: c.muted }]}>{t('pf.total')}</Text>
         <Text testID="pf-total" style={[ty.largeTitle, ty.mono, { color: c.text }]}>{fmt(v.total)}</Text>

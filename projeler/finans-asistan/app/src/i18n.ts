@@ -85,7 +85,7 @@ const en = {
 
   'alert.kind.price_above': 'Price above',
   'alert.kind.price_below': 'Price below',
-  'alert.kind.change_pct': 'Daily move ≥ %',
+  'alert.kind.change_pct': 'Daily change % (−5 = drop)',
   'alert.kind.rsi_above': 'RSI above',
   'alert.kind.rsi_below': 'RSI below',
   'alert.kind.stop_loss': 'Stop-loss',
@@ -130,6 +130,7 @@ const en = {
   'trade.err.insufficient_qty': 'You do not hold that many units.',
   'trade.err.invalid': 'Check quantity and prices.',
   'trade.err.leverage': 'Leveraged orders are not supported.',
+  'trade.err.fx': 'No EUR exchange rate for this currency; the order cannot be valued.',
 
   'level.info': 'Info',
   'level.warning': 'Warning',
@@ -162,6 +163,7 @@ const en = {
   'risk.drawdown_warning': 'Portfolio is {dd}% below its peak.',
   'risk.few_stops': 'Most of the invested value has no stop-loss or exit plan.',
   'risk.low_cash': 'Cash buffer is below 2%.',
+  'risk.fx_unavailable': 'No EUR exchange rate for {symbols}; they cannot be valued, so the check is blocked.',
   'risk.disclaimer': 'Not investment advice. No check can prevent losses; prices can gap past stop-loss levels and past data does not predict the future.',
 
   'pf.total': 'Total value',
@@ -186,6 +188,7 @@ const en = {
   'pf.askAi': 'Ask Assistant about my portfolio',
   'pf.vol': 'Volatility',
   'pf.corr': 'Avg. correlation',
+  'pf.fxMissing': 'No EUR exchange rate for {symbols}; these positions are excluded from all totals.',
   'health.good': 'Good',
   'health.fair': 'Fair',
   'health.poor': 'Needs attention',
@@ -257,6 +260,7 @@ const en = {
   'set.status.assistantOn': 'AI assistant available',
   'set.status.assistantOff': 'AI assistant unavailable',
   'set.invalidUrl': 'Enter an http(s) address.',
+  'set.httpsRequired': 'Use https (http is only allowed for localhost).',
   'set.about': 'About',
   'set.disclaimer': 'This app provides market information and education. It is not investment advice, does not place real orders, and cannot prevent losses. Market data may be delayed or incomplete.',
   'set.resetAll': 'Delete all local data',
@@ -358,7 +362,7 @@ const tr: Dict = {
 
   'alert.kind.price_above': 'Fiyat üstünde',
   'alert.kind.price_below': 'Fiyat altında',
-  'alert.kind.change_pct': 'Günlük hareket ≥ %',
+  'alert.kind.change_pct': 'Günlük değişim % (−5 = düşüş)',
   'alert.kind.rsi_above': 'RSI üstünde',
   'alert.kind.rsi_below': 'RSI altında',
   'alert.kind.stop_loss': 'Zarar durdur',
@@ -403,6 +407,7 @@ const tr: Dict = {
   'trade.err.insufficient_qty': 'Bu kadar adede sahip değilsin.',
   'trade.err.invalid': 'Adet ve fiyatları kontrol et.',
   'trade.err.leverage': 'Kaldıraçlı emir desteklenmez.',
+  'trade.err.fx': 'Bu para birimi için EUR kuru yok; emir değerlenemiyor.',
 
   'level.info': 'Bilgi',
   'level.warning': 'Uyarı',
@@ -435,6 +440,7 @@ const tr: Dict = {
   'risk.drawdown_warning': 'Portföy zirvesinin %{dd} altında.',
   'risk.few_stops': 'Yatırılan değerin çoğunda zarar durdur ya da çıkış planı yok.',
   'risk.low_cash': 'Nakit tamponu %2’nin altında.',
+  'risk.fx_unavailable': '{symbols} için EUR kuru yok; değerlenemediği için kontrol engellendi.',
   'risk.disclaimer': 'Yatırım tavsiyesi değildir. Hiçbir kontrol zararı önleyemez; fiyat stop seviyesinin ötesine boşluk yapabilir ve geçmiş veri geleceği göstermez.',
 
   'pf.total': 'Toplam değer',
@@ -459,6 +465,7 @@ const tr: Dict = {
   'pf.askAi': 'Portföyümü Asistana sor',
   'pf.vol': 'Volatilite',
   'pf.corr': 'Ort. korelasyon',
+  'pf.fxMissing': '{symbols} için EUR kuru yok; bu pozisyonlar tüm toplamların dışında.',
   'health.good': 'İyi',
   'health.fair': 'Orta',
   'health.poor': 'Dikkat gerekli',
@@ -530,6 +537,7 @@ const tr: Dict = {
   'set.status.assistantOn': 'AI asistan kullanılabilir',
   'set.status.assistantOff': 'AI asistan kullanılamıyor',
   'set.invalidUrl': 'http(s) ile başlayan bir adres gir.',
+  'set.httpsRequired': 'https kullan (http yalnız localhost için izinli).',
   'set.about': 'Hakkında',
   'set.disclaimer': 'Bu uygulama piyasa bilgisi ve eğitim sunar. Yatırım tavsiyesi değildir, gerçek emir vermez ve zararı önleyemez. Piyasa verileri gecikmeli veya eksik olabilir.',
   'set.resetAll': 'Tüm yerel verileri sil',
@@ -628,7 +636,7 @@ const de: Dict = {
 
   'alert.kind.price_above': 'Kurs über',
   'alert.kind.price_below': 'Kurs unter',
-  'alert.kind.change_pct': 'Tagesbewegung ≥ %',
+  'alert.kind.change_pct': 'Tagesänderung % (−5 = Rückgang)',
   'alert.kind.rsi_above': 'RSI über',
   'alert.kind.rsi_below': 'RSI unter',
   'alert.kind.stop_loss': 'Stop-Loss',
@@ -673,6 +681,7 @@ const de: Dict = {
   'trade.err.insufficient_qty': 'So viele Stücke hältst du nicht.',
   'trade.err.invalid': 'Prüfe Stückzahl und Kurse.',
   'trade.err.leverage': 'Gehebelte Orders werden nicht unterstützt.',
+  'trade.err.fx': 'Kein EUR-Wechselkurs für diese Währung; die Order kann nicht bewertet werden.',
 
   'level.info': 'Info',
   'level.warning': 'Warnung',
@@ -705,6 +714,7 @@ const de: Dict = {
   'risk.drawdown_warning': 'Das Portfolio liegt {dd} % unter dem Höchststand.',
   'risk.few_stops': 'Für den Großteil des investierten Werts gibt es keinen Stop-Loss oder Ausstiegsplan.',
   'risk.low_cash': 'Der Cash-Puffer liegt unter 2 %.',
+  'risk.fx_unavailable': 'Kein EUR-Wechselkurs für {symbols}; ohne Bewertung ist die Prüfung blockiert.',
   'risk.disclaimer': 'Keine Anlageberatung. Keine Prüfung kann Verluste verhindern; Kurse können über Stop-Loss-Marken hinweg springen und vergangene Daten sagen nichts über die Zukunft.',
 
   'pf.total': 'Gesamtwert',
@@ -729,6 +739,7 @@ const de: Dict = {
   'pf.askAi': 'Assistent zu meinem Portfolio fragen',
   'pf.vol': 'Volatilität',
   'pf.corr': 'Ø Korrelation',
+  'pf.fxMissing': 'Kein EUR-Wechselkurs für {symbols}; diese Positionen fehlen in allen Summen.',
   'health.good': 'Gut',
   'health.fair': 'Mittel',
   'health.poor': 'Handlungsbedarf',
@@ -800,6 +811,7 @@ const de: Dict = {
   'set.status.assistantOn': 'KI-Assistent verfügbar',
   'set.status.assistantOff': 'KI-Assistent nicht verfügbar',
   'set.invalidUrl': 'Gib eine http(s)-Adresse ein.',
+  'set.httpsRequired': 'Verwende https (http nur für localhost erlaubt).',
   'set.about': 'Info',
   'set.disclaimer': 'Diese App bietet Marktinformationen und Bildung. Sie ist keine Anlageberatung, platziert keine echten Orders und kann Verluste nicht verhindern. Marktdaten können verzögert oder unvollständig sein.',
   'set.resetAll': 'Alle lokalen Daten löschen',

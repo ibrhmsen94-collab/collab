@@ -8,7 +8,7 @@ describe('alarm değerlendirici', () => {
   it.each([
     ['price_above', 190, true], ['price_above', 210, false],
     ['price_below', 210, true], ['price_below', 190, false],
-    ['change_pct', 5, true], ['change_pct', 7, false],
+    ['change_pct', 5, false], ['change_pct', -5, true], ['change_pct', -7, false],
     ['rsi_below', 30, true], ['rsi_above', 70, false],
     ['stop_loss', 205, true], ['take_profit', 250, false],
   ] as const)('%s eşik %d → %s', (kind, threshold, hit) => {
@@ -20,8 +20,14 @@ describe('alarm değerlendirici', () => {
   });
   it('seviyeler: stop-loss kritik, değişim 2× eşikte kritik', () => {
     expect(evaluateAlert(al({ kind: 'stop_loss', threshold: 205 }), ctx)?.level).toBe('critical');
-    expect(evaluateAlert(al({ kind: 'change_pct', threshold: 3 }), ctx)?.level).toBe('critical');
-    expect(evaluateAlert(al({ kind: 'change_pct', threshold: 5 }), ctx)?.level).toBe('warning');
+    expect(evaluateAlert(al({ kind: 'change_pct', threshold: -3 }), ctx)?.level).toBe('critical');
+    expect(evaluateAlert(al({ kind: 'change_pct', threshold: -5 }), ctx)?.level).toBe('warning');
+  });
+  it('change_pct işarete göre: pozitif eşik yükseliş, negatif eşik düşüş, 0 tetiklenmez', () => {
+    expect(evaluateAlert(al({ kind: 'change_pct', symbol: 'BTC', threshold: 2 }), ctx)).not.toBeNull();
+    expect(evaluateAlert(al({ kind: 'change_pct', symbol: 'BTC', threshold: -2 }), ctx)).toBeNull();
+    expect(evaluateAlert(al({ kind: 'change_pct', threshold: 6 }), ctx)).toBeNull(); // −%6 düşüş, yükseliş alarmı tetiklenmez
+    expect(evaluateAlert(al({ kind: 'change_pct', threshold: 0 }), ctx)).toBeNull();
   });
   it('fiyat yoksa tetiklenmez; pasif alarm tetiklenmez', () => {
     expect(evaluateAlert(al({ symbol: 'NONE', threshold: 1 }), ctx)).toBeNull();

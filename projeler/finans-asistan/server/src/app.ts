@@ -9,7 +9,8 @@ import { z, type ZodType } from 'zod';
 import { alertSymbols, evaluateAlerts, type Alert } from '../../shared/alerts';
 import { CATALOG, searchCatalog } from '../../shared/catalog';
 import { rsi } from '../../shared/indicators';
-import { runAssistant, type AssistantDeps } from './ai/assistant';
+import { runAssistant, type AssistantDeps, type AssistantEvent } from './ai/assistant';
+import { DailyBudget } from './security/budget';
 import type { Config } from './config';
 import type { Fetcher } from './lib/http';
 import { NewsService } from './news/rss';
@@ -43,7 +44,8 @@ export async function buildApp(deps: AppDeps) {
   const { config } = deps;
   const app = Fastify({
     bodyLimit: 64 * 1024,
-    trustProxy: false,
+    // Vekil arkasında doğru istemci IP'si için (TRUST_PROXY); varsayılan kapalı → X-Forwarded-For yok sayılır
+    trustProxy: config.trustProxy as boolean,
     logger: config.LOG_LEVEL === 'silent' ? false : { level: config.LOG_LEVEL, redact: ['req.headers.authorization', 'req.headers["x-api-key"]', 'req.headers.cookie'] },
     genReqId: () => randomUUID(),
   });
@@ -52,6 +54,7 @@ export async function buildApp(deps: AppDeps) {
   const anthropic = deps.anthropic !== undefined ? deps.anthropic : config.ANTHROPIC_API_KEY ? new Anthropic({ apiKey: config.ANTHROPIC_API_KEY, maxRetries: 2, timeout: 10 * 60_000 }) : null;
 
   // Cihaz başına bellek içi durum (alarmlar, push token)
+  const budget = new DailyBudget(config.ASSISTANT_DAILY_REQUESTS, config.ASSISTANT_DAILY_TOKENS, deps.now);
   const devices = new Map<string, { alerts: Alert[]; pushToken?: string }>();
   const deviceState = (id: string) => {
     let d = devices.get(id);
@@ -79,24 +82,44 @@ export async function buildApp(deps: AppDeps) {
     global: true,
     max: config.RATE_LIMIT_MAX,
     timeWindow: 60_000,
-    // IP + uç nokta bazlı anahtar
-    keyGenerator: (req) => `${req.ip}|${req.routeOptions.url ?? req.url}`,
+    // Geçerli cihaz jetonu varsa cihaz, yoksa istemci IP'si (uç noktadan bağımsız: tüm API tek kova)
+    keyGenerator: (req) => rateKey(req),
     errorResponseBuilder: (_req, ctx) => ({ statusCode: 429, error: 'rate_limited', retryAfterMs: ctx.ttl }),
   });
 
-  const deviceOf = (req: FastifyRequest): string => {
+  /**
+   * Kimlik: Authorization başlığı varsa GEÇERLİ olmalı (geçersiz jeton anonime düşmez → 401).
+   * Başlık yoksa: REQUIRE_AUTH ise 401, değilse anonim (null).
+   */
+  const identify = (req: FastifyRequest): string | null => {
     const auth = req.headers.authorization;
-    const token = auth?.startsWith('Bearer ') ? auth.slice(7) : undefined;
-    if (config.AUTH_SECRET) {
-      const v = verifyDeviceToken(config.AUTH_SECRET, token, (deps.now ?? Date.now)());
-      if (v) return v.deviceId;
+    if (auth !== undefined) {
+      const token = auth.startsWith('Bearer ') ? auth.slice(7) : undefined;
+      const v = config.AUTH_SECRET ? verifyDeviceToken(config.AUTH_SECRET, token, (deps.now ?? Date.now)()) : null;
+      if (!v) throw new HttpError(401, 'invalid_token');
+      return v.deviceId;
     }
     if (config.REQUIRE_AUTH) throw new HttpError(401, 'unauthorized');
-    return `anon:${req.ip}`;
+    return null;
   };
+  /** Cihaza bağlı durum (alarmlar, push) için geçerli jeton zorunlu. */
+  const requireDevice = (req: FastifyRequest): string => {
+    if (!config.AUTH_SECRET) throw new HttpError(503, 'device_auth_disabled');
+    const id = identify(req);
+    if (!id) throw new HttpError(401, 'unauthorized');
+    return id;
+  };
+  function rateKey(req: FastifyRequest): string {
+    const auth = req.headers.authorization;
+    if (config.AUTH_SECRET && auth?.startsWith('Bearer ')) {
+      const v = verifyDeviceToken(config.AUTH_SECRET, auth.slice(7), (deps.now ?? Date.now)());
+      if (v) return `d:${v.deviceId}`;
+    }
+    return `ip:${req.ip}`;
+  }
 
   app.addHook('onRequest', async (req) => {
-    if (config.REQUIRE_AUTH && req.url.startsWith('/api/') && !req.url.startsWith('/api/health') && !req.url.startsWith('/api/device/register')) deviceOf(req);
+    if (req.url.startsWith('/api/') && !req.url.startsWith('/api/health') && !req.url.startsWith('/api/device/register')) identify(req);
   });
 
   app.setErrorHandler((err: any, req, reply) => {
@@ -111,7 +134,7 @@ export async function buildApp(deps: AppDeps) {
 
   app.get('/api/health', async () => ({ ok: true, mode: config.DATA_MODE, assistant: !!anthropic, authRequired: config.REQUIRE_AUTH }));
 
-  app.post('/api/device/register', { config: { rateLimit: { max: 5, timeWindow: 3_600_000 } } }, async (_req, reply) => {
+  app.post('/api/device/register', { config: { rateLimit: { max: 3, timeWindow: 3_600_000, keyGenerator: (req: FastifyRequest) => `reg:${req.ip}` } } }, async (_req, reply) => {
     if (!config.AUTH_SECRET) return reply.status(404).send({ error: 'auth_disabled' });
     return issueDeviceToken(config.AUTH_SECRET, (deps.now ?? Date.now)());
   });
@@ -161,11 +184,11 @@ export async function buildApp(deps: AppDeps) {
   });
 
   // Alarmlar
-  app.get('/api/alerts', async (req) => ({ alerts: deviceState(deviceOf(req)).alerts }));
+  app.get('/api/alerts', async (req) => ({ alerts: deviceState(requireDevice(req)).alerts }));
   app.post('/api/alerts', async (req, reply) => {
     const b = parse(S.AlertBody, req.body);
     if (b.kind !== 'portfolio_drawdown' && !b.symbol) throw new HttpError(400, 'symbol_required');
-    const d = deviceState(deviceOf(req));
+    const d = deviceState(requireDevice(req));
     if (d.alerts.length >= 100) throw new HttpError(400, 'too_many_alerts');
     const alert: Alert = { id: randomUUID(), kind: b.kind, symbol: b.symbol, threshold: b.threshold, once: b.once, cooldownMs: b.cooldownMs, active: true };
     d.alerts.push(alert);
@@ -173,14 +196,14 @@ export async function buildApp(deps: AppDeps) {
   });
   app.delete('/api/alerts/:id', async (req, reply) => {
     const { id } = parse(z.object({ id: z.string().uuid() }), req.params);
-    const d = deviceState(deviceOf(req));
+    const d = deviceState(requireDevice(req));
     const before = d.alerts.length;
     d.alerts = d.alerts.filter((a) => a.id !== id);
     return reply.status(d.alerts.length < before ? 204 : 404).send();
   });
   app.post('/api/alerts/evaluate', async (req) => {
     const b = parse(z.object({ portfolioDrawdownPct: z.number().min(0).max(100).optional() }), req.body ?? {});
-    const d = deviceState(deviceOf(req));
+    const d = deviceState(requireDevice(req));
     const syms = alertSymbols(d.alerts);
     const batch = syms.length ? await market.quotes(syms) : { quotes: [], errors: [] };
     const prices = Object.fromEntries(batch.quotes.map((q) => [q.symbol, { price: q.price, changePct: q.changePct }]));
@@ -198,7 +221,7 @@ export async function buildApp(deps: AppDeps) {
 
   app.post('/api/push/register', async (req, reply) => {
     const b = parse(S.PushBody, req.body);
-    deviceState(deviceOf(req)).pushToken = b.token;
+    deviceState(requireDevice(req)).pushToken = b.token;
     // Gerçek gönderim Expo push servisi gerektirir (ENGEL, bkz. RAPOR.md)
     return reply.status(202).send({ registered: true, delivery: 'not_configured' });
   });
@@ -207,8 +230,14 @@ export async function buildApp(deps: AppDeps) {
   app.post('/api/assistant/chat', { config: { rateLimit: { max: config.ASSISTANT_RATE_LIMIT_MAX, timeWindow: 60_000 } } }, async (req: FastifyRequest, reply: FastifyReply) => {
     const body = parse(S.ChatBody, req.body);
     if (!anthropic) return reply.status(503).send({ error: 'assistant_unavailable', message: 'AI assistant is not configured on this server (ANTHROPIC_API_KEY missing).' });
+    const budgetKey = rateKey(req);
+    const allowed = budget.tryStart(budgetKey);
+    if (!allowed.ok) return reply.status(429).send({ error: 'assistant_budget_exceeded', reason: allowed.reason });
     const ctrl = new AbortController();
-    req.raw.on('close', () => ctrl.abort());
+    // İstemci bağlantıyı yanıt bitmeden kapatırsa iptal et. (req 'close' gövde okununca tetiklenir → kullanılmaz.)
+    reply.raw.on('close', () => {
+      if (!reply.raw.writableFinished) ctrl.abort();
+    });
     reply.raw.writeHead(200, {
       'content-type': 'text/event-stream; charset=utf-8',
       'cache-control': 'no-cache, no-transform',
@@ -217,8 +246,14 @@ export async function buildApp(deps: AppDeps) {
       ...Object.fromEntries(Object.entries(reply.getHeaders()).map(([k, v]) => [k, String(v)])),
     });
     for await (const ev of runAssistant({ client: anthropic, market, news, model: config.ASSISTANT_MODEL }, body, ctrl.signal)) {
+      if (ev.type === 'done' || ev.type === 'error') {
+        const u = ev.usage;
+        if (u) budget.addTokens(budgetKey, u.input + u.output + u.cacheWrite);
+      }
       if (ev.type === 'error') req.log.warn({ code: ev.code }, 'assistant error');
-      reply.raw.write(`data: ${JSON.stringify(ev)}\n\n`);
+      if (ctrl.signal.aborted) continue;
+      const { usage: _u, ...pub } = ev as AssistantEvent & { usage?: unknown };
+      reply.raw.write(`data: ${JSON.stringify(pub)}\n\n`);
     }
     reply.raw.end();
     return reply;

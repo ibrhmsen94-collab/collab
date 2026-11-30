@@ -1,4 +1,4 @@
-import { DEFAULT_WATCHLIST, defaultData, parseData, parseSecure } from './storage';
+import { DEFAULT_WATCHLIST, defaultData, parseData, parseSecure, serverUrlError } from './storage';
 
 describe('kalıcı veri', () => {
   it('boş/bozuk veride varsayılan', () => {
@@ -28,5 +28,19 @@ describe('kalıcı veri', () => {
     expect(parseSecure(JSON.stringify({ serverUrl: 'javascript:alert(1)', biometricLock: true }), 'http://d').serverUrl).toBe('http://d');
     expect(parseSecure(JSON.stringify({ serverUrl: 'https://api.example.com' }), 'http://d')).toEqual({ serverUrl: 'https://api.example.com', biometricLock: false, deviceToken: undefined });
     expect(parseSecure('{x', 'http://d').biometricLock).toBe(false);
+  });
+});
+
+describe('sunucu adresi doğrulaması', () => {
+  it('https zorunlu; http yalnız localhost', () => {
+    expect(serverUrlError('https://api.example.com')).toBeNull();
+    expect(serverUrlError('http://localhost:8787')).toBeNull();
+    expect(serverUrlError('http://127.0.0.1:8787')).toBeNull();
+    expect(serverUrlError('http://api.example.com')).toBe('https_required');
+    expect(serverUrlError('http://192.168.1.5:8787')).toBe('https_required');
+    for (const bad of ['javascript:alert(1)', 'ftp://x', 'https://user:pw@x.com', 'https://x.com/?a=1', 'nonsense']) expect(serverUrlError(bad)).toBe('invalid');
+  });
+  it('kayıtlı güvensiz adres varsayılana döner', () => {
+    expect(parseSecure(JSON.stringify({ serverUrl: 'http://evil.example.com' }), 'http://localhost:8787').serverUrl).toBe('http://localhost:8787');
   });
 });

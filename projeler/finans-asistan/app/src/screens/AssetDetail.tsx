@@ -5,7 +5,7 @@ import { findAsset, resolveAsset } from '../../../shared/catalog';
 import type { Range } from '../../../shared/types';
 import { RANGES } from '../../../shared/types';
 import { useChat } from '../assistant';
-import { fmtNum, fmtPct, fmtPrice, fmtTime, parseDecimal } from '../core/format';
+import { fmtNum, fmtPct, fmtPrice, fmtTime, parseDecimal, parseSignedDecimal } from '../core/format';
 import { useAsync, useQuotes } from '../hooks';
 import { useNav } from '../nav';
 import { useStore } from '../store';
@@ -48,8 +48,9 @@ export function AssetDetail({ symbol, topInset }: { symbol: string; topInset: nu
   const ctx = { screen: 'asset', symbol };
 
   const createAlert = () => {
-    const v = parseDecimal(threshold);
-    if (v == null || v <= 0) {
+    // Günlük değişim alarmı işaretlidir (−5 = %5 düşüş); diğerleri pozitif
+    const v = alertKind === 'change_pct' ? parseSignedDecimal(threshold) : parseDecimal(threshold);
+    if (v == null || v === 0 || (alertKind !== 'change_pct' && v < 0)) {
       setAlertMsg({ ok: false, text: t('alert.invalid') });
       return;
     }
@@ -156,7 +157,7 @@ export function AssetDetail({ symbol, topInset }: { symbol: string; topInset: nu
             ))}
           </View>
         </View>
-        <Field testID="alert-threshold" label={t('alert.threshold')} value={threshold} onChangeText={setThreshold} placeholder={q ? fmtNum(lang, alertKind.startsWith('rsi') ? 70 : alertKind === 'change_pct' ? 3 : q.price, 4) : ''} />
+        <Field testID="alert-threshold" label={t('alert.threshold')} keyboardType={alertKind === 'change_pct' ? 'numbers-and-punctuation' : 'decimal-pad'} value={threshold} onChangeText={setThreshold} placeholder={q ? fmtNum(lang, alertKind.startsWith('rsi') ? 70 : alertKind === 'change_pct' ? -3 : q.price, 4) : ''} />
         {alertMsg ? <Text testID="alert-msg" style={[ty.footnote, { color: alertMsg.ok ? c.up : c.down, marginHorizontal: 16, marginTop: 8 }]}>{alertMsg.text}</Text> : null}
         <Row testID="alert-create" title={t('alert.create')} onPress={createAlert} last />
       </Section>

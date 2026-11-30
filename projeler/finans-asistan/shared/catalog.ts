@@ -53,6 +53,14 @@ export const CATALOG: readonly Asset[] = [
   a('EURGBP', 'EUR/GBP', 'fx', 'GBP', 'frankfurter', 'EUR/GBP'),
   a('EURCHF', 'EUR/CHF', 'fx', 'CHF', 'frankfurter', 'EUR/CHF'),
   a('EURJPY', 'EUR/JPY', 'fx', 'JPY', 'frankfurter', 'EUR/JPY'),
+  a('EURHKD', 'EUR/HKD', 'fx', 'HKD', 'frankfurter', 'EUR/HKD'),
+  a('EURCAD', 'EUR/CAD', 'fx', 'CAD', 'frankfurter', 'EUR/CAD'),
+  a('EURSEK', 'EUR/SEK', 'fx', 'SEK', 'frankfurter', 'EUR/SEK'),
+  a('EURNOK', 'EUR/NOK', 'fx', 'NOK', 'frankfurter', 'EUR/NOK'),
+  a('EURDKK', 'EUR/DKK', 'fx', 'DKK', 'frankfurter', 'EUR/DKK'),
+  a('EURAUD', 'EUR/AUD', 'fx', 'AUD', 'frankfurter', 'EUR/AUD'),
+  a('EURPLN', 'EUR/PLN', 'fx', 'PLN', 'frankfurter', 'EUR/PLN'),
+  a('EURCNY', 'EUR/CNY', 'fx', 'CNY', 'frankfurter', 'EUR/CNY'),
   // Emtia vadelileri
   a('GC=F', 'Altın', 'commodity', 'USD'),
   a('SI=F', 'Gümüş', 'commodity', 'USD'),
@@ -73,20 +81,31 @@ export function findAsset(symbol: string): Asset | undefined {
   return BY_SYMBOL.get(symbol);
 }
 
-/** Katalogda olmayan ama geçerli bir sembol için çıkarım (Yahoo üzerinden). */
+/** Yahoo borsa soneki → işlem para birimi. Londra (.L) peni (GBp) ile kote edilir. */
+export const SUFFIX_CURRENCY: Record<string, string> = {
+  IS: 'TRY', DE: 'EUR', F: 'EUR', PA: 'EUR', AS: 'EUR', MI: 'EUR', MC: 'EUR', BR: 'EUR', LS: 'EUR', VI: 'EUR', HE: 'EUR', IR: 'EUR',
+  L: 'GBp', SW: 'CHF', T: 'JPY', HK: 'HKD', TO: 'CAD', V: 'CAD', ST: 'SEK', OL: 'NOK', CO: 'DKK', AX: 'AUD', WA: 'PLN', SS: 'CNY', SZ: 'CNY',
+};
+
+/**
+ * Katalogda olmayan ama geçerli bir sembol için çıkarım (Yahoo üzerinden).
+ * Para birimi bilinmiyorsa '' döner: çağıran teklifteki (quote) para birimini kullanmalı, USD uydurulmaz.
+ */
 export function resolveAsset(symbol: string): Asset | null {
   const s = normalizeSymbol(symbol);
   if (!s) return null;
   const known = BY_SYMBOL.get(s);
   if (known) return known;
   let category: Category = 'stock';
-  let currency = 'USD';
+  let currency = '';
+  const suffix = /\.([A-Z]{1,3})$/.exec(s)?.[1];
   if (s.startsWith('^')) category = 'index';
-  else if (s.endsWith('.IS')) { category = 'bist'; currency = 'TRY'; }
-  else if (s.endsWith('=F')) category = 'commodity';
-  else if (s.endsWith('-USD')) category = 'crypto';
-  else if (/\.(DE|F|PA|AS|MI|MC)$/.test(s)) currency = 'EUR';
-  else if (s.endsWith('.L')) currency = 'GBP';
+  else if (s.endsWith('=F')) { category = 'commodity'; currency = 'USD'; }
+  else if (s.endsWith('-USD')) { category = 'crypto'; currency = 'USD'; }
+  else if (s.endsWith('-EUR')) { category = 'crypto'; currency = 'EUR'; }
+  else if (suffix) currency = SUFFIX_CURRENCY[suffix] ?? '';
+  else if (/^[A-Z]{1,5}$/.test(s)) currency = 'USD'; // soneksiz: ABD borsası
+  if (suffix === 'IS') category = 'bist';
   return { symbol: s, name: s, category, currency, provider: 'yahoo' };
 }
 

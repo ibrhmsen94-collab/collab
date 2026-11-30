@@ -1,6 +1,6 @@
 import { betaZodTool } from '@anthropic-ai/sdk/helpers/beta/zod';
 import { z } from 'zod';
-import { maxDrawdown, returnCorrelation, returns, volatility } from '../../../shared/indicators';
+import { alignByDay, dayKey, maxDrawdown, returnCorrelation, returns, volatility } from '../../../shared/indicators';
 import { RANGE_SPEC } from '../../../shared/mock-market';
 import { RANGES } from '../../../shared/types';
 import type { MarketService } from '../providers/market';
@@ -100,8 +100,15 @@ export function buildTools(market: MarketService, news: NewsService) {
         const hs = await Promise.all(symbols.map((s) => market.history(s, range)));
         const closes = hs.map((h) => h.candles.map((c) => c.c));
         const ppy = RANGE_SPEC[range].periodsPerYear;
-        const correlations: Record<string, number> = {};
-        for (let a = 0; a < hs.length; a++) for (let b = a + 1; b < hs.length; b++) correlations[`${hs[a].symbol}|${hs[b].symbol}`] = Math.round(returnCorrelation(closes[a], closes[b]) * 100) / 100;
+        const correlations: Record<string, number | null> = {};
+        // Korelasyon ortak zaman dilimlerine hizalanarak hesaplanır (farklı tatil/işlem saatleri)
+        const step = RANGE_SPEC[range].stepMs;
+        const key = step < 86_400_000 || step > 86_400_000 ? (t: number) => String(Math.floor(t / step)) : dayKey;
+        for (let a = 0; a < hs.length; a++)
+          for (let b = a + 1; b < hs.length; b++) {
+            const al = alignByDay([hs[a].candles, hs[b].candles], key);
+            correlations[`${hs[a].symbol}|${hs[b].symbol}`] = al.keys.length > 2 ? Math.round(returnCorrelation(al.closes[0], al.closes[1]) * 100) / 100 : null;
+          }
         return {
           range,
           assets: hs.map((h, i) => ({

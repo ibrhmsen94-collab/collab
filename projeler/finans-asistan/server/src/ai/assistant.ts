@@ -6,15 +6,25 @@ import type { ChatBodyT } from '../routes/schemas';
 import { contextLine, SYSTEM_PROMPT } from './prompt';
 import { buildTools } from './tools';
 
+/** Tüm araç döngüsü turlarının toplam kullanımı. */
+export interface Usage {
+  input: number;
+  output: number;
+  cacheRead: number;
+  cacheWrite: number;
+}
+
 export type AssistantEvent =
   | { type: 'text'; text: string }
   | { type: 'tool'; name: string }
   | { type: 'notice'; code: 'refusal' | 'max_tokens' | 'max_iterations' | 'fallback'; detail?: string }
-  | { type: 'done'; stopReason: string | null; model?: string; usage?: { input: number; output: number; cacheRead: number } }
-  | { type: 'error'; code: string; retryable: boolean };
+  | { type: 'done'; stopReason: string | null; model?: string; usage: Usage }
+  | { type: 'error'; code: string; retryable: boolean; usage?: Usage };
 
 /** SDK'nin tipli hata sınıflarına göre hata zinciri (en özelden genele). */
 export function mapError(e: unknown): { code: string; retryable: boolean } {
+  // APIUserAbortError, APIError'dan türer: iptal kontrolü önce yapılmalı.
+  if (e instanceof Anthropic.APIUserAbortError || (e as Error)?.name === 'AbortError') return { code: 'aborted', retryable: false };
   if (e instanceof Anthropic.AuthenticationError || e instanceof Anthropic.PermissionDeniedError) return { code: 'assistant_auth', retryable: false };
   if (e instanceof Anthropic.RateLimitError) return { code: 'assistant_rate_limited', retryable: true };
   if (e instanceof Anthropic.BadRequestError) return { code: 'assistant_bad_request', retryable: false };
@@ -23,7 +33,6 @@ export function mapError(e: unknown): { code: string; retryable: boolean } {
   if (e instanceof Anthropic.APIConnectionError) return { code: 'assistant_unreachable', retryable: true };
   if (e instanceof Anthropic.InternalServerError) return { code: 'assistant_upstream', retryable: true };
   if (e instanceof Anthropic.APIError) return { code: 'assistant_upstream', retryable: (e.status ?? 500) >= 500 };
-  if ((e as Error)?.name === 'AbortError' || e instanceof Anthropic.APIUserAbortError) return { code: 'aborted', retryable: false };
   return { code: 'assistant_failed', retryable: false };
 }
 
@@ -43,12 +52,14 @@ export async function* runAssistant(deps: AssistantDeps, body: ChatBodyT, signal
     i === msgs.length - 1 ? { role: 'user', content: `${ctx}\n\n${m.content}` } : { role: m.role, content: m.content },
   );
   let iterations = 0;
+  const usage: Usage = { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 };
   const MAX_ITER = 8;
   try {
     const runner = deps.client.beta.messages.toolRunner(
       {
         model: deps.model,
-        max_tokens: 64000,
+        // Akış korunur; tek yanıt 16k ile sınırlı (maliyet/kötüye kullanım sınırı)
+        max_tokens: 16000,
         thinking: { type: 'adaptive' },
         output_config: { effort: 'medium' },
         // Reddetme durumunda sunucu tarafı yedek model (SDK tipinde mevcut)
@@ -64,7 +75,7 @@ export async function* runAssistant(deps: AssistantDeps, body: ChatBodyT, signal
       },
       { signal },
     );
-    let last: { stop_reason: string | null; model?: string; usage?: any } | null = null;
+    let last: { stop_reason: string | null; model?: string } | null = null;
     for await (const stream of runner) {
       iterations++;
       for await (const ev of stream as AsyncIterable<any>) {
@@ -74,6 +85,13 @@ export async function* runAssistant(deps: AssistantDeps, body: ChatBodyT, signal
       }
       const msg = await stream.finalMessage();
       last = msg;
+      const u = msg.usage as { input_tokens?: number | null; output_tokens?: number | null; cache_read_input_tokens?: number | null; cache_creation_input_tokens?: number | null } | undefined;
+      if (u) {
+        usage.input += u.input_tokens ?? 0;
+        usage.output += u.output_tokens ?? 0;
+        usage.cacheRead += u.cache_read_input_tokens ?? 0;
+        usage.cacheWrite += u.cache_creation_input_tokens ?? 0;
+      }
       if (msg.stop_reason === 'refusal') {
         yield { type: 'notice', code: 'refusal', detail: (msg as any).stop_details?.category ?? undefined };
         break;
@@ -88,9 +106,9 @@ export async function* runAssistant(deps: AssistantDeps, body: ChatBodyT, signal
       type: 'done',
       stopReason: last?.stop_reason ?? null,
       model: last?.model,
-      usage: last?.usage ? { input: last.usage.input_tokens ?? 0, output: last.usage.output_tokens ?? 0, cacheRead: last.usage.cache_read_input_tokens ?? 0 } : undefined,
+      usage,
     };
   } catch (e) {
-    yield { type: 'error', ...mapError(e) };
+    yield { type: 'error', ...mapError(e), usage };
   }
 }

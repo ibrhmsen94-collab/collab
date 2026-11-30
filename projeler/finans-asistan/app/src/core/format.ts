@@ -63,3 +63,11 @@ export function parseDecimal(s: string): number | null {
   const v = Number(t);
   return Number.isFinite(v) ? v : null;
 }
+
+/** İşaretli ondalık (ör. −5 = %5 düşüş alarmı). Unicode eksi de kabul edilir. */
+export function parseSignedDecimal(s: string): number | null {
+  const t = s.trim().replace(/\s/g, '').replace('−', '-');
+  const neg = t.startsWith('-');
+  const v = parseDecimal(neg ? t.slice(1) : t);
+  return v == null ? null : neg ? -v : v;
+}

@@ -239,9 +239,33 @@ export function correlation(a: number[], b: number[]): number {
   return sx === 0 || sy === 0 ? 0 : sxy / Math.sqrt(sx * sy);
 }
 
-/** Fiyat serilerinin getiri korelasyonu. */
+/** Fiyat serilerinin getiri korelasyonu. Girdiler AYNI tarihlere hizalanmış olmalı (bkz. alignByDay). */
 export function returnCorrelation(pricesA: number[], pricesB: number[]): number {
   return correlation(returns(pricesA), returns(pricesB));
+}
+
+/** UTC gün anahtarı (ör. 2026-11-27). */
+export const dayKey = (t: number) => new Date(t).toISOString().slice(0, 10);
+
+/**
+ * Birden çok mum serisini ortak günlerin kesişimine hizalar (tatil/farklı borsa takvimleri).
+ * Aynı gün içinde birden çok mum varsa sonuncu (kapanış) alınır. Sonuç: tarih sırasıyla kapanışlar.
+ */
+export function alignByDay(series: Pick<Candle, 't' | 'c'>[][], key: (t: number) => string = dayKey): { keys: string[]; closes: number[][] } {
+  if (!series.length) return { keys: [], closes: [] };
+  const maps = series.map((s) => {
+    const m = new Map<string, number>();
+    for (const x of s) if (Number.isFinite(x.c)) m.set(key(x.t), x.c);
+    return m;
+  });
+  const keys = [...maps[0].keys()].filter((k) => maps.every((m) => m.has(k))).sort();
+  return { keys, closes: maps.map((m) => keys.map((k) => m.get(k) as number)) };
+}
+
+/** Tarihe göre hizalanmış getiri korelasyonu. */
+export function alignedReturnCorrelation(a: Pick<Candle, 't' | 'c'>[], b: Pick<Candle, 't' | 'c'>[]): number {
+  const { closes } = alignByDay([a, b]);
+  return closes[0].length > 2 ? returnCorrelation(closes[0], closes[1]) : 0;
 }
 
 /** Tarihsel VaR: verilen güvende tek dönemlik kayıp oranı (pozitif). */

@@ -59,6 +59,8 @@ export interface PretradeInput {
   /** Satışta eldeki miktar */
   heldQty?: number;
   profile: RiskProfile;
+  /** EUR çevrimi yapılamayan semboller (işlem sembolü dahil olabilir): değerleme güvenilmez → kritik */
+  fxUnavailable?: string[];
 }
 
 const pct = (x: number) => Math.round(x * 1000) / 10;
@@ -69,12 +71,19 @@ export function pretradeCheck(i: PretradeInput) {
   const L = PROFILES[i.profile];
   const f: Finding[] = [];
   const add = (code: string, level: Level, message: string, params?: Finding['params']) => f.push({ code, level, message, params });
-  const notional = i.qty * i.price;
+  // Tek kaldıraç modeli: teminat (nakitten çıkan) = qty·price; maruziyet (piyasa riski) = teminat·kaldıraç.
+  // Nakit kontrolü teminata; risk, ağırlık ve kategori payı maruziyete göre yapılır.
   const leverage = i.leverage ?? 1;
+  const margin = i.qty * i.price;
+  const exposure = margin * leverage;
 
-  if (!(i.qty > 0) || !(i.price > 0) || !(i.accountValue > 0)) {
+  if (i.fxUnavailable?.length) {
+    add('fx_unavailable', 'critical', `No EUR exchange rate for ${i.fxUnavailable.join(', ')}; the order cannot be valued safely.`, { symbols: i.fxUnavailable.join(', ') });
+    return { level: 'critical' as Level, allowed: false, findings: f, margin, exposure, notional: exposure, riskAmount: null, riskPct: null, suggestedStop: null, maxQtyByRisk: null, disclaimer: RISK_DISCLAIMER };
+  }
+  if (!(i.qty > 0) || !(i.price > 0) || !(i.accountValue > 0) || !(leverage >= 1)) {
     add('invalid_input', 'critical', 'Quantity, price and account value must be positive.');
-    return { level: 'critical' as Level, allowed: false, findings: f, notional, riskAmount: null, riskPct: null, suggestedStop: null, maxQtyByRisk: null, disclaimer: RISK_DISCLAIMER };
+    return { level: 'critical' as Level, allowed: false, findings: f, margin, exposure, notional: exposure, riskAmount: null, riskPct: null, suggestedStop: null, maxQtyByRisk: null, disclaimer: RISK_DISCLAIMER };
   }
 
   if (leverage > 1) {
@@ -86,10 +95,10 @@ export function pretradeCheck(i: PretradeInput) {
     const held = i.heldQty ?? 0;
     if (i.qty > held) add('sell_exceeds_holding', 'critical', 'Selling more than you hold (short selling) is not supported.', { held });
     else add('sell_ok', 'info', 'Selling reduces exposure. Consider tax and fee effects.');
-    return finalize(f, notional, null, null, null, null);
+    return finalize(f, margin, exposure, null, null, null, null);
   }
 
-  if (notional / leverage > i.cash + 1e-9) add('insufficient_cash', 'critical', 'Not enough cash for this order.', { needed: notional / leverage, cash: i.cash });
+  if (margin > i.cash + 1e-9) add('insufficient_cash', 'critical', 'Not enough cash for this order.', { needed: margin, cash: i.cash });
 
   // Stop-loss
   const atrV = i.atr && i.atr > 0 ? i.atr : null;
@@ -119,14 +128,14 @@ export function pretradeCheck(i: PretradeInput) {
 
   // Yoğunlaşma
   const existing = i.holdings.find((h) => h.symbol === i.symbol)?.value ?? 0;
-  const weight = (existing + notional) / i.accountValue;
+  const weight = (existing + exposure) / i.accountValue;
   if (weight > L.maxPositionWeight * 1.5) add('concentration_critical', 'critical', `${i.symbol} would be ${pct(weight)}% of the portfolio (limit ${pct(L.maxPositionWeight)}%).`, { weight: pct(weight), max: pct(L.maxPositionWeight) });
   else if (weight > L.maxPositionWeight) add('concentration', 'warning', `${i.symbol} would be ${pct(weight)}% of the portfolio (limit ${pct(L.maxPositionWeight)}%).`, { weight: pct(weight), max: pct(L.maxPositionWeight) });
 
   if (i.category) {
     const cap = L.maxCategoryWeight[i.category];
     if (cap != null) {
-      const catValue = i.holdings.filter((h) => h.category === i.category).reduce((s, h) => s + h.value, 0) + notional;
+      const catValue = i.holdings.filter((h) => h.category === i.category).reduce((s, h) => s + h.value, 0) + exposure;
       const cw = catValue / i.accountValue;
       if (cw > cap) add('category_concentration', 'warning', `${i.category} exposure would be ${pct(cw)}% (profile limit ${pct(cap)}%). This asset class is highly volatile.`, { weight: pct(cw), max: pct(cap) });
     }
@@ -137,12 +146,12 @@ export function pretradeCheck(i: PretradeInput) {
     if (sym !== i.symbol && r >= 0.8) add('high_correlation', 'warning', `Returns are highly correlated with ${sym} (r=${r.toFixed(2)}); diversification benefit is small.`, { symbol: sym, r: Math.round(r * 100) / 100 });
   }
 
-  return finalize(f, notional, riskAmount, riskPct, suggestedStop, maxQtyByRisk);
+  return finalize(f, margin, exposure, riskAmount, riskPct, suggestedStop, maxQtyByRisk);
 }
 
-function finalize(f: Finding[], notional: number, riskAmount: number | null, riskPct: number | null, suggestedStop: number | null, maxQtyByRisk: number | null) {
+function finalize(f: Finding[], margin: number, exposure: number, riskAmount: number | null, riskPct: number | null, suggestedStop: number | null, maxQtyByRisk: number | null) {
   const level = worst(f);
-  return { level, allowed: level !== 'critical', findings: f, notional, riskAmount, riskPct, suggestedStop, maxQtyByRisk, disclaimer: RISK_DISCLAIMER };
+  return { level, allowed: level !== 'critical', findings: f, margin, exposure, notional: exposure, riskAmount, riskPct, suggestedStop, maxQtyByRisk, disclaimer: RISK_DISCLAIMER };
 }
 
 export interface HealthInput {
@@ -155,6 +164,8 @@ export interface HealthInput {
   /** Yıllıklandırılmış portföy volatilitesi */
   volatility?: number;
   profile: RiskProfile;
+  /** EUR'ya çevrilemeyen (değerlenemeyen) pozisyonlar → kritik bulgu */
+  unpriced?: string[];
 }
 
 /** 0–100 sağlık puanı ve bulgular. Yüksek puan riskin olmadığı anlamına gelmez. */
@@ -164,7 +175,9 @@ export function portfolioHealth(i: HealthInput) {
   const invested = i.holdings.reduce((s, h) => s + h.value, 0);
   const total = invested + i.cash;
   const components: Record<string, number> = {};
+  if (i.unpriced?.length) f.push({ code: 'fx_unavailable', level: 'critical', message: `No EUR exchange rate for ${i.unpriced.join(', ')}; these positions are excluded from all figures.`, params: { symbols: i.unpriced.join(', ') } });
   if (total <= 0 || invested <= 0) {
+    if (f.length) return { score: 0, components, findings: f, level: worst(f), disclaimer: RISK_DISCLAIMER };
     return { score: 100, components, findings: [{ code: 'empty', level: 'info' as Level, message: 'No open positions.' }], level: 'info' as Level, disclaimer: RISK_DISCLAIMER };
   }
   const weights = i.holdings.map((h) => h.value / total);

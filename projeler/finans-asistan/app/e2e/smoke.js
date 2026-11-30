@@ -155,6 +155,10 @@ const shots = process.argv[3];
   // 12) Sunucuya ulaşılamıyor → demo modu
   allowOffline = true;
   await id('tab-settings').click();
+  // localhost dışı düz http reddedilir
+  await id('set-url').fill('http://example.com');
+  await id('set-url-test').click();
+  assert.match(await text('set-url-msg'), /https/);
   await id('set-url').fill('http://localhost:8790');
   await id('set-url-test').click();
   await page.getByText('Demo modu (çevrimdışı)').waitFor();

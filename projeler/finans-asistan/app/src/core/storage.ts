@@ -88,10 +88,26 @@ export function parseData(raw: string | null, lang: Lang): Data {
   return { version: 1, settings, watchlist, account, alerts, inbox, valueHistory };
 }
 
+const LOCAL_HOSTS = new Set(['localhost', '127.0.0.1', '[::1]', '::1']);
+
+/** Sunucu adresi: https zorunlu; düz http yalnızca yerel geliştirme (localhost) için. Kimlik bilgisi/yol parçası kabul edilmez. */
+export function serverUrlError(raw: string): 'invalid' | 'https_required' | null {
+  let u: URL;
+  try {
+    u = new URL(raw.trim());
+  } catch {
+    return 'invalid';
+  }
+  if (u.username || u.password || u.search || u.hash) return 'invalid';
+  if (u.protocol === 'https:') return null;
+  if (u.protocol === 'http:') return LOCAL_HOSTS.has(u.hostname) ? null : 'https_required';
+  return 'invalid';
+}
+
 export function parseSecure(raw: string | null, defaultUrl: string): SecureSettings {
   try {
     const j = raw ? JSON.parse(raw) : {};
-    const url = typeof j.serverUrl === 'string' && /^https?:\/\/[^\s]+$/.test(j.serverUrl) ? j.serverUrl : defaultUrl;
+    const url = typeof j.serverUrl === 'string' && !serverUrlError(j.serverUrl) ? j.serverUrl : defaultUrl;
     return { serverUrl: url, biometricLock: j.biometricLock === true, deviceToken: typeof j.deviceToken === 'string' ? j.deviceToken : undefined };
   } catch {
     return { serverUrl: defaultUrl, biometricLock: false };

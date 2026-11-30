@@ -47,7 +47,8 @@ function safeUrl(u: unknown): string | null {
   if (typeof u !== 'string') return null;
   try {
     const x = new URL(u.trim());
-    return x.protocol === 'https:' || x.protocol === 'http:' ? x.toString() : null;
+    // Yalnız https: düz http bağlantılar (karışık içerik / ağda değiştirilme riski) atılır
+    return x.protocol === 'https:' ? x.toString() : null;
   } catch {
     return null;
   }

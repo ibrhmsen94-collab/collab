@@ -26,3 +26,13 @@ describe('uygulama alarm kontrolü', () => {
     expect(de[0].title).toBe('Kritischer Alarm');
   });
 });
+
+describe('işaretli günlük değişim alarmı (uygulama)', () => {
+  it('negatif eşik yalnız düşüşte tetiklenir', async () => {
+    const pct = mockQuote('AAPL', NOW).changePct;
+    const down = { id: 'd', kind: 'change_pct' as const, symbol: 'AAPL', threshold: -0.0001, active: true };
+    const up = { id: 'u', kind: 'change_pct' as const, symbol: 'AAPL', threshold: 0.0001, active: true };
+    const res = await checkAlerts([down, up], [], deps, NOW);
+    expect(res.triggered.map((x) => x.alertId)).toEqual([pct < 0 ? 'd' : 'u']);
+  });
+});

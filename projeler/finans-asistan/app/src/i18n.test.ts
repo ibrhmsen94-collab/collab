@@ -16,7 +16,7 @@ describe('i18n', () => {
     expect(translator('de')('common.source', { source: 'X', time: 'Y' })).toBe('Quelle: X · Y');
   });
   it('tüm risk bulgusu kodlarının çevirisi var', () => {
-    const codes = ['invalid_input', 'leverage_blocked', 'leverage_warning', 'sell_exceeds_holding', 'sell_ok', 'insufficient_cash', 'no_stop', 'stop_above_price', 'stop_too_tight', 'risk_too_high', 'risk_high', 'risk_ok', 'poor_reward_risk', 'concentration_critical', 'concentration', 'category_concentration', 'high_correlation', 'empty', 'low_diversification', 'position_overweight', 'category_overweight', 'high_avg_correlation', 'high_volatility', 'drawdown_critical', 'drawdown_warning', 'few_stops', 'low_cash'];
+    const codes = ['invalid_input', 'leverage_blocked', 'leverage_warning', 'sell_exceeds_holding', 'sell_ok', 'insufficient_cash', 'no_stop', 'stop_above_price', 'stop_too_tight', 'risk_too_high', 'risk_high', 'risk_ok', 'poor_reward_risk', 'concentration_critical', 'concentration', 'category_concentration', 'high_correlation', 'empty', 'low_diversification', 'position_overweight', 'category_overweight', 'high_avg_correlation', 'high_volatility', 'drawdown_critical', 'drawdown_warning', 'few_stops', 'low_cash', 'fx_unavailable'];
     for (const c of codes) expect(en).toContain(`risk.${c}`);
   });
   it('garanti/kesin kazanç vaadi içermez', () => {

@@ -1,5 +1,6 @@
 import type { technicalSummary } from '../../../shared/indicators';
-import type { portfolioHealth, pretradeCheck } from '../../../shared/risk';
+import type { portfolioHealth } from '../../../shared/risk';
+import type { pretradeReport } from '../../../shared/portfolio-risk';
 import type { Position, Range, RiskProfile } from '../../../shared/types';
 
 export type Analysis = ReturnType<typeof technicalSummary> & { symbol: string; range: Range; currency: string; source: string; asOf: string; points: number; note: string };
@@ -9,8 +10,9 @@ export interface PortfolioRisk {
   volatility: number;
   avgCorrelation: number | null;
   valueSeries?: number[];
+  unpriced?: string[];
 }
-export type Pretrade = ReturnType<typeof pretradeCheck> & { symbol: string; price: number; currency: string; fxToEur: number; atr: number | null; priceTime: string | null };
+export type Pretrade = ReturnType<typeof pretradeReport>;
 export interface PretradeRequest {
   symbol: string;
   side: 'buy' | 'sell';

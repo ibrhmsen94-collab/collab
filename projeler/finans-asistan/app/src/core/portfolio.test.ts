@@ -68,3 +68,22 @@ describe('değerleme', () => {
     expect(big).toHaveLength(500);
   });
 });
+
+describe('kur yoksa değerleme', () => {
+  it('kuru bilinmeyen pozisyon 1 kurla değerlenmez, toplam dışı ve listelenir', () => {
+    let acc = (applyTrade(newAccount(10_000), o({ symbol: 'SAP.DE', currency: 'EUR', fxToEur: 1 })) as any).account;
+    acc = (applyTrade(acc, o({ symbol: '0700.HK', currency: 'HKD', fxToEur: 0.12 })) as any).account;
+    const v = valuate(acc, new Map([['SAP.DE', q('SAP.DE', 100, 'EUR')], ['0700.HK', q('0700.HK', 400, 'HKD')]]));
+    expect(v.unpriced).toEqual(['0700.HK']);
+    expect(v.rows.map((r) => r.symbol)).toEqual(['SAP.DE']);
+    expect(v.invested).toBe(1000);
+    const v2 = valuate(acc, new Map([['SAP.DE', q('SAP.DE', 100, 'EUR')], ['0700.HK', q('0700.HK', 400, 'HKD')], ['EURHKD', q('EURHKD', 8, 'HKD')]]));
+    expect(v2.unpriced).toEqual([]);
+    expect(v2.invested).toBe(1000 + 10 * 400 / 8);
+  });
+  it('GBp peni ile kote edilen pozisyon', () => {
+    const acc = (applyTrade(newAccount(10_000), o({ symbol: 'VOD.L', currency: 'GBp', price: 80, qty: 100, fxToEur: 0.0125 })) as any).account;
+    const v = valuate(acc, new Map([['VOD.L', q('VOD.L', 80, 'GBp')], ['EURGBP', q('EURGBP', 0.8, 'GBP')]]));
+    expect(v.invested).toBeCloseTo(100);
+  });
+});

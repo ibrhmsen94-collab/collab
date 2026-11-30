@@ -26,7 +26,7 @@ describe('asistan isteği', () => {
     const p = f.calls[0].params;
     expect(p.model).toBe('claude-opus-5-5');
     expect(p.stream).toBe(true);
-    expect(p.max_tokens).toBe(64000);
+    expect(p.max_tokens).toBe(16000);
     expect(p.thinking).toEqual({ type: 'adaptive' });
     expect(p.output_config).toEqual({ effort: 'medium' });
     expect(p.betas).toEqual(['server-side-fallback-2026-07-01']);
@@ -47,7 +47,7 @@ describe('asistan isteği', () => {
   });
   it('metin ve araç olaylarını akıtır', async () => {
     const f = fakeAnthropic([
-      { events: [toolStart('get_quotes')], message: { stop_reason: 'tool_use' } },
+      { events: [toolStart('get_quotes')], message: { stop_reason: 'tool_use', usage: { input_tokens: 7, output_tokens: 2, cache_creation_input_tokens: 4 } } },
       { events: [text('Fiyat '), text('200 USD')], message: { stop_reason: 'end_turn', model: 'claude-opus-5-5', usage: { input_tokens: 10, output_tokens: 5, cache_read_input_tokens: 3 } } },
     ]);
     const ev = await collect(f.client);
@@ -55,7 +55,8 @@ describe('asistan isteği', () => {
       { type: 'tool', name: 'get_quotes' },
       { type: 'text', text: 'Fiyat ' },
       { type: 'text', text: '200 USD' },
-      { type: 'done', stopReason: 'end_turn', model: 'claude-opus-5-5', usage: { input: 10, output: 5, cacheRead: 3 } },
+      // kullanım tüm araç döngüsü turları boyunca toplanır
+      { type: 'done', stopReason: 'end_turn', model: 'claude-opus-5-5', usage: { input: 17, output: 7, cacheRead: 3, cacheWrite: 4 } },
     ]);
   });
   it('refusal ve max_tokens bildirimi', async () => {
@@ -78,11 +79,12 @@ describe('asistan isteği', () => {
       [new Anthropic.InternalServerError(500, undefined, 'x', h), 'assistant_upstream', true],
       [new Anthropic.APIConnectionTimeoutError(), 'assistant_timeout', true],
       [new Anthropic.APIConnectionError({ message: 'x' }), 'assistant_unreachable', true],
+      [new Anthropic.APIUserAbortError(), 'aborted', false], // APIError alt sınıfı: önce yakalanmalı
       [new Error('?'), 'assistant_failed', false],
     ];
     for (const [e, code, retryable] of cases) expect(mapError(e)).toEqual({ code, retryable });
     const ev = await collect(fakeAnthropic(() => { throw new Anthropic.RateLimitError(429, undefined, 'x', h); }).client);
-    expect(ev).toEqual([{ type: 'error', code: 'assistant_rate_limited', retryable: true }]);
+    expect(ev).toEqual([{ type: 'error', code: 'assistant_rate_limited', retryable: true, usage: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 } }]);
   });
 });
 

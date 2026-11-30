@@ -90,15 +90,24 @@ export interface ValuedPosition extends PaperPosition {
   weight: number;
 }
 
+/**
+ * EUR değerleme. Kuru bilinmeyen pozisyonlar 1 kurla DEĞERLENMEZ: toplamlardan çıkarılır ve `unpriced` listesinde döner.
+ */
 export function valuate(acc: PaperAccount, quotes: Map<string, Quote>) {
-  const rows: ValuedPosition[] = acc.positions.map((p) => {
+  const unpriced: string[] = [];
+  const rows: ValuedPosition[] = [];
+  for (const p of acc.positions) {
     const q = quotes.get(p.symbol);
-    const fx = toEurFactor(q?.currency ?? p.currency, quotes) ?? 1;
+    const fx = toEurFactor(q?.currency || p.currency, quotes);
+    if (fx == null) {
+      unpriced.push(p.symbol);
+      continue;
+    }
     const price = q?.price ?? p.avgPrice;
     const valueEur = p.qty * price * fx;
     const costEur = p.qty * p.avgPrice * fx;
-    return { ...p, price, changePct: q?.changePct ?? 0, valueEur, costEur, pnlEur: valueEur - costEur, pnlPct: p.avgPrice ? (price / p.avgPrice - 1) * 100 : 0, weight: 0 };
-  });
+    rows.push({ ...p, price, changePct: q?.changePct ?? 0, valueEur, costEur, pnlEur: valueEur - costEur, pnlPct: p.avgPrice ? (price / p.avgPrice - 1) * 100 : 0, weight: 0 });
+  }
   const invested = rows.reduce((s, r) => s + r.valueEur, 0);
   const total = invested + acc.cash;
   rows.forEach((r) => (r.weight = total > 0 ? r.valueEur / total : 0));
@@ -108,6 +117,7 @@ export function valuate(acc: PaperAccount, quotes: Map<string, Quote>) {
   const dayChangeEur = rows.reduce((s, r) => s + r.valueEur - r.valueEur / (1 + r.changePct / 100), 0);
   return {
     rows: rows.sort((a, b) => b.valueEur - a.valueEur),
+    unpriced,
     invested,
     total,
     cash: acc.cash,

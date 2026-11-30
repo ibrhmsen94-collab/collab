@@ -73,6 +73,18 @@ describe('ApiClient', () => {
     const p = await api.portfolioRisk([{ symbol: 'AAPL', qty: 10, avgPrice: 200 }], 1000, 'balanced');
     expect(p.health.score).toBeGreaterThanOrEqual(0);
   });
+  it('demo modu: bilinmeyen para birimli sembolde kur yok → işlem engellenir', async () => {
+    mockFetch(() => Promise.reject(new Error('x')));
+    const api = new ApiClient('http://x', { now: () => NOW });
+    // mock veri bilinmeyen soneki USD sayar; kuru olmayan para birimi için doğrudan rapor fonksiyonu sınanır
+    const r = await api.pretrade({ symbol: 'AAPL', side: 'buy', qty: 1, positions: [{ symbol: 'ABC.XX', qty: 1, avgPrice: 1 }], cash: 10_000, profile: 'balanced' });
+    expect(r.fxToEur).not.toBeNull();
+    const { pretradeReport } = await import('../../../shared/portfolio-risk');
+    const quotes = new Map([['X.HK', { symbol: 'X.HK', price: 10, change: 0, changePct: 0, currency: 'HKD', time: '', source: 'demo', delayed: true }]]);
+    const blocked = pretradeReport({ symbol: 'X.HK', side: 'buy', qty: 1, positions: [], cash: 100, profile: 'balanced' }, quotes, [], {});
+    expect(blocked.allowed).toBe(false);
+    expect(blocked.findings[0].code).toBe('fx_unavailable');
+  });
   it('demo sohbet akışı bildirim + metin + bitiş', async () => {
     const ev: string[] = [];
     await new Promise<void>((res) => streamDemo('a b c d e f g h', (e) => { ev.push(e.type); if (e.type === 'done') res(); }, 1));

@@ -12,11 +12,16 @@ const Env = z.object({
   RATE_LIMIT_MAX: z.coerce.number().int().positive().default(120),
   ASSISTANT_RATE_LIMIT_MAX: z.coerce.number().int().positive().default(10),
   REQUIRE_AUTH: bool.default(false),
+  /** Ters vekil arkasında: 'true', atlama sayısı (ör. 1) veya virgüllü güvenilir IP/CIDR listesi. Varsayılan: false */
+  TRUST_PROXY: z.string().max(500).default('false'),
+  /** Asistan günlük bütçesi (cihaz, yoksa IP başına) */
+  ASSISTANT_DAILY_REQUESTS: z.coerce.number().int().positive().default(50),
+  ASSISTANT_DAILY_TOKENS: z.coerce.number().int().positive().default(400_000),
   AUTH_SECRET: z.string().min(32).optional(),
   LOG_LEVEL: z.enum(['fatal', 'error', 'warn', 'info', 'debug', 'trace', 'silent']).default('info'),
 });
 
-export type Config = z.infer<typeof Env> & { corsOrigins: string[] };
+export type Config = z.infer<typeof Env> & { corsOrigins: string[]; trustProxy: boolean | number | string[] };
 
 export function loadConfig(env: Record<string, string | undefined> = process.env): Config {
   // Boş değerler tanımsız sayılır (.env içindeki 'ANAHTAR=' satırları)
@@ -28,5 +33,15 @@ export function loadConfig(env: Record<string, string | undefined> = process.env
   }
   const c = parsed.data;
   if (c.REQUIRE_AUTH && !c.AUTH_SECRET) throw new Error('Invalid configuration: AUTH_SECRET is required when REQUIRE_AUTH=true');
-  return { ...c, corsOrigins: c.CORS_ORIGINS.split(',').map((s) => s.trim()).filter(Boolean) };
+  return { ...c, corsOrigins: c.CORS_ORIGINS.split(',').map((s) => s.trim()).filter(Boolean), trustProxy: parseTrustProxy(c.TRUST_PROXY) };
+}
+
+export function parseTrustProxy(v: string): boolean | number | string[] {
+  const t = v.trim();
+  if (t === '' || t === 'false' || t === '0') return false;
+  if (t === 'true') return true;
+  if (/^\d{1,2}$/.test(t)) return Number(t);
+  const list = t.split(',').map((x) => x.trim()).filter(Boolean);
+  if (!list.every((x) => /^[0-9a-fA-F:.]+(\/\d{1,3})?$/.test(x))) throw new Error('Invalid configuration: TRUST_PROXY');
+  return list;
 }
