@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ses Atölyesi</title>
+<meta name="description" content="Söz, melodi, ton ve ritim düzenlenebilen müzik üretim stüdyosu">
+<meta name="theme-color" content="#0b0d17">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><img src="icon.svg" alt="" width="30" height="30"><span>Ses Atölyesi</span></div>
+  <input id="title" class="title-in" aria-label="Proje adı" value="Yeni Şarkı">
+  <div class="transport">
+    <button id="play" class="btn primary round" aria-label="Çal / Durdur"><svg viewBox="0 0 24 24" width="22" height="22"><path id="playIcon" d="M8 5v14l11-7z" fill="currentColor"/></svg></button>
+    <div class="lcd"><span id="pos">1.1</span><small id="bpmLcd">112 BPM</small></div>
+    <button id="export" class="btn">⬇ WAV</button>
+  </div>
+</header>
+
+<nav class="tabs" role="tablist">
+  <button role="tab" data-tab="studio" class="on">🎛️<span>Stüdyo</span></button>
+  <button role="tab" data-tab="lyrics">✍️<span>Sözler</span></button>
+  <button role="tab" data-tab="beat">🥁<span>Ritim</span></button>
+  <button role="tab" data-tab="mix">🎚️<span>Mikser</span></button>
+  <button role="tab" data-tab="lib">🎧<span>Kütüphane</span></button>
+</nav>
+
+<main>
+  <section id="tab-studio" class="tab on">
+    <div class="card">
+      <h2>Tarz</h2>
+      <div id="genres" class="chips"></div>
+    </div>
+    <div class="grid2">
+      <div class="card">
+        <h2>Ton &amp; Tempo</h2>
+        <label>Anahtar <select id="key"></select></label>
+        <label>Dizi <select id="scale"></select></label>
+        <label>Tempo <span class="val" id="bpmV"></span><input type="range" id="bpm" min="50" max="180"></label>
+        <label>Transpoz (yarım ton) <span class="val" id="trV"></span><input type="range" id="transpose" min="-12" max="12"></label>
+        <label>Swing <span class="val" id="swV"></span><input type="range" id="swing" min="0" max="60"></label>
+      </div>
+      <div class="card">
+        <h2>Akor &amp; Enstrüman</h2>
+        <label>Akor dizisi <select id="prog"></select></label>
+        <label>Akor sesi <select id="chordInst"></select></label>
+        <label>Akor çalımı <select id="chordStyle"></select></label>
+        <label>Bas <select id="bassInst"></select></label>
+        <label>Vokal <select id="voice"></select></label>
+        <div class="row"><button id="reseed" class="btn">🎲 Yeni melodi</button><span class="hint" id="seedV"></span></div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Akış</h2>
+      <div id="timeline" class="timeline" aria-label="Şarkı bölümleri"></div>
+      <div id="karaoke" class="karaoke" aria-live="polite"></div>
+    </div>
+    <div class="card">
+      <h2>Projeler</h2>
+      <div class="row wrap">
+        <button id="save" class="btn">💾 Kaydet</button>
+        <select id="projects" aria-label="Kayıtlı projeler"></select>
+        <button id="load" class="btn">Aç</button>
+        <button id="del" class="btn ghost">Sil</button>
+        <button id="expJson" class="btn ghost">Dışa aktar (.json)</button>
+        <label class="btn ghost file">İçe aktar<input type="file" id="impJson" accept=".json" hidden></label>
+      </div>
+    </div>
+  </section>
+
+  <section id="tab-lyrics" class="tab">
+    <div class="card">
+      <h2>Şarkı sözleri</h2>
+      <p class="hint">Bölümleri <code>[Verse]</code>, <code>[Chorus]</code>, <code>[Bridge]</code>, <code>[Intro]</code>, <code>[Outro]</code> ile ayır. Her satır 2 ölçü sürer; heceler otomatik melodiye yerleşir. Aynı bölüm adı aynı melodiyi tekrar eder.</p>
+      <textarea id="lyricsIn" spellcheck="false" rows="18"></textarea>
+      <div class="row wrap">
+        <select id="lyricTpl" aria-label="Hazır söz şablonu"><option value="">Hazır sözlerden yükle…</option></select>
+        <button id="applyLyrics" class="btn primary">Uygula</button>
+        <span class="hint" id="lyricStats"></span>
+      </div>
+    </div>
+  </section>
+
+  <section id="tab-beat" class="tab">
+    <div class="card">
+      <h2>Davul dizici <small class="hint">(16 adım · tıkla aç/kapa, hi-hat'te 2. tık = açık hat)</small></h2>
+      <div id="seq" class="seq"></div>
+      <div class="row wrap">
+        <button id="beatClear" class="btn ghost">Temizle</button>
+        <button id="beatGenre" class="btn ghost">Tarzın ritmine dön</button>
+        <button id="beatRandom" class="btn">🎲 Varyasyon</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="tab-mix" class="tab">
+    <div class="card">
+      <h2>Mikser</h2>
+      <div id="mixer" class="mixer"></div>
+      <label>Yankı (reverb) <span class="val" id="revV"></span><input type="range" id="reverb" min="0" max="100"></label>
+      <label>Eko (delay) <span class="val" id="dlyV"></span><input type="range" id="delay" min="0" max="100"></label>
+    </div>
+  </section>
+
+  <section id="tab-lib" class="tab">
+    <div class="card">
+      <h2>Hazır telifsiz şarkılar</h2>
+      <p class="hint">Ton (yarım ton) ve tempo birbirinden bağımsız değişir. Değiştirilmiş hâli WAV olarak kaydedilebilir.</p>
+      <div class="row wrap">
+        <label class="btn ghost file">📂 Kendi dosyanı aç<input type="file" id="ownFile" accept="audio/*" hidden></label>
+      </div>
+      <div id="libList" class="lib"></div>
+    </div>
+    <div class="card sticky" id="libPlayer" hidden>
+      <div class="row"><strong id="libTitle"></strong><span class="hint" id="libTime"></span></div>
+      <input type="range" id="libSeek" min="0" max="1000" value="0" aria-label="Konum">
+      <label>Ton <span class="val" id="lpV"></span><input type="range" id="libPitch" min="-12" max="12" value="0"></label>
+      <label>Tempo <span class="val" id="ltV"></span><input type="range" id="libTempo" min="50" max="150" value="100"></label>
+      <div class="row wrap">
+        <button id="libPlay" class="btn primary">▶ Çal</button>
+        <button id="libReset" class="btn ghost">Sıfırla</button>
+        <button id="libRender" class="btn">⬇ Değiştirilmiş WAV</button>
+        <button id="libToStudio" class="btn ghost">Sözleri stüdyoya aktar</button>
+      </div>
+      <pre id="libLyrics" class="lyr"></pre>
+    </div>
+  </section>
+</main>
+
+<div id="toast" class="toast" role="status"></div>
+<script src="vendor/Tone.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

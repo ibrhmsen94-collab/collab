@@ -61,3 +61,13 @@ Yeni proje eklemek için aşağıdaki şablonu kopyala. Ajan `BEKLIYOR` olanlar�
   - Google girişi, bildirim, güvenlik.
 - Teknoloji: Expo (React Native) + TypeScript; sunucu Node + Hono + Claude API
 - Bitti sayılır: testler geçer, web'de uçtan uca akış çalışır, RAPOR.md yazılmıştır.
+
+## muzik-studyo
+- Durum: DEVAM
+- Amaç: Telifsiz, sözlü/çok tarzlı hazır şarkılar + söz/ton/ritim düzenlenebilen modern müzik stüdyosu (PWA, tüm platformlar).
+- Gereksinimler:
+  - Piyasa araştırması: ücretsiz/ticari kullanılabilir üretim sistemleri ve kanallar (`projeler/muzik-studyo/ARASTIRMA.md`).
+  - Açık kaynak model (ACE-Step 1.5, MIT) ile yerelde şarkı üretimi; tek komut kurulum (`uretim/kur.sh`).
+  - Stüdyo: söz editörü → otomatik melodi + sentez vokal, tarz şablonları, anahtar/dizi/transpoz, tempo/swing, davul dizici, mikser, WAV dışa aktarma, projeler; kütüphanede hazır şarkıların tonu ve temposu bağımsız değişir.
+- Teknoloji: ACE-Step 1.5 (Python), Tone.js PWA
+- Bitti sayılır: 10 şarkı üretilmiş, uygulama e2e testi geçer, RAPOR.md yazılmıştır.

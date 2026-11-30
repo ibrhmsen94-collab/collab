@@ -1,0 +1,45 @@
+// Uçtan uca duman testi: node e2e.js [ekran-görüntüsü-klasörü]  (uygulama klasörü http://localhost:8765 üzerinde servis edilmeli)
+const { chromium } = require('playwright');
+const assert = (c, m) => { if (!c) { console.error('FAIL', m); process.exitCode = 1; } else console.log('ok  ', m); };
+const OUT = process.argv[2] || require('os').tmpdir();
+(async () => {
+  const b = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required'] });
+  const p = await b.newPage({ viewport: { width: 1280, height: 900 } });
+  const errs = []; p.on('pageerror', (e) => errs.push(e.message)); p.on('console', (m) => m.type() === 'error' && errs.push(m.text()));
+  await p.goto('http://localhost:8765/');
+  const syl = await p.evaluate(() => ['gece', 'yıldızlar', 'benimle', 'sokaklar', 'beautiful', 'saat'].map((w) => __sa.syllables(w).join('-')));
+  assert(syl.join(' ') === 'ge-ce yıl-dız-lar be-nim-le so-kak-lar beau-ti-ful sa-at', 'hece bölme: ' + syl.join(' '));
+  const arr = await p.evaluate(() => { const a = __sa.build(); return { bars: a.bars, voc: a.ev.filter((e) => e.type === 'voc').length, segs: a.segs.map((s) => s.name) }; });
+  assert(arr.bars > 20 && arr.voc > 50, `düzenleme: ${arr.bars} ölçü, ${arr.voc} vokal notası, bölümler ${arr.segs}`);
+  const wav = await p.evaluate(async () => { const c = new OfflineAudioContext(2, 4800, 48000); const b = c.createBuffer(2, 4800, 48000); const bl = __sa.wavBlob(b); const h = new Uint8Array(await bl.arrayBuffer()); return { size: bl.size, riff: String.fromCharCode(...h.slice(0, 4)) }; });
+  assert(wav.riff === 'RIFF' && wav.size === 44 + 4800 * 4, 'WAV kodlayıcı: ' + JSON.stringify(wav));
+  const bad = await p.evaluate(() => { const x = __sa.sanitize({ scale: 'yok', drums: { kick: 1 }, prog: '"><img>', bpm: 9999 }); return [x.scale, x.drums.kick.length, x.prog, x.bpm]; });
+  assert(bad[0] === 'minor' && bad[1] === 16 && bad[2] === '1-5-6-4' && bad[3] === 180, 'bozuk proje doğrulanıyor: ' + bad);
+  await p.click('#play'); await p.waitForTimeout(2500);
+  const st = await p.evaluate(() => Tone.getTransport().state);
+  assert(st === 'started', 'çalma başladı');
+  for (const g of ['trap', 'lofi', 'arabesk', 'rock']) { await p.click(`[data-g="${g}"]`); await p.waitForTimeout(600); }
+  await p.selectOption('#voice', 'male'); await p.selectOption('#chordInst', 'organ'); await p.selectOption('#bassInst', 'b808');
+  await p.fill('#transpose', '3'); await p.dispatchEvent('#transpose', 'input'); await p.waitForTimeout(800);
+  assert((await p.evaluate(() => __sa.S.transpose)) === 3, 'transpoz değişti');
+  await p.click('[data-tab="beat"]'); await p.click('.cell[data-d="clap"][data-s="3"]');
+  assert((await p.evaluate(() => __sa.S.drums.clap[3])) === 'x', 'davul hücresi açıldı');
+  await p.click('[data-tab="lyrics"]'); await p.fill('#lyricsIn', '[Verse]\nMerhaba dünya bu bir deneme\n[Chorus]\nLa la la sev beni');
+  await p.click('#applyLyrics'); await p.waitForTimeout(800);
+  await p.waitForTimeout(3000); const k = await p.textContent('#karaoke'); assert(k.trim().length > 0, 'karaoke satırı: ' + k.slice(0, 40));
+  assert(errs.length === 0, 'konsol hatası yok ' + errs.join(' | '));
+  await p.click('[data-tab="studio"]'); await p.screenshot({ path: OUT + '/studyo.png' });
+  await p.click('#play');
+  await p.click('[data-tab="lib"]'); await p.waitForTimeout(500);
+  const n = await p.locator('.song').count(); assert(n >= 1, `kütüphane: ${n} şarkı`);
+  await p.click('.song >> nth=0'); await p.waitForSelector('#libPlayer:not([hidden])'); await p.waitForTimeout(1500);
+  await p.click('#libPlay'); await p.fill('#libPitch', '-3'); await p.dispatchEvent('#libPitch', 'input'); await p.fill('#libTempo', '120'); await p.dispatchEvent('#libTempo', 'input');
+  await p.waitForTimeout(1500);
+  const lp = await p.textContent('#libTime'); assert(/^0:0[1-9]/.test(lp), 'kütüphane çalıyor: ' + lp);
+  await p.screenshot({ path: OUT + '/kutuphane.png' });
+  const m = await b.newPage({ ...require('playwright').devices['iPhone 13'] }); await m.goto('http://localhost:8765/');
+  const ov = await m.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1); assert(ov, 'mobilde yatay taşma yok');
+  await m.screenshot({ path: OUT + '/mobil.png' });
+  assert(errs.length === 0, 'son: konsol hatası yok ' + errs.join(' | '));
+  await b.close();
+})();
