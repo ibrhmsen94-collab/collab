@@ -8,6 +8,23 @@
   - GPU'da (NVIDIA, ≥4 GB) şarkı başına birkaç saniye; GPU varsa 5Hz dil modeli de devreye girer, kalite artar.
   - Bu sunucunun CPU'sunda (4 çekirdek, bf16) 2 dakikalık şarkı ~8 dakika sürüyor.
 
+## Hazır şarkılar (10)
+| # | Şarkı | Tarz | Dil | Süre |
+|---|---|---|---|---|
+| 1 | Gece Yolu | Türkçe pop | TR | 2:00 |
+| 2 | Neon Heart | Synthwave | EN | 2:00 |
+| 3 | Sokak Ritmi | Türkçe rap | TR | 1:50 |
+| 4 | Golden Hour Coffee | Lo-fi | Enstrümantal | 2:00 |
+| 5 | Rüzgârın Kızı | Anadolu folk | TR | 2:00 |
+| 6 | Rise Again | Sinematik rock | EN | 1:50 |
+| 7 | Sommerlicht | Dance-pop | DE | 1:50 |
+| 8 | Deep Focus | Ambient | Enstrümantal | 2:00 |
+| 9 | Kalbim Yorgun | Türkçe slow / R&B | TR | 2:00 |
+| 10 | Run Wild | Phonk / trap | EN | 1:40 |
+
+Vokaller Whisper ile yazıya döktürülerek kontrol edildi; TR, EN ve DE sözler anlaşılır çıkıyor.
+Ses düzeyi −16 ile −19 dB arasında.
+
 ## Uygulama: Ses Atölyesi (`uygulama/`)
 PWA olarak yazıldı. Tarayıcıdan açılınca "Ana ekrana ekle / Yükle" ile iOS, Android, Windows, macOS ve Linux'ta uygulama gibi kurulur ve çevrimdışı çalışır.
 

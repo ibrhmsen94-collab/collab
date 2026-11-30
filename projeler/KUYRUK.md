@@ -63,7 +63,7 @@ Yeni proje eklemek için aşağıdaki şablonu kopyala. Ajan `BEKLIYOR` olanlar�
 - Bitti sayılır: testler geçer, web'de uçtan uca akış çalışır, RAPOR.md yazılmıştır.
 
 ## muzik-studyo
-- Durum: DEVAM
+- Durum: BITTI (10 şarkı + Ses Atölyesi; özel önizleme: claude.ai artifact)
 - Amaç: Telifsiz, sözlü/çok tarzlı hazır şarkılar + söz/ton/ritim düzenlenebilen modern müzik stüdyosu (PWA, tüm platformlar).
 - Gereksinimler:
   - Piyasa araştırması: ücretsiz/ticari kullanılabilir üretim sistemleri ve kanallar (`projeler/muzik-studyo/ARASTIRMA.md`).
