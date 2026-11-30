@@ -45,3 +45,8 @@ Yeni proje eklemek için aşağıdaki şablonu kopyala. Ajan `BEKLIYOR` olanlar�
 - Durum: DEVAM (zamanlanmış görevlerle sürekli)
 - Amaç: Yapay zekâ ile para kazanma fırsatlarını takip edip haftalık rapor ve günlük fırsat bildirimi üretmek.
 - Çıktı: `projeler/ai-para-takip/raporlar/YYYY-MM-DD.md`, günlük notlar `projeler/ai-para-takip/haberler.md`.
+
+## nis-dijital-urunler
+- Durum: BITTI (analiz; ürün seçimi kullanıcıda)
+- Amaç: Varlıklı/niş kitleye yönelik widget, eklenti ve şablon fırsatlarının piyasa analizi.
+- Çıktı: `projeler/nis-dijital-urunler/RAPOR.md` (62 fırsat, puanlama, ilk 10, ortak mimari).
