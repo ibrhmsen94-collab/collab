@@ -24,7 +24,7 @@ Yeni proje eklemek için aşağıdaki şablonu kopyala. Ajan `BEKLIYOR` olanlar�
 
 ## gunluk-reels
 - Durum: DEVAM (sürekli; her gün 05:13 zamanlanmış görev — bkz. projeler/gunluk-reels/GUNLUK_GOREV.md; dal claude/affectionate-hawking-t8ex5a, gerçek fotoğraflı `sablon-gorsel/`)
-- Amaç: Her gün TR+EN bilgilendirici dikey video (YouTube Shorts, Instagram Reels, TikTok). Instagram otomatik paylaşımı kaldırıldı (2026-12-02), elle yükleniyor.
+- Amaç: Her gün TR+EN bilgilendirici dikey video (YouTube Shorts, Instagram Reels, TikTok). Otomatik paylaşım kaldırıldı (2026-12-02); tüm platformlara elle yükleniyor.
 - Gereksinimler:
   - Modern, gösterişli grafik/animasyon; 30 sn, 1080×1920.
   - Doğrulanmış kaynaklı içerik; platform başına paylaşım metni.
@@ -38,6 +38,6 @@ Yeni proje eklemek için aşağıdaki şablonu kopyala. Ajan `BEKLIYOR` olanlar�
 
 ## gta6-video
 - Durum: DEVAM (sürekli; her gün 17:00 zamanlanmış görev — bkz. projeler/gunluk-reels/kanallar/gta6/GOREV.md)
-- Amaç: Her gün TR+EN GTA 6 bilgilendirici dikey video (YouTube Shorts, Instagram Reels, TikTok); otomatik paylaşım YouTube+TikTok, Instagram elle (2026-12-02).
+- Amaç: Her gün TR+EN GTA 6 bilgilendirici dikey video (YouTube Shorts, Instagram Reels, TikTok); otomatik paylaşım kaldırıldı, elle yükleniyor (2026-12-02).
 - Teknoloji: gunluk-reels hattı, `KANAL=gta6` (veriler `projeler/gunluk-reels/kanallar/gta6/`).
-- Bitti sayılır: o günün iki videosu galeride + push ile GitHub Actions paylaşımı tetiklenmiş.
+- Bitti sayılır: o günün iki videosu galeride + commit/push edilmiş.

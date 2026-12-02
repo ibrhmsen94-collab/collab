@@ -43,3 +43,4 @@ node uret.mjs 2026-11-25 --taslak # hızlı önizleme
 - 2026-12-07 — Satürn ve halkaları — BITTI (toplu üretim, gerçek fotoğraflı şablon, galeride)
 - 2026-12-08 — Amazon yağmur ormanı — BITTI (toplu üretim, gerçek fotoğraflı şablon, galeride)
 - 2026-12-02: Instagram otomatik paylaşımı (API kodu, IG secret'ları, kurulum bölümü) kaldırıldı; Instagram'a elle yükleniyor. YouTube/TikTok otomasyonu duruyor. Testler 16/16.
+- 2026-12-02: YouTube ve TikTok otomatik paylaşımı da kaldırıldı (paylas/, workflow'lar, KURULUM-PAYLASIM.md). Tüm platformlara elle yükleniyor. Testler 12/12.

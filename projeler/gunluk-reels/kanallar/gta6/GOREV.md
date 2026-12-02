@@ -31,13 +31,10 @@ Veriler: `kanallar/gta6/icerik/TARIH.json`, çıktı `kanallar/gta6/cikti/TARIH/
 7. **Galeri:** `GUNLUK_GOREV.md` 7. madde; farklar: `KANAL=gta6 node galeri.mjs TARIH <tr_url> <en_url>`,
    `doc_id: "gta6-TARIH"`, `file_path: kanallar/gta6/cikti/TARIH/galeri-satir.json`.
 8. `RAPOR.md` "Üretim günlüğü"ne: `- TARIH — [GTA 6] konu — durum`.
-9. Commit (`GTA6 TARIH: <konu>`) ve `git push -u origin claude/affectionate-hawking-t8ex5a`. Push, YouTube/TikTok
-   paylaşımını GitHub Actions (`reels-paylas.yml`) ile tetikler. Reddedilirse `git pull --no-rebase` + tekrar; ağ hatasında 4 kez dene.
+9. Commit (`GTA6 TARIH: <konu>`) ve `git push -u origin claude/affectionate-hawking-t8ex5a`. Reddedilirse `git pull --no-rebase` + tekrar; ağ hatasında 4 kez dene.
 10. Kısa Türkçe özet: konu + galeri linki https://claude.ai/artifact/HLbVYda1atZmYiADcYyCeS
 
-Kurallar: platformlara kendin yükleme yapma; hata olursa günlüğe `ENGEL` + neden yaz. Test atlama yok.
+Kurallar: platformlara yükleme yapma (kullanıcı elle yükler); hata olursa günlüğe `ENGEL` + neden yaz. Test atlama yok.
 
 **Önceden üretilmiş gün:** O günün videosu (`kanallar/gta6/cikti/TARIH/reels-TARIH-tr.mp4`) depoda zaten varsa yeniden üretme;
-yalnızca paylaşımı tetikle: `mcp__github__actions_run_trigger` (gerekirse ToolSearch ile yükle) — owner `ibrhmsen94-collab`,
-repo `collab`, method `run_workflow`, workflow_id `reels-paylas.yml`, ref `claude/affectionate-hawking-t8ex5a`,
-inputs `{"tarih": "TARIH", "kanal": "gta6"}`. Sonra bitir. (Push ile gelen gelecek tarihli videolar otomatik paylaşılmaz.)
+hiçbir şey yapmadan bitir (video galeride hazır).
