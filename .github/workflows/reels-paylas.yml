@@ -1,11 +1,13 @@
 name: Reels paylaş (YouTube, Instagram, TikTok)
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - "projeler/gunluk-reels/cikti/**/reels-*.mp4"
-      - "projeler/gunluk-reels/kanallar/*/cikti/**/reels-*.mp4"
+  # ABD Doğu saati (ET) prime time — kış saati (UTC-5):
+  #   17:00 UTC = 12:00 ET → normal Reel (EN)
+  #   00:00 UTC = 19:00 ET → GTA 6 (EN)
+  # Mart'ta ABD yaz saatine (UTC-4) geçince: "0 16 * * *" ve "0 23 * * *" yap.
+  schedule:
+    - cron: "0 17 * * *"
+    - cron: "0 0 * * *"
   workflow_dispatch:
     inputs:
       tarih:
@@ -50,10 +52,15 @@ jobs:
           GIRDI: ${{ github.event.inputs.tarih }}
           KANAL_GIRDI: ${{ github.event.inputs.kanal }}
           ONCEKI: ${{ github.event.before }}
+          ZAMANLAMA: ${{ github.event.schedule }}
         run: |
           # Çıktı: "kanal:tarih" listesi (kanal boşsa günlük reels)
           BUGUN=$(TZ=Europe/Istanbul date +%Y-%m-%d)
-          if [ -n "$GIRDI" ]; then
+          if [ -n "$ZAMANLAMA" ]; then
+            # Planlı çalışma: ABD Doğu saatine göre bugünün videosu
+            GUN_ET=$(TZ=America/New_York date +%Y-%m-%d)
+            if [ "$ZAMANLAMA" = "0 0 * * *" ]; then echo "liste=gta6:${GUN_ET}" >> "$GITHUB_OUTPUT"; else echo "liste=:${GUN_ET}" >> "$GITHUB_OUTPUT"; fi
+          elif [ -n "$GIRDI" ]; then
             echo "liste=${KANAL_GIRDI}:${GIRDI}" >> "$GITHUB_OUTPUT"
           else
             git diff --name-only --relative "$ONCEKI" HEAD -- cikti kanallar \
@@ -70,6 +77,8 @@ jobs:
         env:
           LISTE: ${{ steps.gunler.outputs.liste }}
           KURU: ${{ github.event.inputs.kuru }}
+          # Sadece İngilizce video paylaşılır (TR üretilmeye devam eder ama yüklenmez)
+          PAYLAS_DILLER: en
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}

@@ -30,14 +30,11 @@
    `action: "set"`, `collection: "videolar"`, `doc_id: TARIH`, `file_path: cikti/TARIH/galeri-satir.json` ile satırı yaz.
    Sayfanın kendisini yeniden yayımlama.
 8. `RAPOR.md` sonundaki "Üretim günlüğü"ne tek satır ekle: `- TARIH — konu — durum`.
-9. Commit (`Reels TARIH: <konu>`) ve `git push -u origin main`. Bu push YouTube/Instagram/TikTok
-   paylaşımını (GitHub Actions) tetikler; reddedilirse `git pull --no-rebase` sonra tekrar, ağ hatasında 4 kez dene.
+9. Commit (`Reels TARIH: <konu>`) ve `git push -u origin main`. Push paylaşım yapmaz: paylaşımı `reels-paylas.yml` ABD saatine göre zamanlanmış olarak yapar (normal 12:00 ET, GTA 6 19:00 ET, yalnızca EN).
+   Push reddedilirse reddedilirse `git pull --no-rebase` sonra tekrar, ağ hatasında 4 kez dene.
    Yine olmazsa videolar galeride kalır; özetinde "sosyal medyaya paylaşılamadı" diye belirt.
 10. Kullanıcıya kısa Türkçe özet: konu + galeri linki https://claude.ai/artifact/HLbVYda1atZmYiADcYyCeS
 
 Kurallar: platformlara kendin yükleme yapma; paylaşımı push sonrası GitHub Actions yapar (bkz. KURULUM-PAYLASIM.md). Hata olursa günlüğe `ENGEL` + neden yaz ve bildir. Test atlama yok.
 
-**Önceden üretilmiş gün:** O günün videosu (`cikti/TARIH/reels-TARIH-tr.mp4`) depoda zaten varsa yeniden üretme;
-yalnızca paylaşımı tetikle: `mcp__github__actions_run_trigger` (gerekirse ToolSearch ile yükle) — owner `ibrhmsen94-collab`,
-repo `collab`, method `run_workflow`, workflow_id `reels-paylas.yml`, ref `main`,
-inputs `{"tarih": "TARIH", "kanal": ""}`. Sonra bitir. (Push ile gelen gelecek tarihli videolar otomatik paylaşılmaz.)
+**Önceden üretilmiş gün:** O günün videosu depoda zaten varsa yeniden üretme ve paylaşımı tetikleme; zamanlanmış iş (`reels-paylas.yml`, ABD saati) o gün kendisi paylaşır. Hemen bitir.

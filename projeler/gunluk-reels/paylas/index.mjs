@@ -12,7 +12,7 @@ import * as P from "./platformlar.mjs";
 import { veriKok } from "../kanal.mjs";
 
 const KOK = join(dirname(fileURLToPath(import.meta.url)), "..");
-const DILLER = ["tr", "en"];
+const DILLER = (process.env.PAYLAS_DILLER || "tr,en").split(",").map((d) => d.trim()).filter(Boolean);
 const VERI = veriKok();
 
 export function plan(env, durum) {
