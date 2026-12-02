@@ -1,0 +1,287 @@
+# Instagram zamanlama görevi (Claude in Chrome için)
+
+Bu dosyayı bilgisayardaki Claude'a ver ve şunu yaz: **"Bu dosyadaki görevi yap."**
+
+## Görev
+Chrome'da **Meta Business Suite** (business.facebook.com) içinde, **aipluspremium** Instagram hesabı için aşağıdaki
+tablodaki her videoyu **Reel** olarak **zamanla** (hemen paylaşma). Günde 1 normal Reels + 1 GTA 6.
+
+- Videolar: `C:\Users\ibrhm\Desktop\Claude\Videolar` (bulunmazsa alt klasörlere bak). Yalnızca **-en.mp4** (İngilizce) dosyalar.
+  Normal Reels: `TARIH-<konu>-en.mp4` · GTA 6: `GTA6-TARIH-<konu>-en.mp4`.
+- Saatler **ABD Doğu saati (ET, New York)**. Business Suite saat dilimi ekranda başka gösteriyorsa çevir
+  (Almanya CET = ET + 6 saat). Tabloda iki saat de var.
+- Açıklama: aşağıdaki "Açıklamalar" bölümünden ilgili bloğu **aynen** yapıştır.
+- Zamanı geçmiş satır (ör. bugünün saati geçtiyse) → atla ve sonda bildir.
+- Her zamanlamadan sonra Business Suite'in "Planlanmış içerik" listesinde göründüğünü kontrol et.
+- Instagram/Facebook girişi, şifre ya da doğrulama kodu istenirse dur ve kullanıcıya bırak.
+- Aynı videoyu iki kez zamanlama; listede zaten varsa atla.
+- Bitince kısa Türkçe özet: zamanlanan / atlanan satırlar.
+
+## Plan
+| Gün | Tür | ABD (ET) | Almanya (CET) | Dosya | Başlık |
+|---|---|---|---|---|---|
+| 2026-12-02 | Reels | 12:00 ET | 18:00 | `2026-12-02-…-en.mp4` | Where do you spend a third of your life? |
+| 2026-12-02 | GTA 6 | 19:00 ET | 01:00 (ertesi gün) | `GTA6-2026-12-02-…-en.mp4` | How many copies has GTA sold in total? |
+| 2026-12-03 | Reels | 12:00 ET | 18:00 | `2026-12-03-…-en.mp4` | What is the largest animal that ever lived? |
+| 2026-12-03 | GTA 6 | 19:00 ET | 01:00 (ertesi gün) | `GTA6-2026-12-03-…-en.mp4` | Think you know how GTA 6 ends? |
+| 2026-12-04 | Reels | 12:00 ET | 18:00 | `2026-12-04-…-en.mp4` | How hard is it to breathe on top of the world? |
+| 2026-12-04 | GTA 6 | 19:00 ET | 01:00 (ertesi gün) | `GTA6-2026-12-04-…-en.mp4` | Why did we wait 13 years for GTA 6? |
+| 2026-12-05 | Reels | 12:00 ET | 18:00 | `2026-12-05-…-en.mp4` | How many volcanoes are waiting to wake up? |
+| 2026-12-05 | GTA 6 | 19:00 ET | 01:00 (ertesi gün) | `GTA6-2026-12-05-…-en.mp4` | Are these 6 names the real stars of GTA 6? |
+| 2026-12-06 | Reels | 12:00 ET | 18:00 | `2026-12-06-…-en.mp4` | How many billion neurons work in your brain? |
+| 2026-12-06 | GTA 6 | 19:00 ET | 01:00 (ertesi gün) | `GTA6-2026-12-06-…-en.mp4` | How much did GTA 6 gameplay change? |
+| 2026-12-07 | Reels | 12:00 ET | 18:00 | `2026-12-07-…-en.mp4` | Could Saturn float in a bathtub? |
+| 2026-12-07 | GTA 6 | 19:00 ET | 01:00 (ertesi gün) | `GTA6-2026-12-07-…-en.mp4` | Who survives the end of GTA 6? |
+| 2026-12-08 | Reels | 12:00 ET | 18:00 | `2026-12-08-…-en.mp4` | How many trees grow in the Amazon? |
+
+## Açıklamalar
+### 2026-12-02 · Reels · 12:00 ET
+Video: `2026-12-02*-en.mp4`
+
+```
+Where do you spend a third of your life?
+
+Adults are advised to sleep at least 7 hours a night. Sleep runs in cycles of about 90 minutes, and roughly a third of our lives is spent asleep. General information, not medical advice.
+
+Follow for a new fact every day ➜
+
+Source: CDC, Cleveland Clinic, Sleep Foundation
+
+📷
+"Moonrise over Camel Rock New Mexico" — theilr, CC BY-SA 2.0 (https://www.flickr.com/photos/90863480@N00/9113910684)
+"Waking up on the road" — MarkWallace, CC BY 2.0 (https://www.flickr.com/photos/20198157@N00/2437124849)
+"Vintage Alarm Clock" — knuton, CC BY 2.0 (https://www.flickr.com/photos/7184189@N04/4409030374)
+"Sad man holding pillow" — hang_in_there, CC BY 2.0 (https://www.flickr.com/photos/59632563@N04/6480297645)
+"Sleeping Baby" — ECohen, CC BY-SA 2.0 (https://www.flickr.com/photos/7378221@N03/464518806)
+"D800 100% Moon crop" — Nick-K (Nikos Koutoulas), CC BY 2.0 (https://www.flickr.com/photos/33284937@N04/7039701861)
+
+#facts #sleep #health #science #dailyfact #reels
+```
+
+### 2026-12-02 · GTA 6 · 19:00 ET
+Video: `GTA6-2026-12-02*-en.mp4`
+
+```
+How many copies has GTA sold in total?
+
+Per Take-Two's November 2026 presentation, the GTA series has sold-in nearly 480 million units and GTA V nearly 235 million. GTA 6 sold 32.5 million copies before launch. San Andreas (27.5M) and GTA IV (25M) are the last official figures, from 2011-2012. Main games: GTA, GTA 2, III, Vice City, San Andreas, IV, V, VI.
+
+Follow for more ➜
+
+Source: Take-Two, Rockstar, Kotaku
+
+#gta6 #gtavi #rockstargames #gaming #gta #gtav #gaminghistory
+```
+
+### 2026-12-03 · Reels · 12:00 ET
+Video: `2026-12-03*-en.mp4`
+
+```
+What is the largest animal that ever lived?
+
+The blue whale can grow past 30 meters, the largest animal ever known. Its heart weighs about 180 kg, and in feeding season it can eat around 4 tons of krill a day.
+
+Follow for a new fact every day ➜
+
+Source: NOAA, National Geographic, Britannica
+
+📷
+"Blue whale tail deep dive" — Seabass London, CC BY 2.0 (https://www.flickr.com/photos/84245004@N00/263282054)
+"Blue Whale" — D-Stanley, CC BY 2.0 (https://www.flickr.com/photos/79721788@N00/14787573029)
+"Mirissa, whale watching, blue whale" — Arian Zwegers, CC BY 2.0 (https://www.flickr.com/photos/67769030@N07/6918166357)
+"Antarctic krill (Euphausia superba)" — Uwe Kils, CC BY-SA 3.0 (https://commons.wikimedia.org/w/index.php?curid=14871367)
+"Blue Whale (Balaenoptera musculus)" — Gregory 'Slobirdr' Smith, CC BY-SA 2.0 (https://www.flickr.com/photos/22170893@N02/16108163937)
+"Mirissa, whale watching, blue whale" — Arian Zwegers, CC BY 2.0 (https://www.flickr.com/photos/67769030@N07/6917912897)
+
+#facts #bluewhale #ocean #nature #dailyfact #reels
+```
+
+### 2026-12-03 · GTA 6 · 19:00 ET
+Video: `GTA6-2026-12-03*-en.mp4`
+
+```
+Think you know how GTA 6 ends?
+
+SPOILERS! Per Kotaku, Jason and Lucia have a son named Tomas. In the final mission, The End of the Road, you choose "Swim for it" or "No Surrender" on the bridge. Per PC Gamer, No Surrender kills both; in Swim for it, if Lucia escapes, Jason is arrested. Guides say the best ending needs $2 million in the BuckMe Family Fund and a high relationship level; Lucia bribes a judge and the family reunites. Requirements vary slightly between guides.
+
+Follow for more ➜
+
+Source: Kotaku, PC Gamer, Screen Rant, Game Rant
+
+#gta6 #gtavi #rockstargames #gaming #gta #spoiler #gta6ending
+```
+
+### 2026-12-04 · Reels · 12:00 ET
+Video: `2026-12-04*-en.mp4`
+
+```
+How hard is it to breathe on top of the world?
+
+At 8,848.86 meters, Everest is the highest mountain on Earth. The summit has a third of sea-level oxygen and averages −36 °C in January. First climbed in 1953.
+
+Follow for a new fact every day ➜
+
+Source: Britannica
+
+📷
+"Mount Everest from base camp one" — theglobalpanorama, CC BY-SA 2.0 (https://www.flickr.com/photos/121483302@N02/14372766712)
+"Mount Everest" — watchsmart, CC BY 2.0 (https://www.flickr.com/photos/7741046@N06/1195682268)
+"Nepal - Sagamartha Trek - 187 - climbers descending through icefall" — mckaysavage, CC BY 2.0 (https://www.flickr.com/photos/56796376@N00/497714161)
+"Mount Everest" — thomaswanhoff, CC BY-SA 2.0 (https://www.flickr.com/photos/51035727839@N01/300797293)
+"Mount Everest" — watchsmart, CC BY 2.0 (https://www.flickr.com/photos/7741046@N06/1195627068)
+"Tibet - Mount Everest" — Göran Höglund (Kartläsarn), CC BY 2.0 (https://www.flickr.com/photos/40977627@N02/6453848769)
+
+#everest #mountains #himalayas #nature #facts #science #dailyfact #reels
+```
+
+### 2026-12-04 · GTA 6 · 19:00 ET
+Video: `GTA6-2026-12-04*-en.mp4`
+
+```
+Why did we wait 13 years for GTA 6?
+
+GTA 5 launched on September 17, 2013; Rockstar confirmed GTA 6 was in active development on February 4, 2022. Trailer 1 (December 5, 2023) drew 90 million views in 24 hours. The fall 2025 target moved to May 26, 2026 (announced May 2, 2025), then to November 19, 2026 (announced November 6, 2025). There is no official budget or team size; figures you see online are estimates. Full months between release dates (San Andreas measured from Vice City).
+
+Follow for more ➜
+
+Source: Rockstar, Kotaku, GamesRadar, Push Square
+
+#gta6 #gtavi #rockstargames #gaming #gta #gamingnews
+```
+
+### 2026-12-05 · Reels · 12:00 ET
+Video: `2026-12-05*-en.mp4`
+
+```
+How many volcanoes are waiting to wake up?
+
+Earth has ~1,350 potentially active volcanoes; ~500 have erupted in recorded history. Lava can reach ~1,200 °C. Even Mount Ararat is a volcano.
+
+Follow for a new fact every day ➜
+
+Source: USGS, Smithsonian GVP, Britannica
+
+📷
+"Vanuatu Eruption" — U.S. Geological Survey, CC BY 2.0 (https://www.flickr.com/photos/27784370@N05/13887087099)
+"NASA Satellite Captures New Russian Volcanic Eruption" — NASA Goddard Photo and Video, CC BY 2.0 (https://www.flickr.com/photos/24662369@N07/8488947649)
+"1984 Mauna Loa Eruption" — U.S. Geological Survey, CC0 (https://www.flickr.com/photos/27784370@N05/16285896735)
+"Kilauea Volcano at Mauna Ulu" — Image Editor, CC BY 2.0 (https://www.flickr.com/photos/11304375@N07/2044855541)
+"Cerro Negro Volcano Crater Nicaragua August 2011" — NicaPlease, CC BY-SA 3.0 (https://commons.wikimedia.org/w/index.php?curid=16223538)
+"A Journey To The Volcano's Crater - Bromo Tengger Semeru Nat'l Park (DSC_0203)" — Schristia, CC BY-SA 2.0 (https://www.flickr.com/photos/12054060@N04/4270702822)
+
+#volcano #lava #geology #nature #facts #science #dailyfact #reels
+```
+
+### 2026-12-05 · GTA 6 · 19:00 ET
+Video: `GTA6-2026-12-05*-en.mp4`
+
+```
+Are these 6 names the real stars of GTA 6?
+
+Per Rockstar's official character profiles: Boobie Ike turned his street years into real estate, a strip club (Jack of Hearts) and a recording studio. Dre'Quan Priest runs Only Raw Records as Boobie's partner. Real Dimez (Bae-Luxe and Roxy) are signed to the label. Brian Heder is an old-school Keys smuggler who works with his third wife Lori and lets Jason live rent-free in one of his properties. Cal Hampton is Jason's friend and a fellow associate of Brian's. Raul Bautista is a seasoned bank robber hunting for talent. Groups in the chart are derived from Rockstar's profiles.
+
+Follow for more ➜
+
+Source: Rockstar Games, PC Gamer, GamesRadar
+
+#gta6 #gtavi #rockstargames #gaming #gta #gamingnews
+```
+
+### 2026-12-06 · Reels · 12:00 ET
+Video: `2026-12-06*-en.mp4`
+
+```
+How many billion neurons work in your brain?
+
+Your brain has ~86 billion neurons and uses ~20% of your energy while being just 2% of your body weight. The fastest nerve signals hit 120 meters per second.
+
+Follow for a new fact every day ➜
+
+Source: PNAS, Frontiers, Univ. of Washington
+
+📷
+"human brain on white background" — _DJ_, CC BY-SA 2.0 (https://www.flickr.com/photos/40869837@N03/8376271918)
+"MRI Scan" — National Institutes of Health (NIH), PDM (https://www.flickr.com/photos/132318516@N08/30754695411)
+"MRI Scan" — National Institutes of Health (NIH), PDM (https://www.flickr.com/photos/132318516@N08/30805878966)
+"MRI Scan" — National Institutes of Health (NIH), PDM (https://www.flickr.com/photos/132318516@N08/30805879596)
+"The human brain: The thing causing all those problems in the world" — gudmd.haralds, CC BY 2.0 (https://www.flickr.com/photos/11565749@N02/4772937260)
+"Headcase" — jsmjr, CC BY-SA 2.0 (https://www.flickr.com/photos/11537264@N00/233840824)
+
+#brain #neuroscience #human #biology #facts #science #dailyfact #reels
+```
+
+### 2026-12-06 · GTA 6 · 19:00 ET
+Video: `GTA6-2026-12-06*-en.mp4`
+
+```
+How much did GTA 6 gameplay change?
+
+GTA 6 drops the infinite weapon wheel for a limited loadout: two handguns and two long guns, with extras in your vehicle trunk or an Ammu-Nation locker. The six-star wanted level returns (GTA 5 maxed out at five). Airboats roam the Grassrivers swamps and jet skis cruise off Vice Beach. Compiled from gaming press and guides; some details are still being confirmed by community testing.
+
+Follow for more ➜
+
+Source: GameSpot, GTABase, Rockstar
+
+#gta6 #gtavi #rockstargames #gaming #gta #gamingnews
+```
+
+### 2026-12-07 · Reels · 12:00 ET
+Video: `2026-12-07*-en.mp4`
+
+```
+Could Saturn float in a bathtub?
+
+Saturn's rings reach up to 282,000 km from the planet, yet the main rings are only ~10 meters thick. Its winds hit 1,800 km/h, and the planet is less dense than water.
+
+Follow for a new fact every day ➜
+
+Source: NASA, Smithsonian
+
+📷
+"The Greatest Saturn Portrait ...Yet" — NASA/JPL-Caltech/Space Science Institute, kamu malı (https://images.nasa.gov/details/PIA06193)
+"Groovy" — NASA/JPL-Caltech/Space Science Institute, kamu malı (https://images.nasa.gov/details/PIA18308)
+"Cassini's 'Inside-Out' Rings" — NASA/JPL-Caltech/Space Science Institute, kamu malı (https://images.nasa.gov/details/PIA21886)
+"Mixing Saturn" — NASA/JPL-Caltech/Space Science Institute, kamu malı (https://images.nasa.gov/details/PIA06580)
+"Shadowing Saturn" — NASA/JPL-Caltech/Space Science Institute, kamu malı (https://images.nasa.gov/details/PIA08392)
+"Saturn in Recline" — NASA/JPL-Caltech/Space Science Institute, kamu malı (https://images.nasa.gov/details/PIA10497)
+
+#saturn #space #nasa #astronomy #facts #science #dailyfact #reels
+```
+
+### 2026-12-07 · GTA 6 · 19:00 ET
+Video: `GTA6-2026-12-07*-en.mp4`
+
+```
+Who survives the end of GTA 6?
+
+SPOILERS! GTA 6's final mission, The End of the Road, ends at a police roadblock on a bridge. In the ending widely seen as best, Jason is arrested and two years later Lucia uses their savings to get him out. Guides disagree on the number of endings (six to eight) and exact requirements; family savings, relationship and choices matter. Rockstar has not commented officially. Chart: main endings in earlier games (Red Dead 2: Arthur's endings).
+
+Follow for more ➜
+
+Source: GTABase, Insider Gaming, PC Gamer, ComicBook
+
+#gta6 #gtavi #rockstargames #gaming #gta #gamingnews #spoiler
+```
+
+### 2026-12-08 · Reels · 12:00 ET
+Video: `2026-12-08*-en.mp4`
+
+```
+How many trees grow in the Amazon?
+
+The Amazon covers ~5.5 million km², making it Earth's largest rainforest. It holds ~390 billion trees across ~16,000 species, about seven times the size of Turkey.
+
+Follow for a new fact every day ➜
+
+Source: Science (2013), WWF, Greenpeace
+
+📷
+"Amazon 11" — CIAT International Center for Tropical Agriculture, CC BY-SA 2.0 (https://www.flickr.com/photos/38476503@N08/5641587148)
+"The Amazon river, a view from the sky, Peru" — Global Water Forum, CC BY 2.0 (https://www.flickr.com/photos/82536057@N04/7845804258)
+"Amazon rainforest near Puerto Maldonado" — Ivan Mlinaric, CC BY 2.0 (https://www.flickr.com/photos/22399204@N08/3187862336)
+"Swamp in Amazon rainforest" — Ivan Mlinaric, CC BY 2.0 (https://www.flickr.com/photos/22399204@N08/3187012243)
+"Amazon rainforest" — Astro_Alex, CC BY 2.0 (https://www.flickr.com/photos/72482589@N07/31695025038)
+"Amazon from the sky" — Zemlinki!, CC BY 2.0 (https://www.flickr.com/photos/78199898@N00/262778364)
+
+#amazon #rainforest #nature #forest #facts #science #dailyfact #reels
+```
