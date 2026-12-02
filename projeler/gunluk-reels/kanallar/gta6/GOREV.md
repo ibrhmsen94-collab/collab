@@ -34,7 +34,7 @@ Veriler: `kanallar/gta6/icerik/TARIH.json`, çıktı `kanallar/gta6/cikti/TARIH/
 9. Commit (`GTA6 TARIH: <konu>`) ve `git push -u origin claude/affectionate-hawking-t8ex5a`. Reddedilirse `git pull --no-rebase` + tekrar; ağ hatasında 4 kez dene.
 10. Kısa Türkçe özet: konu + galeri linki https://claude.ai/artifact/HLbVYda1atZmYiADcYyCeS
 
-Kurallar: platformlara yükleme yapma (kullanıcı elle yükler); hata olursa günlüğe `ENGEL` + neden yaz. Test atlama yok.
+Kurallar: platformlara kendin yükleme yapma (Instagram'ı Actions yapar, diğerleri elle); hata olursa günlüğe `ENGEL` + neden yaz. Test atlama yok.
 
 **Önceden üretilmiş gün:** O günün videosu (`kanallar/gta6/cikti/TARIH/reels-TARIH-tr.mp4`) depoda zaten varsa yeniden üretme;
 hiçbir şey yapmadan bitir (video galeride hazır).

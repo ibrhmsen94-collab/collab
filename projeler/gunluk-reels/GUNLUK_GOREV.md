@@ -31,10 +31,10 @@
    Sayfanın kendisini yeniden yayımlama.
 8. `RAPOR.md` sonundaki "Üretim günlüğü"ne tek satır ekle: `- TARIH — konu — durum`.
 9. Commit (`Reels TARIH: <konu>`) ve `git push -u origin claude/affectionate-hawking-t8ex5a`. Reddedilirse
-   `git pull --no-rebase` sonra tekrar, ağ hatasında 4 kez dene. Sosyal medyaya kullanıcı elle yükler (otomatik paylaşım yok).
+   `git pull --no-rebase` sonra tekrar, ağ hatasında 4 kez dene. Instagram'a push sonrası GitHub Actions (`instagram-paylas.yml`) yükler; YouTube/TikTok'a kullanıcı elle yükler.
 10. Kullanıcıya kısa Türkçe özet: konu + galeri linki https://claude.ai/artifact/HLbVYda1atZmYiADcYyCeS
 
-Kurallar: platformlara yükleme yapma; paylaşımı kullanıcı elle yapar. Hata olursa günlüğe `ENGEL` + neden yaz ve bildir. Test atlama yok.
+Kurallar: platformlara kendin yükleme yapma; Instagram'ı Actions yapar (bkz. KURULUM-INSTAGRAM.md). Hata olursa günlüğe `ENGEL` + neden yaz ve bildir. Test atlama yok.
 
 **Önceden üretilmiş gün:** O günün videosu (`cikti/TARIH/reels-TARIH-tr.mp4`) depoda zaten varsa yeniden üretme;
 hiçbir şey yapmadan bitir (video galeride hazır).

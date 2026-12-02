@@ -1,0 +1,76 @@
+name: Instagram paylaş (Reels)
+
+# Son 3 günün (bugün dahil) henüz paylaşılmamış TR+EN videolarını Instagram'a yükler.
+# Her gün 18:07 (İstanbul) çalışır; zamanlama GitHub kuralı gereği yalnızca varsayılan dalda (main) bu dosya varken işler.
+# Ayrıca çalışma dalına her push'ta ve elle (Run workflow) çalışır. Gelecek tarihli videolar günü gelince paylaşılır.
+on:
+  schedule:
+    - cron: "7 15 * * *"
+  push:
+    branches: [claude/affectionate-hawking-t8ex5a]
+    paths: ["projeler/gunluk-reels/**"]
+  workflow_dispatch:
+    inputs:
+      kuru:
+        description: "Sadece plan (hiçbir şey yükleme)"
+        type: boolean
+        default: false
+
+concurrency:
+  group: instagram-paylas
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  paylas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: projeler/gunluk-reels
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: claude/affectionate-hawking-t8ex5a
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Yükle
+        env:
+          KURU: ${{ github.event.inputs.kuru }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+        run: |
+          if [ -z "$IG_USER_ID" ] || [ -z "$IG_ACCESS_TOKEN" ]; then echo "Instagram anahtarları yok; atlandı"; exit 0; fi
+          BUGUN=$(TZ=Europe/Istanbul date +%Y-%m-%d); ESIK=$(TZ=Europe/Istanbul date -d '3 days ago' +%Y-%m-%d)
+          kod=0
+          for v in cikti/*/reels-*-tr.mp4 kanallar/*/cikti/*/reels-*-tr.mp4; do
+            [ -f "$v" ] || continue
+            t=$(basename "$(dirname "$v")")
+            [[ "$t" < "$ESIK" || "$t" > "$BUGUN" ]] && continue
+            k=""; [[ "$v" == kanallar/* ]] && k=$(echo "$v" | cut -d/ -f2)
+            echo "== ${k:-gunluk} $t"
+            if [ "$KURU" = "true" ]; then KANAL="$k" node paylas/index.mjs "$t" --kuru; else KANAL="$k" node paylas/index.mjs "$t" || kod=1; fi
+          done
+          exit $kod
+
+      - name: Yenilenen tokenı kaydet
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GH_PAT }}
+        run: |
+          [ -s YENI_IG_TOKEN ] || exit 0
+          echo "::add-mask::$(cat YENI_IG_TOKEN)"
+          if [ -n "$GH_TOKEN" ]; then gh secret set IG_ACCESS_TOKEN --repo "$GITHUB_REPOSITORY" < YENI_IG_TOKEN; else echo "GH_PAT yok; token otomatik yenilenmeyecek (60 gün)"; fi
+          rm -f YENI_IG_TOKEN
+
+      - name: Durumu kaydet
+        if: always()
+        run: |
+          git config user.name "reels-bot"
+          git config user.email "reels-bot@users.noreply.github.com"
+          git add cikti/*/PAYLASIM-DURUM.json kanallar/*/cikti/*/PAYLASIM-DURUM.json 2>/dev/null || true
+          git diff --cached --quiet || { git commit -m "Instagram paylaşım durumu [skip ci]"; git pull --rebase origin claude/affectionate-hawking-t8ex5a && git push origin HEAD:claude/affectionate-hawking-t8ex5a; }
