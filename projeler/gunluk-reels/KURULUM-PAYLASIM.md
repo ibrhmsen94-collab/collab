@@ -1,4 +1,6 @@
-# Otomatik paylaşım kurulumu (YouTube, Instagram, TikTok)
+# Otomatik paylaşım kurulumu (YouTube, TikTok)
+
+> Instagram otomatik paylaşımı kaldırıldı; Instagram'a şimdilik elle yükleniyor (açıklama `PAYLASIM.md`'de).
 
 Her sabah yeni video `claude/gracious-pascal-i9slax` dalına geldiğinde GitHub Actions (`.github/workflows/reels-paylas.yml`)
 TR ve EN videoyu aynı hesaplara yükler. Gizli anahtarlar yalnızca **GitHub Secrets**'ta durur.
@@ -7,7 +9,7 @@ Secret eklemek: GitHub'da depo → **Settings → Secrets and variables → Acti
 Hangi platformun secret'ları eksikse o platform atlanır; istediğin sırayla kurabilirsin.
 
 > Önemli: YouTube ve TikTok, yeni API projelerinden gelen videoları platform denetimi geçilene kadar **gizli** yayınlar.
-> Denetim ücretsizdir (aşağıda). Instagram, kendi hesabın uygulamaya tanımlıysa hemen herkese açık paylaşır.
+> Denetim ücretsizdir (aşağıda).
 
 ---
 
@@ -15,16 +17,6 @@ Hangi platformun secret'ları eksikse o platform atlanır; istediğin sırayla k
 1. github.com → sağ üst profil → **Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token**.
 2. Repository access: **Only select repositories → collab**. Permissions → **Secrets: Read and write**. Süre: 1 yıl.
 3. Oluşan değeri `GH_PAT` adıyla secret olarak ekle.
-
-## 1. Instagram (≈15 dk) — hemen herkese açık
-Ön koşul: Instagram hesabın **Profesyonel (İşletme ya da İçerik Üreticisi)** olmalı (Ayarlar → Hesap türü).
-1. developers.facebook.com → **My Apps → Create App** → kullanım: **Other** → tür: **Business**.
-2. Uygulamaya **Instagram** ürününü ekle → **API setup with Instagram login**.
-3. **Generate access tokens** bölümünde **Add account** → Instagram hesabınla giriş yap, izinleri onayla
-   (`instagram_business_basic`, `instagram_business_content_publish`).
-4. Hesabın yanında görünen **Generate token** → çıkan uzun ömürlü tokenı `IG_ACCESS_TOKEN` secret'ı yap.
-5. Aynı satırdaki sayısal **Instagram user ID**'yi `IG_USER_ID` secret'ı yap.
-Uygulama "Development" modunda kalabilir; kendi hesabın için onay gerekmez. Token 60 günlüktür, Action her çalışmada yeniler.
 
 ## 2. YouTube (≈15 dk) — denetime kadar gizli
 1. console.cloud.google.com → yeni proje → **APIs & Services → Library → YouTube Data API v3 → Enable**.

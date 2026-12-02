@@ -30,7 +30,7 @@
    `action: "set"`, `collection: "videolar"`, `doc_id: TARIH`, `file_path: cikti/TARIH/galeri-satir.json` ile satırı yaz.
    Sayfanın kendisini yeniden yayımlama.
 8. `RAPOR.md` sonundaki "Üretim günlüğü"ne tek satır ekle: `- TARIH — konu — durum`.
-9. Commit (`Reels TARIH: <konu>`) ve `git push -u origin claude/affectionate-hawking-t8ex5a`. Bu push YouTube/Instagram/TikTok
+9. Commit (`Reels TARIH: <konu>`) ve `git push -u origin claude/affectionate-hawking-t8ex5a`. Bu push YouTube/TikTok
    paylaşımını (GitHub Actions) tetikler; reddedilirse `git pull --no-rebase` sonra tekrar, ağ hatasında 4 kez dene.
    Yine olmazsa videolar galeride kalır; özetinde "sosyal medyaya paylaşılamadı" diye belirt.
 10. Kullanıcıya kısa Türkçe özet: konu + galeri linki https://claude.ai/artifact/HLbVYda1atZmYiADcYyCeS

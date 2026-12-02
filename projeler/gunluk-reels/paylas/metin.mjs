@@ -15,11 +15,6 @@ export function youtube(ic, dil) {
   };
 }
 
-export function instagram(ic, dil) {
-  const v = ic[dil];
-  return kes([v.baslik, "", v.aciklama, "", `${v.cta} ➜`, "", v.kaynak, ...atif(ic), "", v.etiketler.map(etiket).join(" ")].join("\n"), 2200);
-}
-
 export function tiktok(ic, dil) {
   const v = ic[dil];
   return kes(`${v.baslik} ${v.aciklama} ${[...v.etiketler.map(etiket), "#fyp"].join(" ")}`, 2200);

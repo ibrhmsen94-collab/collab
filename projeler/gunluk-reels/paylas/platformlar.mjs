@@ -1,4 +1,4 @@
-// Resmî API istemcileri: YouTube Data API v3, Instagram API (Instagram Login), TikTok Content Posting API.
+// Resmî API istemcileri: YouTube Data API v3, TikTok Content Posting API.
 // Tüm gizli değerler ortam değişkeninden (GitHub Secrets) gelir; hiçbiri loglanmaz.
 import { readFileSync, statSync } from "node:fs";
 
@@ -36,36 +36,6 @@ export async function youtubeYukle(token, dosya, meta, gizlilik = "public") {
   const konum = r.headers.get("location");
   const { json } = await istek(konum, { method: "PUT", headers: { "Content-Type": "video/mp4", "Content-Length": String(boyut) }, body: readFileSync(dosya) }, "YouTube yükle");
   return { id: json.id, url: `https://youtube.com/shorts/${json.id}`, durum: json.status?.privacyStatus };
-}
-
-// ---------- Instagram (graph.instagram.com) ----------
-const IG = "https://graph.instagram.com/v23.0";
-
-export async function instagramTokenYenile(token) {
-  const { json } = await istek(`https://graph.instagram.com/refresh_access_token?grant_type=ig_refresh_token&access_token=${encodeURIComponent(token)}`, {}, "Instagram token yenile");
-  return json.access_token;
-}
-
-export async function instagramYukle(token, kullaniciId, dosya, aciklama) {
-  const boyut = statSync(dosya).size;
-  const { json: kap } = await istek(`${IG}/${kullaniciId}/media`, {
-    method: "POST",
-    headers: { "Content-Type": "application/x-www-form-urlencoded" },
-    body: new URLSearchParams({ media_type: "REELS", upload_type: "resumable", caption: aciklama, share_to_feed: "true", access_token: token }),
-  }, "Instagram kapsayıcı");
-  await istek(kap.uri, { method: "POST", headers: { Authorization: `OAuth ${token}`, offset: "0", file_size: String(boyut) }, body: readFileSync(dosya) }, "Instagram yükle");
-  for (let i = 0; i < 60; i++) {
-    await bekle(10000);
-    const { json } = await istek(`${IG}/${kap.id}?fields=status_code,status&access_token=${encodeURIComponent(token)}`, {}, "Instagram durum");
-    if (json.status_code === "FINISHED") break;
-    if (json.status_code === "ERROR" || json.status_code === "EXPIRED") throw new Error(`Instagram işleme hatası: ${json.status || json.status_code}`);
-    if (i === 59) throw new Error("Instagram işleme 10 dakikada bitmedi");
-  }
-  const { json: yay } = await istek(`${IG}/${kullaniciId}/media_publish`, {
-    method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" },
-    body: new URLSearchParams({ creation_id: kap.id, access_token: token }),
-  }, "Instagram yayınla");
-  return { id: yay.id };
 }
 
 // ---------- TikTok ----------

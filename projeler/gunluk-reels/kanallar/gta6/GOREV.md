@@ -31,7 +31,7 @@ Veriler: `kanallar/gta6/icerik/TARIH.json`, çıktı `kanallar/gta6/cikti/TARIH/
 7. **Galeri:** `GUNLUK_GOREV.md` 7. madde; farklar: `KANAL=gta6 node galeri.mjs TARIH <tr_url> <en_url>`,
    `doc_id: "gta6-TARIH"`, `file_path: kanallar/gta6/cikti/TARIH/galeri-satir.json`.
 8. `RAPOR.md` "Üretim günlüğü"ne: `- TARIH — [GTA 6] konu — durum`.
-9. Commit (`GTA6 TARIH: <konu>`) ve `git push -u origin claude/affectionate-hawking-t8ex5a`. Push, YouTube/Instagram/TikTok
+9. Commit (`GTA6 TARIH: <konu>`) ve `git push -u origin claude/affectionate-hawking-t8ex5a`. Push, YouTube/TikTok
    paylaşımını GitHub Actions (`reels-paylas.yml`) ile tetikler. Reddedilirse `git pull --no-rebase` + tekrar; ağ hatasında 4 kez dene.
 10. Kısa Türkçe özet: konu + galeri linki https://claude.ai/artifact/HLbVYda1atZmYiADcYyCeS
 

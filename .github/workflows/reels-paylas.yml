@@ -1,4 +1,4 @@
-name: Reels paylaş (YouTube, Instagram, TikTok)
+name: Reels paylaş (YouTube, TikTok)
 
 on:
   push:
@@ -71,8 +71,6 @@ jobs:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
-          IG_USER_ID: ${{ secrets.IG_USER_ID }}
-          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
           TT_CLIENT_KEY: ${{ secrets.TT_CLIENT_KEY }}
           TT_CLIENT_SECRET: ${{ secrets.TT_CLIENT_SECRET }}
           TT_REFRESH_TOKEN: ${{ secrets.TT_REFRESH_TOKEN }}
@@ -90,11 +88,10 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GH_PAT }}
         run: |
-          for f in YENI_IG_TOKEN YENI_TT_REFRESH; do [ -s "$f" ] && echo "::add-mask::$(cat $f)"; done
+          for f in YENI_TT_REFRESH; do [ -s "$f" ] && echo "::add-mask::$(cat $f)"; done
           if [ -z "$GH_TOKEN" ]; then echo "GH_PAT yok; tokenlar otomatik yenilenmeyecek"; exit 0; fi
-          [ -s YENI_IG_TOKEN ] && gh secret set IG_ACCESS_TOKEN --repo "$GITHUB_REPOSITORY" < YENI_IG_TOKEN
           [ -s YENI_TT_REFRESH ] && gh secret set TT_REFRESH_TOKEN --repo "$GITHUB_REPOSITORY" < YENI_TT_REFRESH
-          rm -f YENI_IG_TOKEN YENI_TT_REFRESH
+          rm -f YENI_TT_REFRESH
 
       - name: Durumu kaydet
         if: always()
