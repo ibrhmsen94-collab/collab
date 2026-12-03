@@ -44,6 +44,7 @@ tablodaki her videoyu **Reel** olarak **zamanla** (hemen paylaşma). Günde 1 no
 | 2026-12-12 | GTA 6 | 19:00 ET | 01:00 (ertesi gün) | `GTA6-2026-12-12-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/kanallar/gta6/cikti/2026-12-12/reels-2026-12-12-en.mp4`) | How big is the GTA 6 map? |
 | 2026-12-13 | Reels | 12:00 ET | 18:00 | `2026-12-13-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/cikti/2026-12-13/reels-2026-12-13-en.mp4`) | Which animal is pregnant for almost 2 years? |
 | 2026-12-13 | GTA 6 | 19:00 ET | 01:00 (ertesi gün) | `GTA6-2026-12-13-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/kanallar/gta6/cikti/2026-12-13/reels-2026-12-13-en.mp4`) | How long is GTA 6's story? |
+| 2026-12-14 | Reels | 12:00 ET | 18:00 | `2026-12-14-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/cikti/2026-12-14/reels-2026-12-14-en.mp4`) | Could Everest fit in the deepest ocean? |
 
 ## Açıklamalar
 ### 2026-12-02 · Reels · 12:00 ET
@@ -500,4 +501,27 @@ Follow for more ➜
 Source: TechRadar, IBTimes, GameLeap
 
 #gta6 #gtavi #rockstargames #gaming #gta #gamingnews
+```
+
+### 2026-12-14 · Reels · 12:00 ET
+Video: `2026-12-14*-en.mp4` (repo: `projeler/gunluk-reels/cikti/2026-12-14/reels-2026-12-14-en.mp4`)
+
+```
+Could Everest fit in the deepest ocean?
+
+Challenger Deep in the Mariana Trench is ~10,935 m deep, with pressure over 1,000 times sea level. Everest (8,849 m) would still be ~2 km underwater.
+
+Follow for a new fact every day ➜
+
+Source: NOAA, Britannica
+
+📷
+"expl2233" — NOAA Photo Library, CC BY 2.0 (https://www.flickr.com/photos/51647007@N08/5277250609)
+"Great White Shark" — Elias Levy, CC BY 2.0 (https://www.flickr.com/photos/67374204@N00/14730820387)
+"Corallines, corals, goldies, reef and surface at Halahi Reef, Red Sea, Egypt #SCUBA #UNDERWATER #PICTURES" — Derek Keats, CC BY 2.0 (https://www.flickr.com/photos/93242958@N00/6412317169)
+"Jellyfish at Dubai Aquarium" — GeniusDevil, CC BY 2.0 (https://www.flickr.com/photos/22046661@N08/8708893189)
+"Hawksbill Sea Turtle/ Carey de Concha" — USFWS/Southeast, PDM (https://www.flickr.com/photos/41464593@N02/5840602412)
+"reef0894" — NOAA Photo Library, CC BY 2.0 (https://www.flickr.com/photos/51647007@N08/9687201924)
+
+#ocean #marianatrench #deepsea #earth #science #facts #dailyfact #reels
 ```
