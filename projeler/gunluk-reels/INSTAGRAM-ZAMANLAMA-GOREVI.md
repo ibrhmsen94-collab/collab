@@ -40,6 +40,7 @@ tablodaki her videoyu **Reel** olarak **zamanla** (hemen paylaşma). Günde 1 no
 | 2026-12-10 | GTA 6 | 19:00 ET | 01:00 (ertesi gün) | `GTA6-2026-12-10-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/kanallar/gta6/cikti/2026-12-10/reels-2026-12-10-en.mp4`) | Is GTA 6 the best-reviewed game ever? |
 | 2026-12-11 | Reels | 12:00 ET | 18:00 | `2026-12-11-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/cikti/2026-12-11/reels-2026-12-11-en.mp4`) | How fast is the fastest land animal? |
 | 2026-12-11 | GTA 6 | 19:00 ET | 01:00 (ertesi gün) | `GTA6-2026-12-11-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/kanallar/gta6/cikti/2026-12-11/reels-2026-12-11-en.mp4`) | How much does GTA 6 cost? |
+| 2026-12-12 | Reels | 12:00 ET | 18:00 | `2026-12-12-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/cikti/2026-12-12/reels-2026-12-12-en.mp4`) | How much of Earth's water can you drink? |
 
 ## Açıklamalar
 ### 2026-12-02 · Reels · 12:00 ET
@@ -420,4 +421,27 @@ Follow for more ➜
 Source: Rockstar via gHacks, TechRadar, PC Gamer
 
 #gta6 #gtavi #rockstargames #gaming #gta #gamingnews
+```
+
+### 2026-12-12 · Reels · 12:00 ET
+Video: `2026-12-12*-en.mp4` (repo: `projeler/gunluk-reels/cikti/2026-12-12/reels-2026-12-12-en.mp4`)
+
+```
+How much of Earth's water can you drink?
+
+About 71% of Earth's surface is water, ~97% of it salty. Of the fresh water, over 68% is frozen in ice and glaciers.
+
+Follow for a new fact every day ➜
+
+Source: USGS, Britannica
+
+📷
+"Collapsed Thunderstorm, Southwest Pacific Ocean" — NASA/JSC, public domain
+"Hurricane Florence as seen from STS-66 shuttle Atlantis" — NASA/JSC, public domain
+"Thunderstorms over the Pacific Ocean as seen from STS-64" — NASA/JSC, public domain
+"Brazil, Atlantic Ocean, Africa, Sahara & Antarctica seen from Apollo 4" — NASA/JSC, public domain
+"South Georgia Island in the South Atlantic Ocean" — NASA/JSC, public domain
+"Clouds and Open Ocean near the Bahamas" — NASA/JSC, public domain
+
+#water #ocean #earth #nature #science #facts #dailyfact #reels
 ```
