@@ -60,6 +60,7 @@ tablodaki her videoyu **Reel** olarak **zamanla** (hemen paylaşma). Günde 1 no
 | 2026-12-20 | GTA 6 | 19:00 ET | 01:00 (ertesi gün) | `GTA6-2026-12-20-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/kanallar/gta6/cikti/2026-12-20/reels-2026-12-20-en.mp4`) | Why is San Andreas still a legend? |
 | 2026-12-21 | Reels | 12:00 ET | 18:00 | `2026-12-21-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/cikti/2026-12-21/reels-2026-12-21-en.mp4`) | Why is today the shortest day? |
 | 2026-12-21 | GTA 6 | 19:00 ET | 01:00 (ertesi gün) | `GTA6-2026-12-21-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/kanallar/gta6/cikti/2026-12-21/reels-2026-12-21-en.mp4`) | How big was GTA IV's launch? |
+| 2026-12-22 | Reels | 12:00 ET | 18:00 | `2026-12-22-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/cikti/2026-12-22/reels-2026-12-22-en.mp4`) | How deep can a penguin dive? |
 
 ## Açıklamalar
 ### 2026-12-02 · Reels · 12:00 ET
@@ -819,4 +820,27 @@ Follow for more ➜
 Source: Guinness World Records, GameSpot, Metacritic
 
 #gta6 #gtavi #rockstargames #gaming #gta #gamingnews
+```
+
+### 2026-12-22 · Reels · 12:00 ET
+Video: `2026-12-22*-en.mp4` (repo: `projeler/gunluk-reels/cikti/2026-12-22/reels-2026-12-22-en.mp4`)
+
+```
+How deep can a penguin dive?
+
+Emperor penguins dive past 500 m. Males incubate the egg on their feet for ~65 days in the Antarctic winter. There are ~18 penguin species.
+
+Follow for a new fact every day ➜
+
+Source: Britannica, British Antarctic Survey, WWF
+
+📷
+"Emperor Penguins of Gould Bay" — Christopher.Michel, CC BY 2.0 (https://www.flickr.com/photos/50979393@N00/12024433706)
+"Emperor Penguins" — Christopher.Michel, CC BY 2.0 (https://www.flickr.com/photos/50979393@N00/11240219084)
+"Emperor Penguins" — Christopher.Michel, CC BY 2.0 (https://www.flickr.com/photos/50979393@N00/11240198715)
+"Emperor Penguins" — Christopher.Michel, CC BY 2.0 (https://www.flickr.com/photos/50979393@N00/11240212095)
+"Emperor Penguins" — Christopher.Michel, CC BY 2.0 (https://www.flickr.com/photos/50979393@N00/11240188915)
+"Emperor Penguins" — Christopher.Michel, CC BY 2.0 (https://www.flickr.com/photos/50979393@N00/11240231165)
+
+#penguin #antarctica #animals #nature #facts #dailyfact #reels
 ```
