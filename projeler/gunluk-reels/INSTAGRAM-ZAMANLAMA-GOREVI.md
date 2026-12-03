@@ -33,9 +33,9 @@ tablodaki her videoyu **Reel** olarak **zamanla** (hemen paylaşma). Günde 1 no
 | 2026-12-07 | Reels | 12:00 ET | 18:00 | `2026-12-07-…-en.mp4` | Could Saturn float in a bathtub? |
 | 2026-12-07 | GTA 6 | 19:00 ET | 01:00 (ertesi gün) | `GTA6-2026-12-07-…-en.mp4` | Who survives the end of GTA 6? |
 | 2026-12-08 | Reels | 12:00 ET | 18:00 | `2026-12-08-…-en.mp4` | How many trees grow in the Amazon? |
-| 2026-12-08 | GTA 6 | 19:00 ET | 01:00 (ertesi gün) | `GTA6-2026-12-08-…-en.mp4` (yoksa repo: `kanallar/gta6/cikti/2026-12-08/reels-2026-12-08-en.mp4`) | How big was the first GTA 6 trailer? |
-| 2026-12-09 | Reels | 12:00 ET | 18:00 | `2026-12-09-…-en.mp4` (yoksa repo: `cikti/2026-12-09/reels-2026-12-09-en.mp4`) | Is the Moon drifting away from us? |
-| 2026-12-10 | Reels | 12:00 ET | 18:00 | `2026-12-10-…-en.mp4` (yoksa repo: `cikti/2026-12-10/reels-2026-12-10-en.mp4`) | How old is the sunlight on your face? |
+| 2026-12-08 | GTA 6 | 19:00 ET | 01:00 (ertesi gün) | `GTA6-2026-12-08-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/kanallar/gta6/cikti/2026-12-08/reels-2026-12-08-en.mp4`) | How big was the first GTA 6 trailer? |
+| 2026-12-09 | Reels | 12:00 ET | 18:00 | `2026-12-09-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/cikti/2026-12-09/reels-2026-12-09-en.mp4`) | Is the Moon drifting away from us? |
+| 2026-12-10 | Reels | 12:00 ET | 18:00 | `2026-12-10-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/cikti/2026-12-10/reels-2026-12-10-en.mp4`) | How old is the sunlight on your face? |
 
 ## Açıklamalar
 ### 2026-12-02 · Reels · 12:00 ET
@@ -290,7 +290,7 @@ Source: Science (2013), WWF, Greenpeace
 ```
 
 ### 2026-12-08 · GTA 6 · 19:00 ET
-Video: `GTA6-2026-12-08*-en.mp4` (repo: `kanallar/gta6/cikti/2026-12-08/reels-2026-12-08-en.mp4`)
+Video: `GTA6-2026-12-08*-en.mp4` (repo: `projeler/gunluk-reels/kanallar/gta6/cikti/2026-12-08/reels-2026-12-08-en.mp4`)
 
 ```
 How big was the first GTA 6 trailer?
@@ -305,7 +305,7 @@ Source: Guinness World Records, Push Square, Kotaku
 ```
 
 ### 2026-12-09 · Reels · 12:00 ET
-Video: `2026-12-09*-en.mp4` (repo: `cikti/2026-12-09/reels-2026-12-09-en.mp4`)
+Video: `2026-12-09*-en.mp4` (repo: `projeler/gunluk-reels/cikti/2026-12-09/reels-2026-12-09-en.mp4`)
 
 ```
 Is the Moon drifting away from us?
@@ -328,7 +328,7 @@ Source: NASA, ESA, Britannica
 ```
 
 ### 2026-12-10 · Reels · 12:00 ET
-Video: `2026-12-10*-en.mp4` (repo: `cikti/2026-12-10/reels-2026-12-10-en.mp4`)
+Video: `2026-12-10*-en.mp4` (repo: `projeler/gunluk-reels/cikti/2026-12-10/reels-2026-12-10-en.mp4`)
 
 ```
 How old is the sunlight on your face?
