@@ -47,6 +47,7 @@ tablodaki her videoyu **Reel** olarak **zamanla** (hemen paylaşma). Günde 1 no
 | 2026-12-14 | Reels | 12:00 ET | 18:00 | `2026-12-14-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/cikti/2026-12-14/reels-2026-12-14-en.mp4`) | Could Everest fit in the deepest ocean? |
 | 2026-12-14 | GTA 6 | 19:00 ET | 01:00 (ertesi gün) | `GTA6-2026-12-14-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/kanallar/gta6/cikti/2026-12-14/reels-2026-12-14-en.mp4`) | Does GTA 6 run at 60 fps? |
 | 2026-12-15 | Reels | 12:00 ET | 18:00 | `2026-12-15-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/cikti/2026-12-15/reels-2026-12-15-en.mp4`) | Were you born with more bones? |
+| 2026-12-15 | GTA 6 | 19:00 ET | 01:00 (ertesi gün) | `GTA6-2026-12-15-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/kanallar/gta6/cikti/2026-12-15/reels-2026-12-15-en.mp4`) | How many radio stations does GTA 6 have? |
 
 ## Açıklamalar
 ### 2026-12-02 · Reels · 12:00 ET
@@ -564,4 +565,19 @@ Source: Cleveland Clinic, Britannica, NIH
 "Australopithecus afarensis fossil hominid (Lucy skeleton) (Hadar Formation, Pliocene, 3.2 Ma; Hadar area, Afar Triangle, northern Ethiopia, eastern Africa) 3" — James St. John, CC BY 2.0 (https://www.flickr.com/photos/47445767@N05/15460364941)
 
 #bones #skeleton #humanbody #health #science #facts #dailyfact #reels
+```
+
+### 2026-12-15 · GTA 6 · 19:00 ET
+Video: `GTA6-2026-12-15*-en.mp4` (repo: `projeler/gunluk-reels/kanallar/gta6/cikti/2026-12-15/reels-2026-12-15-en.mp4`)
+
+```
+How many radio stations does GTA 6 have?
+
+Guides count about 20 music stations plus 2 talk stations in GTA 6 (counts vary); GTA VI: The Album has 34 tracks. GTA 4 had 19 stations and GTA 5 launched with 17.
+
+Follow for more ➜
+
+Source: GTABase, KeenGamer, Shacknews
+
+#gta6 #gtavi #rockstargames #gaming #gta #gamingnews
 ```
