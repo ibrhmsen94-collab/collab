@@ -75,6 +75,7 @@ tablodaki her videoyu **Reel** olarak **zamanla** (hemen paylaşma). Günde 1 no
 | 2026-12-28 | Reels | 12:00 ET | 18:00 | `2026-12-28-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/cikti/2026-12-28/reels-2026-12-28-en.mp4`) | Where is a day longer than a year? |
 | 2026-12-29 | Reels | 12:00 ET | 18:00 | `2026-12-29-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/cikti/2026-12-29/reels-2026-12-29-en.mp4`) | Which animal can survive in space? |
 | 2026-12-28 | GTA 6 | 19:00 ET | 01:00 (ertesi gün) | `GTA6-2026-12-28-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/kanallar/gta6/cikti/2026-12-28/reels-2026-12-28-en.mp4`) | What a year for GTA 6 |
+| 2026-12-29 | GTA 6 | 19:00 ET | 01:00 (ertesi gün) | `GTA6-2026-12-29-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/kanallar/gta6/cikti/2026-12-29/reels-2026-12-29-en.mp4`) | When is GTA 6 coming to PC? |
 
 ## Açıklamalar
 ### 2026-12-02 · Reels · 12:00 ET
@@ -1121,6 +1122,21 @@ GTA 6 in 2026: ~$3.79B estimated retail sales on day one (Take-Two), a 99 Metasc
 Follow for more ➜
 
 Source: Take-Two via Anadolu, TechPowerUp, VGC
+
+#gta6 #gtavi #rockstargames #gaming #gta #gamingnews
+```
+
+### 2026-12-29 · GTA 6 · 19:00 ET
+Video: `GTA6-2026-12-29*-en.mp4` (repo: `projeler/gunluk-reels/kanallar/gta6/cikti/2026-12-29/reels-2026-12-29-en.mp4`)
+
+```
+When is GTA 6 coming to PC?
+
+Rockstar confirmed a PC version of GTA 6 but gave no date. GTA V came to PC 19 months after consoles, RDR2 13 months. Reports of 2027-2028 are estimates, not announcements.
+
+Follow for more ➜
+
+Source: PC Gamer, IBTimes, Insider Gaming
 
 #gta6 #gtavi #rockstargames #gaming #gta #gamingnews
 ```
