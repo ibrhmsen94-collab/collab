@@ -56,6 +56,7 @@ tablodaki her videoyu **Reel** olarak **zamanla** (hemen paylaşma). Günde 1 no
 | 2026-12-18 | GTA 6 | 19:00 ET | 01:00 (ertesi gün) | `GTA6-2026-12-18-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/kanallar/gta6/cikti/2026-12-18/reels-2026-12-18-en.mp4`) | Which game made GTA 3D? |
 | 2026-12-19 | Reels | 12:00 ET | 18:00 | `2026-12-19-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/cikti/2026-12-19/reels-2026-12-19-en.mp4`) | What is older than trees? |
 | 2026-12-19 | GTA 6 | 19:00 ET | 01:00 (ertesi gün) | `GTA6-2026-12-19-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/kanallar/gta6/cikti/2026-12-19/reels-2026-12-19-en.mp4`) | When did we first visit Vice City? |
+| 2026-12-20 | Reels | 12:00 ET | 18:00 | `2026-12-20-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/cikti/2026-12-20/reels-2026-12-20-en.mp4`) | Was the Sahara once green? |
 
 ## Açıklamalar
 ### 2026-12-02 · Reels · 12:00 ET
@@ -739,4 +740,27 @@ Follow for more ➜
 Source: Britannica, Metacritic, Take-Two
 
 #gta6 #gtavi #rockstargames #gaming #gta #gamingnews
+```
+
+### 2026-12-20 · Reels · 12:00 ET
+Video: `2026-12-20*-en.mp4` (repo: `projeler/gunluk-reels/cikti/2026-12-20/reels-2026-12-20-en.mp4`)
+
+```
+Was the Sahara once green?
+
+The Sahara covers ~9.2 million km² with dunes up to ~180 m. Around 6,000 years ago it was green with lakes and grasslands.
+
+Follow for a new fact every day ➜
+
+Source: Britannica, National Geographic, NASA
+
+📷
+"VEng Camel in sealine VFra dromadaire au sealine #sealine #surfcasting #sealine_trip #trip #fishing #dromadaire #nice_moment #great #instagram #instacamel #camel #sahara #Desert #dune #morningtime #life" — D@LY3D, CC BY 2.0 (https://www.flickr.com/photos/11912988@N02/22423604617)
+"Sahara dune" — mtsrs, CC BY 2.0 (https://www.flickr.com/photos/86587044@N00/12581629)
+"Sahara Desert" — wonker, CC BY 2.0 (https://www.flickr.com/photos/94056408@N00/4300437105)
+"Berbers" — 16:9clue, CC BY 2.0 (https://www.flickr.com/photos/53255320@N07/5319403295)
+"The Libyan Sahara" — D-Stanley, CC BY 2.0 (https://www.flickr.com/photos/79721788@N00/5282881117)
+"Virgin Dune" — Hamed Saber, CC BY 2.0 (https://www.flickr.com/photos/44124425616@N01/330039839)
+
+#sahara #desert #africa #earth #nature #facts #dailyfact #reels
 ```
