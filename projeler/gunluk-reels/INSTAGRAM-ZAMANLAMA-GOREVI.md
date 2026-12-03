@@ -49,6 +49,7 @@ tablodaki her videoyu **Reel** olarak **zamanla** (hemen paylaşma). Günde 1 no
 | 2026-12-15 | Reels | 12:00 ET | 18:00 | `2026-12-15-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/cikti/2026-12-15/reels-2026-12-15-en.mp4`) | Were you born with more bones? |
 | 2026-12-15 | GTA 6 | 19:00 ET | 01:00 (ertesi gün) | `GTA6-2026-12-15-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/kanallar/gta6/cikti/2026-12-15/reels-2026-12-15-en.mp4`) | How many radio stations does GTA 6 have? |
 | 2026-12-16 | Reels | 12:00 ET | 18:00 | `2026-12-16-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/cikti/2026-12-16/reels-2026-12-16-en.mp4`) | Where is the coldest place ever measured? |
+| 2026-12-16 | GTA 6 | 19:00 ET | 01:00 (ertesi gün) | `GTA6-2026-12-16-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/kanallar/gta6/cikti/2026-12-16/reels-2026-12-16-en.mp4`) | Who plays Jason and Lucia? |
 
 ## Açıklamalar
 ### 2026-12-02 · Reels · 12:00 ET
@@ -603,4 +604,19 @@ Source: WMO, British Antarctic Survey, USGS
 "Large Tabular Iceberg, South Atlantic Ocean" — NASA/JSC, public domain
 
 #antarctica #ice #cold #earth #nature #facts #dailyfact #reels
+```
+
+### 2026-12-16 · GTA 6 · 19:00 ET
+Video: `GTA6-2026-12-16*-en.mp4` (repo: `projeler/gunluk-reels/kanallar/gta6/cikti/2026-12-16/reels-2026-12-16-en.mp4`)
+
+```
+Who plays Jason and Lucia?
+
+The GTA 6 credits (Nov 19, 2026) confirm Dylan Rourke as Jason and Manni L. Perez as Lucia. Bobby Moynihan plays Cal and Stephen Root plays Brian. Perez is a Best Performance nominee at The Game Awards 2026.
+
+Follow for more ➜
+
+Source: Notebookcheck, SCMP, Beebom
+
+#gta6 #gtavi #rockstargames #gaming #gta #gamingnews
 ```
