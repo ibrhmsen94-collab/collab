@@ -64,6 +64,7 @@ tablodaki her videoyu **Reel** olarak **zamanla** (hemen paylaşma). Günde 1 no
 | 2026-12-22 | GTA 6 | 19:00 ET | 01:00 (ertesi gün) | `GTA6-2026-12-22-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/kanallar/gta6/cikti/2026-12-22/reels-2026-12-22-en.mp4`) | How did GTA 5 make $1 billion so fast? |
 | 2026-12-23 | GTA 6 | 19:00 ET | 01:00 (ertesi gün) | `GTA6-2026-12-23-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/kanallar/gta6/cikti/2026-12-23/reels-2026-12-23-en.mp4`) | Where is GTA 6 Online? |
 | 2026-12-23 | Reels | 12:00 ET | 18:00 | `2026-12-23-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/cikti/2026-12-23/reels-2026-12-23-en.mp4`) | Which bird can fly backwards? |
+| 2026-12-24 | Reels | 12:00 ET | 18:00 | `2026-12-24-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/cikti/2026-12-24/reels-2026-12-24-en.mp4`) | How many Earths fit inside Jupiter? |
 
 ## Açıklamalar
 ### 2026-12-02 · Reels · 12:00 ET
@@ -899,4 +900,27 @@ Source: Britannica, Smithsonian, Audubon
 "Volcano Hummingbird (Selasphorus flammula) landing" — Chris Jimenez - Take Me To The Wild, CC BY-SA 2.0 (https://www.flickr.com/photos/53366290@N08/15314993766)
 
 #hummingbird #birds #animals #nature #facts #dailyfact #reels
+```
+
+### 2026-12-24 · Reels · 12:00 ET
+Video: `2026-12-24*-en.mp4` (repo: `projeler/gunluk-reels/cikti/2026-12-24/reels-2026-12-24-en.mp4`)
+
+```
+How many Earths fit inside Jupiter?
+
+About 1,300 Earths fit inside Jupiter. It spins in ~10 hours and has ~318 times Earth's mass. Its Great Red Spot is a storm wider than Earth.
+
+Follow for a new fact every day ➜
+
+Source: NASA, Britannica
+
+📷
+"Juno Over Jupiter's South Pole (Illustration)" — NASA/JPL, public domain
+"Juno View of Jupiter Southern Lights" — NASA/JPL, public domain
+"NASA's Juno Mission Captures Lightning On Jupiter" — NASA/JPL, public domain
+"Juno Closes in on Jupiter" — NASA/JPL, public domain
+"Juno First Slice of Jupiter" — NASA/JPL, public domain
+"NASA's Juno Mission Images Jupiter's Belts and Zones" — NASA/JPL, public domain
+
+#jupiter #space #planets #astronomy #science #facts #dailyfact #reels
 ```
