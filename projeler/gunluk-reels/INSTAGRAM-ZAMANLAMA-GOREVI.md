@@ -39,6 +39,7 @@ tablodaki her videoyu **Reel** olarak **zamanla** (hemen paylaşma). Günde 1 no
 | 2026-12-09 | GTA 6 | 19:00 ET | 01:00 (ertesi gün) | `GTA6-2026-12-09-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/kanallar/gta6/cikti/2026-12-09/reels-2026-12-09-en.mp4`) | Will GTA 6 win Game of the Year? |
 | 2026-12-10 | GTA 6 | 19:00 ET | 01:00 (ertesi gün) | `GTA6-2026-12-10-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/kanallar/gta6/cikti/2026-12-10/reels-2026-12-10-en.mp4`) | Is GTA 6 the best-reviewed game ever? |
 | 2026-12-11 | Reels | 12:00 ET | 18:00 | `2026-12-11-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/cikti/2026-12-11/reels-2026-12-11-en.mp4`) | How fast is the fastest land animal? |
+| 2026-12-11 | GTA 6 | 19:00 ET | 01:00 (ertesi gün) | `GTA6-2026-12-11-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/kanallar/gta6/cikti/2026-12-11/reels-2026-12-11-en.mp4`) | How much does GTA 6 cost? |
 
 ## Açıklamalar
 ### 2026-12-02 · Reels · 12:00 ET
@@ -404,4 +405,19 @@ Source: Britannica, Smithsonian, WWF
 "Run cheetah run - Kgalagadi in April" — Derek Keats, CC BY 2.0 (https://www.flickr.com/photos/93242958@N00/36204827260)
 
 #cheetah #animals #wildlife #nature #facts #dailyfact #reels
+```
+
+### 2026-12-11 · GTA 6 · 19:00 ET
+Video: `GTA6-2026-12-11*-en.mp4` (repo: `projeler/gunluk-reels/kanallar/gta6/cikti/2026-12-11/reels-2026-12-11-en.mp4`)
+
+```
+How much does GTA 6 cost?
+
+GTA 6 costs $79.99 (Standard) and $99.99 (Ultimate) in the US; GTA 5 launched at $59.99. Standard owners can buy the Ultimate upgrade later. Prices vary by region.
+
+Follow for more ➜
+
+Source: Rockstar via gHacks, TechRadar, PC Gamer
+
+#gta6 #gtavi #rockstargames #gaming #gta #gamingnews
 ```
