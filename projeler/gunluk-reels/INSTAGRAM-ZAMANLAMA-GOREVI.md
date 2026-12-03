@@ -74,6 +74,7 @@ tablodaki her videoyu **Reel** olarak **zamanla** (hemen paylaşma). Günde 1 no
 | 2026-12-27 | GTA 6 | 19:00 ET | 01:00 (ertesi gün) | `GTA6-2026-12-27-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/kanallar/gta6/cikti/2026-12-27/reels-2026-12-27-en.mp4`) | Was Trailer 2 bigger than Trailer 1? |
 | 2026-12-28 | Reels | 12:00 ET | 18:00 | `2026-12-28-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/cikti/2026-12-28/reels-2026-12-28-en.mp4`) | Where is a day longer than a year? |
 | 2026-12-29 | Reels | 12:00 ET | 18:00 | `2026-12-29-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/cikti/2026-12-29/reels-2026-12-29-en.mp4`) | Which animal can survive in space? |
+| 2026-12-28 | GTA 6 | 19:00 ET | 01:00 (ertesi gün) | `GTA6-2026-12-28-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/kanallar/gta6/cikti/2026-12-28/reels-2026-12-28-en.mp4`) | What a year for GTA 6 |
 
 ## Açıklamalar
 ### 2026-12-02 · Reels · 12:00 ET
@@ -1107,4 +1108,19 @@ Source: Britannica, Natural History Museum, Cryobiology (2016)
 "A waterbear / Tardigrade through a microscope" — Rosa Menkman, CC BY 2.0 (https://www.flickr.com/photos/68716054@N00/26227298163)
 
 #tardigrade #waterbear #animals #science #facts #dailyfact #reels
+```
+
+### 2026-12-28 · GTA 6 · 19:00 ET
+Video: `GTA6-2026-12-28*-en.mp4` (repo: `projeler/gunluk-reels/kanallar/gta6/cikti/2026-12-28/reels-2026-12-28-en.mp4`)
+
+```
+What a year for GTA 6
+
+GTA 6 in 2026: ~$3.79B estimated retail sales on day one (Take-Two), a 99 Metascore and 8 Game Awards nominations, after 32.5M pre-release sales.
+
+Follow for more ➜
+
+Source: Take-Two via Anadolu, TechPowerUp, VGC
+
+#gta6 #gtavi #rockstargames #gaming #gta #gamingnews
 ```
