@@ -51,6 +51,7 @@ tablodaki her videoyu **Reel** olarak **zamanla** (hemen paylaşma). Günde 1 no
 | 2026-12-16 | Reels | 12:00 ET | 18:00 | `2026-12-16-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/cikti/2026-12-16/reels-2026-12-16-en.mp4`) | Where is the coldest place ever measured? |
 | 2026-12-16 | GTA 6 | 19:00 ET | 01:00 (ertesi gün) | `GTA6-2026-12-16-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/kanallar/gta6/cikti/2026-12-16/reels-2026-12-16-en.mp4`) | Who plays Jason and Lucia? |
 | 2026-12-17 | Reels | 12:00 ET | 18:00 | `2026-12-17-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/cikti/2026-12-17/reels-2026-12-17-en.mp4`) | Which bird has eyes bigger than its brain? |
+| 2026-12-17 | GTA 6 | 19:00 ET | 01:00 (ertesi gün) | `GTA6-2026-12-17-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/kanallar/gta6/cikti/2026-12-17/reels-2026-12-17-en.mp4`) | How did GTA start? |
 
 ## Açıklamalar
 ### 2026-12-02 · Reels · 12:00 ET
@@ -643,4 +644,19 @@ Source: Britannica, San Diego Zoo, Smithsonian
 "Ostrich (male)" — Marie Hale, CC BY 2.0 (https://www.flickr.com/photos/15016964@N02/5917699497)
 
 #ostrich #birds #animals #nature #facts #dailyfact #reels
+```
+
+### 2026-12-17 · GTA 6 · 19:00 ET
+Video: `GTA6-2026-12-17*-en.mp4` (repo: `projeler/gunluk-reels/kanallar/gta6/cikti/2026-12-17/reels-2026-12-17-en.mp4`)
+
+```
+How did GTA start?
+
+Grand Theft Auto launched in 1997 as a top-down game by DMA Design. GTA III made the series 3D in 2001. Main games: GTA, GTA 2, III, Vice City, San Andreas, IV, V and VI.
+
+Follow for more ➜
+
+Source: Britannica, Rockstar Games, Take-Two
+
+#gta6 #gtavi #rockstargames #gaming #gta #gamingnews
 ```
