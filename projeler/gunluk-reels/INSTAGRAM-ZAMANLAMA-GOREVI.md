@@ -41,6 +41,7 @@ tablodaki her videoyu **Reel** olarak **zamanla** (hemen paylaşma). Günde 1 no
 | 2026-12-11 | Reels | 12:00 ET | 18:00 | `2026-12-11-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/cikti/2026-12-11/reels-2026-12-11-en.mp4`) | How fast is the fastest land animal? |
 | 2026-12-11 | GTA 6 | 19:00 ET | 01:00 (ertesi gün) | `GTA6-2026-12-11-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/kanallar/gta6/cikti/2026-12-11/reels-2026-12-11-en.mp4`) | How much does GTA 6 cost? |
 | 2026-12-12 | Reels | 12:00 ET | 18:00 | `2026-12-12-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/cikti/2026-12-12/reels-2026-12-12-en.mp4`) | How much of Earth's water can you drink? |
+| 2026-12-12 | GTA 6 | 19:00 ET | 01:00 (ertesi gün) | `GTA6-2026-12-12-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/kanallar/gta6/cikti/2026-12-12/reels-2026-12-12-en.mp4`) | How big is the GTA 6 map? |
 
 ## Açıklamalar
 ### 2026-12-02 · Reels · 12:00 ET
@@ -444,4 +445,19 @@ Source: USGS, Britannica
 "Clouds and Open Ocean near the Bahamas" — NASA/JSC, public domain
 
 #water #ocean #earth #nature #science #facts #dailyfact #reels
+```
+
+### 2026-12-12 · GTA 6 · 19:00 ET
+Video: `GTA6-2026-12-12*-en.mp4` (repo: `projeler/gunluk-reels/kanallar/gta6/cikti/2026-12-12/reels-2026-12-12-en.mp4`)
+
+```
+How big is the GTA 6 map?
+
+Rockstar describes Leonida as about 2x GTA 5's map and about 3x Red Dead Redemption 2's, across six regions. No official square-mile figure exists; online numbers are estimates.
+
+Follow for more ➜
+
+Source: Rockstar via IBTimes, GamesRadar, PC Gamer
+
+#gta6 #gtavi #rockstargames #gaming #gta #gamingnews
 ```
