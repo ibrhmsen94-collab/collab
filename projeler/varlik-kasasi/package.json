@@ -1,0 +1,9 @@
+{
+  "name": "varlik-kasasi",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/core.test.mjs && node tests/e2e.mjs",
+    "serve": "python3 -m http.server 8090 -d app"
+  }
+}

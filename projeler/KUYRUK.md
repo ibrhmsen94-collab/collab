@@ -47,6 +47,25 @@ Yeni proje eklemek için aşağıdaki şablonu kopyala. Ajan `BEKLIYOR` olanlar�
 - Çıktı: `projeler/ai-para-takip/raporlar/YYYY-MM-DD.md`, günlük notlar `projeler/ai-para-takip/haberler.md`.
 
 ## nis-dijital-urunler
-- Durum: BITTI (analiz; ürün seçimi kullanıcıda)
+- Durum: BITTI (analiz + 3 ürün uygulandı; bkz. RAPOR.md §8)
 - Amaç: Varlıklı/niş kitleye yönelik widget, eklenti ve şablon fırsatlarının piyasa analizi.
 - Çıktı: `projeler/nis-dijital-urunler/RAPOR.md` (62 fırsat, puanlama, ilk 10, ortak mimari).
+
+## varlik-kasasi
+- Durum: BITTI (yayın ve ödeme hesabı kullanıcıda)
+- Amaç: Saat/şarap/sanat/araç/mücevher için şifreli, çevrimdışı koleksiyon kaydı (PWA).
+- Çıktı: `projeler/varlik-kasasi/` · birim 9/9, e2e 21/21.
+
+## gun-sayaci
+- Durum: BITTI (yayın kullanıcıda)
+- Amaç: Schengen 90/180 ve 183 gün vergi ikametgahı sayacı (PWA).
+- Çıktı: `projeler/gun-sayaci/` · birim 10/10, e2e 15/15.
+
+## emlak-brosur-eklentisi
+- Durum: BITTI (Chrome Web Store kaydı kullanıcıda)
+- Amaç: İlan sayfasından markalı A4 lüks broşür üreten Chrome MV3 eklentisi.
+- Çıktı: `projeler/emlak-brosur-eklentisi/` · e2e 8/8.
+
+## shopify-lux-eklentileri
+- Durum: ENGEL — Shopify Partner hesabı + geliştirme mağazası gerekli.
+- Amaç: Bekleme listesi/tahsis (#24), randevulu satış (#20), Dijital Ürün Pasaportu (#21).

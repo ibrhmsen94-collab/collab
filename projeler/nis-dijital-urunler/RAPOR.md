@@ -199,3 +199,20 @@ Ucuz fiyat bu kitlede **güven kaybıdır**; zengin kullanıcı 2,99 € uygulam
 - [DEV – Geliştirici araçları pazarı 2026](https://dev.to/chengyixu/the-developer-tools-market-in-2026-where-the-money-actually-is-3oa3)
 - [Fungies – Chrome eklenti para kazanma 2026](https://fungies.io/monetize-chrome-extension-2026)
 - [Dodo Payments – Figma eklenti satışı](https://dodopayments.com/blogs/sell-figma-plugins) · [Figma forumu – ücretli eklenti](https://forum.figma.com/ask-the-community-7/how-do-i-actually-apply-to-sell-a-paid-plugin-support-chat-pointed-to-a-page-with-no-application-58465)
+
+---
+
+## 8. Uygulanan ürünler (03.12.2026)
+
+| Fırsat | Ürün | Klasör | Durum |
+|---|---|---|---|
+| #1, #2, #3, #6, #7 | **Vault — şifreli koleksiyon kaydı (PWA)** | `projeler/varlik-kasasi/` | Hazır, testler geçti |
+| #9 | **Days — Schengen 90/180 + 183 gün sayacı (PWA)** | `projeler/gun-sayaci/` | Hazır, testler geçti |
+| #33 | **Listing to Luxury Brochure (Chrome eklentisi)** | `projeler/emlak-brosur-eklentisi/` | Hazır, testler geçti |
+| — | Mağaza/satış metinleri ve fiyatlar | `projeler/nis-dijital-urunler/SATIS.md` | Hazır |
+
+### ENGEL (buradan yapılamayanlar ve nedeni)
+- **#24 Bekleme listesi, #20 Randevulu satış, #21 Dijital Ürün Pasaportu (Shopify):** Shopify Partner hesabı ve geliştirme mağazası gerekiyor; uygulama yalnızca bu hesapla kurulup test edilebilir.
+- **Yayın (GitHub Pages / Chrome Web Store):** dışa dönük yayın kullanıcı onayı gerektiriyor; Chrome Web Store tek seferlik 5 $ geliştirici kaydı gerektiriyor.
+- **Ödeme/lisans (Lemon Squeezy, Gumroad):** satıcı hesabı ve vergi bilgisi kullanıcıya ait.
+- **Yerel iOS widget sürümleri:** Xcode (macOS) ve Apple Developer hesabı (99 $/yıl) gerektiriyor.

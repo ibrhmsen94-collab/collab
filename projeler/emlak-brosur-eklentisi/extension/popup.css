@@ -1,0 +1,15 @@
+:root { color-scheme: light dark; --line: #d9d4c8; --acc: #a07c3b; }
+body { margin: 0; width: 400px; font: 13px/1.4 -apple-system, "Segoe UI", Roboto, sans-serif; }
+main { padding: 14px; } .status { color: #777; }
+form { display: grid; gap: 9px; }
+label { display: grid; gap: 3px; color: #777; font-size: 11.5px; }
+input, select, textarea { font: inherit; font-size: 13px; padding: 6px 8px; border: 1px solid var(--line); border-radius: 8px; background: transparent; color: inherit; min-width: 0; }
+input[type=color] { padding: 2px; height: 32px; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .four { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.check { display: flex; align-items: center; gap: 6px; }
+.lbl { margin: 4px 0 0; color: #777; font-size: 11.5px; }
+.imgs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; max-height: 190px; overflow: auto; }
+.img { position: relative; display: block; } .img img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 6px; opacity: .45; }
+.img input { position: absolute; top: 4px; left: 4px; } .img input:checked + img { opacity: 1; outline: 2px solid var(--acc); }
+details summary { cursor: pointer; font-weight: 600; margin: 4px 0; }
+.primary { font: inherit; font-weight: 600; padding: 10px; border: 0; border-radius: 999px; background: var(--acc); color: #fff; cursor: pointer; }

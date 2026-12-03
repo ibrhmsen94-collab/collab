@@ -1,0 +1,1 @@
+{"name":"emlak-brosur-eklentisi","private":true,"type":"module","scripts":{"test":"node tests/e2e.mjs","zip":"cd extension && zip -r ../listing-brochure.zip . -x icons/icon.svg"}}
