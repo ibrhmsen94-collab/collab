@@ -76,6 +76,7 @@ tablodaki her videoyu **Reel** olarak **zamanla** (hemen paylaşma). Günde 1 no
 | 2026-12-29 | Reels | 12:00 ET | 18:00 | `2026-12-29-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/cikti/2026-12-29/reels-2026-12-29-en.mp4`) | Which animal can survive in space? |
 | 2026-12-28 | GTA 6 | 19:00 ET | 01:00 (ertesi gün) | `GTA6-2026-12-28-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/kanallar/gta6/cikti/2026-12-28/reels-2026-12-28-en.mp4`) | What a year for GTA 6 |
 | 2026-12-29 | GTA 6 | 19:00 ET | 01:00 (ertesi gün) | `GTA6-2026-12-29-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/kanallar/gta6/cikti/2026-12-29/reels-2026-12-29-en.mp4`) | When is GTA 6 coming to PC? |
+| 2026-12-30 | Reels | 12:00 ET | 18:00 | `2026-12-30-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/cikti/2026-12-30/reels-2026-12-30-en.mp4`) | Why can't you sink in the Dead Sea? |
 
 ## Açıklamalar
 ### 2026-12-02 · Reels · 12:00 ET
@@ -1139,4 +1140,27 @@ Follow for more ➜
 Source: PC Gamer, IBTimes, Insider Gaming
 
 #gta6 #gtavi #rockstargames #gaming #gta #gamingnews
+```
+
+### 2026-12-30 · Reels · 12:00 ET
+Video: `2026-12-30*-en.mp4` (repo: `projeler/gunluk-reels/cikti/2026-12-30/reels-2026-12-30-en.mp4`)
+
+```
+Why can't you sink in the Dead Sea?
+
+The Dead Sea shore is ~430 m below sea level, the lowest land on Earth. Its water is ~34% salt, almost 10 times saltier than the ocean.
+
+Follow for a new fact every day ➜
+
+Source: Britannica, NASA Earth Observatory
+
+📷
+"Beached Whale on Dead Sea" — AlphaTangoBravo / Adam Baker, CC BY 2.0 (https://www.flickr.com/photos/44124479650@N01/521109000)
+"Dead Sea Yoga" — TheBoth, CC BY 2.0 (https://www.flickr.com/photos/7503706@N06/7125923167)
+"Dead Sea, man reading" — Arian Zwegers, CC BY 2.0 (https://www.flickr.com/photos/67769030@N07/6738016885)
+"Dead Sea newspaper" — inju, CC BY 2.0 (https://www.flickr.com/photos/35468141938@N01/112082907)
+"Floating on the Dead Sea." — jemasmith, CC BY 2.0 (https://www.flickr.com/photos/26085795@N02/4834145786)
+"Dead Sea Salts" — TheBoth, CC BY 2.0 (https://www.flickr.com/photos/7503706@N06/6979209436)
+
+#deadsea #travel #earth #nature #science #facts #dailyfact #reels
 ```
