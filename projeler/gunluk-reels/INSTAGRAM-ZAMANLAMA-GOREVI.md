@@ -78,6 +78,7 @@ tablodaki her videoyu **Reel** olarak **zamanla** (hemen paylaşma). Günde 1 no
 | 2026-12-29 | GTA 6 | 19:00 ET | 01:00 (ertesi gün) | `GTA6-2026-12-29-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/kanallar/gta6/cikti/2026-12-29/reels-2026-12-29-en.mp4`) | When is GTA 6 coming to PC? |
 | 2026-12-30 | Reels | 12:00 ET | 18:00 | `2026-12-30-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/cikti/2026-12-30/reels-2026-12-30-en.mp4`) | Why can't you sink in the Dead Sea? |
 | 2026-12-31 | Reels | 12:00 ET | 18:00 | `2026-12-31-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/cikti/2026-12-31/reels-2026-12-31-en.mp4`) | How far did you travel this year? |
+| 2027-01-01 | Reels | 12:00 ET | 18:00 | `2027-01-01-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/cikti/2027-01-01/reels-2027-01-01-en.mp4`) | How big is our galaxy? |
 
 ## Açıklamalar
 ### 2026-12-02 · Reels · 12:00 ET
@@ -1187,4 +1188,27 @@ Source: NASA, Britannica
 "Black Marble - City Lights 2012 [hd animation]" — NASA/GSFC, public domain
 
 #newyear #earth #space #astronomy #science #facts #dailyfact #reels
+```
+
+### 2027-01-01 · Reels · 12:00 ET
+Video: `2027-01-01*-en.mp4` (repo: `projeler/gunluk-reels/cikti/2027-01-01/reels-2027-01-01-en.mp4`)
+
+```
+How big is our galaxy?
+
+The Milky Way is ~100,000 light-years across with at least 100 billion stars. The Sun circles the galaxy every ~230 million years.
+
+Follow for a new fact every day ➜
+
+Source: NASA, ESA, Britannica
+
+📷
+"Enjoying the night sky, Mammoth Hot Springs" — YellowstoneNPS, PDM (https://www.flickr.com/photos/80223459@N05/14582291897)
+"Milky way near Mammoth Hot Springs" — YellowstoneNPS, PDM (https://www.flickr.com/photos/80223459@N05/14788638453)
+"Beyond the glow of the city lights, a universe awaits." — ArchesNPS, PDM (https://www.flickr.com/photos/72578886@N08/9193084187)
+"Castle Geyser & Milky Way" — YellowstoneNPS, PDM (https://www.flickr.com/photos/80223459@N05/14577475589)
+"Dark-sky Milky Way" — snowpeak, CC BY 2.0 (https://www.flickr.com/photos/53986933@N00/48057126392)
+"A Couple Stars From the Hood" — Zach Dischner, CC BY 2.0 (https://www.flickr.com/photos/35557234@N07/15181691902)
+
+#milkyway #galaxy #space #astronomy #science #facts #dailyfact #reels
 ```
