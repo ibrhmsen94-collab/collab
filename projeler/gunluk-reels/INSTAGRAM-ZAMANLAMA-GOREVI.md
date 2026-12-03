@@ -58,6 +58,7 @@ tablodaki her videoyu **Reel** olarak **zamanla** (hemen paylaşma). Günde 1 no
 | 2026-12-19 | GTA 6 | 19:00 ET | 01:00 (ertesi gün) | `GTA6-2026-12-19-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/kanallar/gta6/cikti/2026-12-19/reels-2026-12-19-en.mp4`) | When did we first visit Vice City? |
 | 2026-12-20 | Reels | 12:00 ET | 18:00 | `2026-12-20-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/cikti/2026-12-20/reels-2026-12-20-en.mp4`) | Was the Sahara once green? |
 | 2026-12-20 | GTA 6 | 19:00 ET | 01:00 (ertesi gün) | `GTA6-2026-12-20-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/kanallar/gta6/cikti/2026-12-20/reels-2026-12-20-en.mp4`) | Why is San Andreas still a legend? |
+| 2026-12-21 | Reels | 12:00 ET | 18:00 | `2026-12-21-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/cikti/2026-12-21/reels-2026-12-21-en.mp4`) | Why is today the shortest day? |
 
 ## Açıklamalar
 ### 2026-12-02 · Reels · 12:00 ET
@@ -779,4 +780,27 @@ Follow for more ➜
 Source: Britannica, GameSpot (Take-Two 2011), Metacritic
 
 #gta6 #gtavi #rockstargames #gaming #gta #gamingnews
+```
+
+### 2026-12-21 · Reels · 12:00 ET
+Video: `2026-12-21*-en.mp4` (repo: `projeler/gunluk-reels/cikti/2026-12-21/reels-2026-12-21-en.mp4`)
+
+```
+Why is today the shortest day?
+
+The December solstice is the shortest day in the north. Seasons come from Earth's ~23.4° tilt, not distance: Earth is closest to the Sun (~147 million km) in early January.
+
+Follow for a new fact every day ➜
+
+Source: NASA, Britannica, timeanddate
+
+📷
+"Long shadows on the snow near Mt. Bachelor, Oregon" — Bonnie Moreland (free images), PDM (https://www.flickr.com/photos/66741228@N05/51962907916)
+"Sunset on a frozen lake, Oregon" — Bonnie Moreland (free images), PDM (https://www.flickr.com/photos/66741228@N05/52641399446)
+"New Years Day Sunset 2015 at Grand Canyon National Park" — Grand Canyon NPS, CC BY 2.0 (https://www.flickr.com/photos/50693818@N08/15985018167)
+"Snow in the Willamette Valley, Oregon, late afternoon." — Bonnie Moreland (free images), PDM (https://www.flickr.com/photos/66741228@N05/51831050619)
+"Minnesota Winter" — Beyond Neon, CC BY 2.0 (https://www.flickr.com/photos/34707594@N00/12668436285)
+"Grand Canyon National Park: El Tovar Hotel in Winter 2817" — Grand Canyon NPS, CC BY 2.0 (https://www.flickr.com/photos/50693818@N08/7412241460)
+
+#wintersolstice #winter #earth #space #science #facts #dailyfact #reels
 ```
