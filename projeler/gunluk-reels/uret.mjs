@@ -99,7 +99,9 @@ function main() {
   const out = join(veriKok(), "cikti", tarih);
   mkdirSync(out, { recursive: true });
   if (ic.gorseller) gorselHazirla(ic.gorseller, { katalogYol, onbellek: join(out, ".gorsel"), hedefDir: join(sablon, "assets", "g") });
-  for (const d of DILLER) {
+  // DIL=en → yalnızca o dil render edilir (içerik yine iki dilde doğrulanır)
+  const renderDiller = process.env.DIL ? DILLER.filter((d) => d === process.env.DIL) : DILLER;
+  for (const d of renderDiller) {
     const vf = join(out, `.degiskenler-${d}.json`);
     writeFileSync(vf, JSON.stringify(degiskenler(ic, d)));
     const mp4 = join(out, `reels-${tarih}-${d}.mp4`);
