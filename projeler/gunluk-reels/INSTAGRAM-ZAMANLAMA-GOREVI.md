@@ -33,6 +33,9 @@ tablodaki her videoyu **Reel** olarak **zamanla** (hemen paylaşma). Günde 1 no
 | 2026-12-07 | Reels | 12:00 ET | 18:00 | `2026-12-07-…-en.mp4` | Could Saturn float in a bathtub? |
 | 2026-12-07 | GTA 6 | 19:00 ET | 01:00 (ertesi gün) | `GTA6-2026-12-07-…-en.mp4` | Who survives the end of GTA 6? |
 | 2026-12-08 | Reels | 12:00 ET | 18:00 | `2026-12-08-…-en.mp4` | How many trees grow in the Amazon? |
+| 2026-12-08 | GTA 6 | 19:00 ET | 01:00 (ertesi gün) | `GTA6-2026-12-08-…-en.mp4` (yoksa repo: `kanallar/gta6/cikti/2026-12-08/reels-2026-12-08-en.mp4`) | How big was the first GTA 6 trailer? |
+| 2026-12-09 | Reels | 12:00 ET | 18:00 | `2026-12-09-…-en.mp4` (yoksa repo: `cikti/2026-12-09/reels-2026-12-09-en.mp4`) | Is the Moon drifting away from us? |
+| 2026-12-10 | Reels | 12:00 ET | 18:00 | `2026-12-10-…-en.mp4` (yoksa repo: `cikti/2026-12-10/reels-2026-12-10-en.mp4`) | How old is the sunlight on your face? |
 
 ## Açıklamalar
 ### 2026-12-02 · Reels · 12:00 ET
@@ -284,4 +287,65 @@ Source: Science (2013), WWF, Greenpeace
 "Amazon from the sky" — Zemlinki!, CC BY 2.0 (https://www.flickr.com/photos/78199898@N00/262778364)
 
 #amazon #rainforest #nature #forest #facts #science #dailyfact #reels
+```
+
+### 2026-12-08 · GTA 6 · 19:00 ET
+Video: `GTA6-2026-12-08*-en.mp4` (repo: `kanallar/gta6/cikti/2026-12-08/reels-2026-12-08-en.mp4`)
+
+```
+How big was the first GTA 6 trailer?
+
+GTA 6 Trailer 1 (Dec 5, 2023) hit 90,421,491 YouTube views in 24 hours, setting 3 Guinness World Records and beating MrBeast's 59.4M non-music record. The game released on Nov 19, 2026.
+
+Follow for more ➜
+
+Source: Guinness World Records, Push Square, Kotaku
+
+#gta6 #gtavi #rockstargames #gaming #gta #gamingnews
+```
+
+### 2026-12-09 · Reels · 12:00 ET
+Video: `2026-12-09*-en.mp4` (repo: `cikti/2026-12-09/reels-2026-12-09-en.mp4`)
+
+```
+Is the Moon drifting away from us?
+
+The Moon sits about 384,400 km from Earth on average and drifts away about 3.8 cm every year. Its gravity is one sixth of Earth's, and at 3,475 km across it is bigger than Pluto.
+
+Follow for a new fact every day ➜
+
+Source: NASA, ESA, Britannica
+
+📷
+"Full Moon" — NASA/GSFC Scientific Visualization Studio, public domain (https://images.nasa.gov/details/GSFC_20171208_Archive_e001515)
+"Earthrise, Apollo 8" — NASA/JSC, public domain (https://images.nasa.gov/details/as8-14-2392)
+"Moon" — NASA/GSFC Scientific Visualization Studio, public domain (https://images.nasa.gov/details/GSFC_20171208_Archive_e001861)
+"Flag on the Moon, Apollo 11" — NASA/JSC, public domain (https://images.nasa.gov/details/as11-37-5545)
+"Moon phase" — NASA/GSFC Scientific Visualization Studio, public domain (https://images.nasa.gov/details/GSFC_20171208_Archive_e001863)
+"Two U.S. spacecraft on the Moon, Apollo 12" — NASA/JSC, public domain (https://images.nasa.gov/details/AS12-48-7133)
+
+#moon #space #astronomy #science #facts #dailyfact #reels
+```
+
+### 2026-12-10 · Reels · 12:00 ET
+Video: `2026-12-10*-en.mp4` (repo: `cikti/2026-12-10/reels-2026-12-10-en.mp4`)
+
+```
+How old is the sunlight on your face?
+
+Sunlight needs about 8 min 20 s to reach Earth. The Sun is about 109 Earths wide and its core is about 15 million °C. It holds 99.8% of the Solar System's mass.
+
+Follow for a new fact every day ➜
+
+Source: NASA, ESA, Britannica
+
+📷
+" Image of Sun From NASA's Solar Dynamics Observatory" — NASA/JPL, public domain
+"Substantial Coronal Hole" — NASA/JPL, public domain
+"Churning Prominence" — NASA/JPL, public domain
+"Solar Activity Seen at Sunspot Site Tracked by Mars Rover" — NASA/JPL, public domain
+"Towering Arches" — NASA/JPL, public domain
+"Detailed Loops Above an Active Region" — NASA/JPL, public domain
+
+#sun #space #astronomy #science #facts #dailyfact #reels
 ```
