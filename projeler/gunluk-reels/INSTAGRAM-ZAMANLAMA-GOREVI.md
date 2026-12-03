@@ -42,6 +42,7 @@ tablodaki her videoyu **Reel** olarak **zamanla** (hemen paylaşma). Günde 1 no
 | 2026-12-11 | GTA 6 | 19:00 ET | 01:00 (ertesi gün) | `GTA6-2026-12-11-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/kanallar/gta6/cikti/2026-12-11/reels-2026-12-11-en.mp4`) | How much does GTA 6 cost? |
 | 2026-12-12 | Reels | 12:00 ET | 18:00 | `2026-12-12-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/cikti/2026-12-12/reels-2026-12-12-en.mp4`) | How much of Earth's water can you drink? |
 | 2026-12-12 | GTA 6 | 19:00 ET | 01:00 (ertesi gün) | `GTA6-2026-12-12-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/kanallar/gta6/cikti/2026-12-12/reels-2026-12-12-en.mp4`) | How big is the GTA 6 map? |
+| 2026-12-13 | Reels | 12:00 ET | 18:00 | `2026-12-13-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/cikti/2026-12-13/reels-2026-12-13-en.mp4`) | Which animal is pregnant for almost 2 years? |
 
 ## Açıklamalar
 ### 2026-12-02 · Reels · 12:00 ET
@@ -460,4 +461,27 @@ Follow for more ➜
 Source: Rockstar via IBTimes, GamesRadar, PC Gamer
 
 #gta6 #gtavi #rockstargames #gaming #gta #gamingnews
+```
+
+### 2026-12-13 · Reels · 12:00 ET
+Video: `2026-12-13*-en.mp4` (repo: `projeler/gunluk-reels/cikti/2026-12-13/reels-2026-12-13-en.mp4`)
+
+```
+Which animal is pregnant for almost 2 years?
+
+Elephants are pregnant for ~22 months, eat up to ~150 kg a day and have ~40,000 muscles in their trunk.
+
+Follow for a new fact every day ➜
+
+Source: WWF, Britannica, Smithsonian
+
+📷
+"African Elephants-Africa" — flickrfavorites, CC BY 2.0 (https://www.flickr.com/photos/38485387@N02/3580809173)
+"African Elephants - Herd" — LaertesCTB, CC BY 2.0 (https://www.flickr.com/photos/28217910@N00/5342495338)
+"African Elephant, Uganda" — Rod Waddington, CC BY-SA 2.0 (https://www.flickr.com/photos/64607715@N05/15240954071)
+"African Elephant" — BOMBMAN, CC BY 2.0 (https://www.flickr.com/photos/99622129@N00/5987647148)
+"African Elephant, Loxodonta africana - adults and young drinking at waterhole in Mapungubwe" — Derek Keats, CC BY 2.0 (https://www.flickr.com/photos/93242958@N00/6025173518)
+"African Elephant, Uganda" — Rod Waddington, CC BY-SA 2.0 (https://www.flickr.com/photos/64607715@N05/16114436352)
+
+#elephant #animals #wildlife #nature #facts #dailyfact #reels
 ```
