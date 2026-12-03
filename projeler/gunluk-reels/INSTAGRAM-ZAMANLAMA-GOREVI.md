@@ -52,6 +52,7 @@ tablodaki her videoyu **Reel** olarak **zamanla** (hemen paylaşma). Günde 1 no
 | 2026-12-16 | GTA 6 | 19:00 ET | 01:00 (ertesi gün) | `GTA6-2026-12-16-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/kanallar/gta6/cikti/2026-12-16/reels-2026-12-16-en.mp4`) | Who plays Jason and Lucia? |
 | 2026-12-17 | Reels | 12:00 ET | 18:00 | `2026-12-17-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/cikti/2026-12-17/reels-2026-12-17-en.mp4`) | Which bird has eyes bigger than its brain? |
 | 2026-12-17 | GTA 6 | 19:00 ET | 01:00 (ertesi gün) | `GTA6-2026-12-17-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/kanallar/gta6/cikti/2026-12-17/reels-2026-12-17-en.mp4`) | How did GTA start? |
+| 2026-12-18 | Reels | 12:00 ET | 18:00 | `2026-12-18-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/cikti/2026-12-18/reels-2026-12-18-en.mp4`) | How many bones are in a giraffe's neck? |
 
 ## Açıklamalar
 ### 2026-12-02 · Reels · 12:00 ET
@@ -659,4 +660,27 @@ Follow for more ➜
 Source: Britannica, Rockstar Games, Take-Two
 
 #gta6 #gtavi #rockstargames #gaming #gta #gamingnews
+```
+
+### 2026-12-18 · Reels · 12:00 ET
+Video: `2026-12-18*-en.mp4` (repo: `projeler/gunluk-reels/cikti/2026-12-18/reels-2026-12-18-en.mp4`)
+
+```
+How many bones are in a giraffe's neck?
+
+Giraffes reach ~5.8 m, have only 7 neck vertebrae like humans, and a tongue up to ~50 cm.
+
+Follow for a new fact every day ➜
+
+Source: Britannica, Giraffe Conservation Foundation, Smithsonian
+
+📷
+"Giraffe" — virtualsphere, CC BY-SA 2.0 (https://www.flickr.com/photos/64383503@N00/9458740803)
+"Giraffe" — jrobertmoore, CC BY 2.0 (https://www.flickr.com/photos/23862149@N05/2271387261)
+"Giraffe" — LaertesCTB, CC BY 2.0 (https://www.flickr.com/photos/28217910@N00/2896079731)
+"Giraffe" — Derek Keats, CC BY 2.0 (https://www.flickr.com/photos/93242958@N00/5258802236)
+"Young Giraffe" — MyAngelG, CC BY 2.0 (https://www.flickr.com/photos/89003392@N00/542816702)
+"Giraffe, Kruger Park, South Africa" — Dimitry B, CC BY 2.0 (https://www.flickr.com/photos/61533954@N00/8441050630)
+
+#giraffe #animals #wildlife #nature #facts #dailyfact #reels
 ```
