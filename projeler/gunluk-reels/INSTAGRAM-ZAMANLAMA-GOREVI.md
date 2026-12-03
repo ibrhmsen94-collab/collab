@@ -38,6 +38,7 @@ tablodaki her videoyu **Reel** olarak **zamanla** (hemen paylaşma). Günde 1 no
 | 2026-12-10 | Reels | 12:00 ET | 18:00 | `2026-12-10-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/cikti/2026-12-10/reels-2026-12-10-en.mp4`) | How old is the sunlight on your face? |
 | 2026-12-09 | GTA 6 | 19:00 ET | 01:00 (ertesi gün) | `GTA6-2026-12-09-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/kanallar/gta6/cikti/2026-12-09/reels-2026-12-09-en.mp4`) | Will GTA 6 win Game of the Year? |
 | 2026-12-10 | GTA 6 | 19:00 ET | 01:00 (ertesi gün) | `GTA6-2026-12-10-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/kanallar/gta6/cikti/2026-12-10/reels-2026-12-10-en.mp4`) | Is GTA 6 the best-reviewed game ever? |
+| 2026-12-11 | Reels | 12:00 ET | 18:00 | `2026-12-11-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/cikti/2026-12-11/reels-2026-12-11-en.mp4`) | How fast is the fastest land animal? |
 
 ## Açıklamalar
 ### 2026-12-02 · Reels · 12:00 ET
@@ -380,4 +381,27 @@ Follow for more ➜
 Source: Metacritic via TechPowerUp, GGRecon, Dexerto
 
 #gta6 #gtavi #rockstargames #gaming #gta #gamingnews
+```
+
+### 2026-12-11 · Reels · 12:00 ET
+Video: `2026-12-11*-en.mp4` (repo: `projeler/gunluk-reels/cikti/2026-12-11/reels-2026-12-11-en.mp4`)
+
+```
+How fast is the fastest land animal?
+
+The cheetah reaches about 112 km/h and goes from 0 to ~96 km/h in about 3 seconds. Only around 7,000 remain in the wild.
+
+Follow for a new fact every day ➜
+
+Source: Britannica, Smithsonian, WWF
+
+📷
+"Cheetah Run" — David W. Siu, CC BY 2.0 (https://www.flickr.com/photos/7400937@N07/5101688010)
+"Cheetah Run @ San Diego Zoo Safari Park" — tammylo, CC BY 2.0 (https://www.flickr.com/photos/13595617@N00/8028047636)
+"Cheetah Run @ San Diego Zoo Safari Park" — tammylo, CC BY 2.0 (https://www.flickr.com/photos/13595617@N00/8028045036)
+"cheetah-running" — tnssofres, CC BY 2.0 (https://www.flickr.com/photos/124561666@N02/14381337996)
+"Cheetah Run 2" — David W. Siu, CC BY 2.0 (https://www.flickr.com/photos/7400937@N07/5101687934)
+"Run cheetah run - Kgalagadi in April" — Derek Keats, CC BY 2.0 (https://www.flickr.com/photos/93242958@N00/36204827260)
+
+#cheetah #animals #wildlife #nature #facts #dailyfact #reels
 ```
