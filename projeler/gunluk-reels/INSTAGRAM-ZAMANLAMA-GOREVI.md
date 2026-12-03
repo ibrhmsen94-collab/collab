@@ -69,6 +69,7 @@ tablodaki her videoyu **Reel** olarak **zamanla** (hemen paylaşma). Günde 1 no
 | 2026-12-25 | Reels | 12:00 ET | 18:00 | `2026-12-25-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/cikti/2026-12-25/reels-2026-12-25-en.mp4`) | What color is a polar bear's skin? |
 | 2026-12-25 | GTA 6 | 19:00 ET | 01:00 (ertesi gün) | `GTA6-2026-12-25-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/kanallar/gta6/cikti/2026-12-25/reels-2026-12-25-en.mp4`) | Who really made the first GTA? |
 | 2026-12-26 | Reels | 12:00 ET | 18:00 | `2026-12-26-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/cikti/2026-12-26/reels-2026-12-26-en.mp4`) | How many ants live on Earth? |
+| 2026-12-26 | GTA 6 | 19:00 ET | 01:00 (ertesi gün) | `GTA6-2026-12-26-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/kanallar/gta6/cikti/2026-12-26/reels-2026-12-26-en.mp4`) | How many cars are in GTA 6? |
 
 ## Açıklamalar
 ### 2026-12-02 · Reels · 12:00 ET
@@ -1003,4 +1004,19 @@ Source: PNAS (2022), Britannica, AntWiki
 "[Butterfly World] Leafcutter ant macro" — gordon.milligan, CC BY 2.0 (https://www.flickr.com/photos/9858077@N03/8607391660)
 
 #ants #insects #animals #nature #science #facts #dailyfact #reels
+```
+
+### 2026-12-26 · GTA 6 · 19:00 ET
+Video: `GTA6-2026-12-26*-en.mp4` (repo: `projeler/gunluk-reels/kanallar/gta6/cikti/2026-12-26/reels-2026-12-26-en.mp4`)
+
+```
+How many cars are in GTA 6?
+
+GTA V launched with ~251 vehicles and now has 675+ with Online updates. Rockstar gave no GTA 6 total; guides count about 150-300 depending on what they include.
+
+Follow for more ➜
+
+Source: Kotaku, GTABase, OfZenAndComputing
+
+#gta6 #gtavi #rockstargames #gaming #gta #gamingnews
 ```
