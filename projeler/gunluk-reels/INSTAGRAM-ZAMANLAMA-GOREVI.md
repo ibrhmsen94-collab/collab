@@ -43,6 +43,7 @@ tablodaki her videoyu **Reel** olarak **zamanla** (hemen paylaşma). Günde 1 no
 | 2026-12-12 | Reels | 12:00 ET | 18:00 | `2026-12-12-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/cikti/2026-12-12/reels-2026-12-12-en.mp4`) | How much of Earth's water can you drink? |
 | 2026-12-12 | GTA 6 | 19:00 ET | 01:00 (ertesi gün) | `GTA6-2026-12-12-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/kanallar/gta6/cikti/2026-12-12/reels-2026-12-12-en.mp4`) | How big is the GTA 6 map? |
 | 2026-12-13 | Reels | 12:00 ET | 18:00 | `2026-12-13-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/cikti/2026-12-13/reels-2026-12-13-en.mp4`) | Which animal is pregnant for almost 2 years? |
+| 2026-12-13 | GTA 6 | 19:00 ET | 01:00 (ertesi gün) | `GTA6-2026-12-13-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/kanallar/gta6/cikti/2026-12-13/reels-2026-12-13-en.mp4`) | How long is GTA 6's story? |
 
 ## Açıklamalar
 ### 2026-12-02 · Reels · 12:00 ET
@@ -484,4 +485,19 @@ Source: WWF, Britannica, Smithsonian
 "African Elephant, Uganda" — Rod Waddington, CC BY-SA 2.0 (https://www.flickr.com/photos/64607715@N05/16114436352)
 
 #elephant #animals #wildlife #nature #facts #dailyfact #reels
+```
+
+### 2026-12-13 · GTA 6 · 19:00 ET
+Video: `GTA6-2026-12-13*-en.mp4` (repo: `projeler/gunluk-reels/kanallar/gta6/cikti/2026-12-13/reels-2026-12-13-en.mp4`)
+
+```
+How long is GTA 6's story?
+
+A Rockstar developer's GTA 6 run took ~80 hours vs ~50 for RDR2 and ~32 for GTA 5. Reviewers needed 42-115 hours; 100% is estimated at ~200 hours. Mission counts differ between guides (90-107).
+
+Follow for more ➜
+
+Source: TechRadar, IBTimes, GameLeap
+
+#gta6 #gtavi #rockstargames #gaming #gta #gamingnews
 ```
