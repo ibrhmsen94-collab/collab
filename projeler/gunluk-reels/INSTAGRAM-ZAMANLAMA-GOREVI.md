@@ -59,6 +59,7 @@ tablodaki her videoyu **Reel** olarak **zamanla** (hemen paylaşma). Günde 1 no
 | 2026-12-20 | Reels | 12:00 ET | 18:00 | `2026-12-20-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/cikti/2026-12-20/reels-2026-12-20-en.mp4`) | Was the Sahara once green? |
 | 2026-12-20 | GTA 6 | 19:00 ET | 01:00 (ertesi gün) | `GTA6-2026-12-20-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/kanallar/gta6/cikti/2026-12-20/reels-2026-12-20-en.mp4`) | Why is San Andreas still a legend? |
 | 2026-12-21 | Reels | 12:00 ET | 18:00 | `2026-12-21-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/cikti/2026-12-21/reels-2026-12-21-en.mp4`) | Why is today the shortest day? |
+| 2026-12-21 | GTA 6 | 19:00 ET | 01:00 (ertesi gün) | `GTA6-2026-12-21-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/kanallar/gta6/cikti/2026-12-21/reels-2026-12-21-en.mp4`) | How big was GTA IV's launch? |
 
 ## Açıklamalar
 ### 2026-12-02 · Reels · 12:00 ET
@@ -803,4 +804,19 @@ Source: NASA, Britannica, timeanddate
 "Grand Canyon National Park: El Tovar Hotel in Winter 2817" — Grand Canyon NPS, CC BY 2.0 (https://www.flickr.com/photos/50693818@N08/7412241460)
 
 #wintersolstice #winter #earth #space #science #facts #dailyfact #reels
+```
+
+### 2026-12-21 · GTA 6 · 19:00 ET
+Video: `GTA6-2026-12-21*-en.mp4` (repo: `projeler/gunluk-reels/kanallar/gta6/cikti/2026-12-21/reels-2026-12-21-en.mp4`)
+
+```
+How big was GTA IV's launch?
+
+GTA IV (Apr 2008) earned ~$310M on day one and over $500M in week one, a Guinness record then. Metascore 98. GTA 5 made ~$800M day one, RDR2 $725M in 3 days, GTA 6 ~$3.79B day one.
+
+Follow for more ➜
+
+Source: Guinness World Records, GameSpot, Metacritic
+
+#gta6 #gtavi #rockstargames #gaming #gta #gamingnews
 ```
