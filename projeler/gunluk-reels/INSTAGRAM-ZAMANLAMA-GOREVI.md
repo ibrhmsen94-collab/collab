@@ -70,6 +70,7 @@ tablodaki her videoyu **Reel** olarak **zamanla** (hemen paylaşma). Günde 1 no
 | 2026-12-25 | GTA 6 | 19:00 ET | 01:00 (ertesi gün) | `GTA6-2026-12-25-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/kanallar/gta6/cikti/2026-12-25/reels-2026-12-25-en.mp4`) | Who really made the first GTA? |
 | 2026-12-26 | Reels | 12:00 ET | 18:00 | `2026-12-26-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/cikti/2026-12-26/reels-2026-12-26-en.mp4`) | How many ants live on Earth? |
 | 2026-12-26 | GTA 6 | 19:00 ET | 01:00 (ertesi gün) | `GTA6-2026-12-26-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/kanallar/gta6/cikti/2026-12-26/reels-2026-12-26-en.mp4`) | How many cars are in GTA 6? |
+| 2026-12-27 | Reels | 12:00 ET | 18:00 | `2026-12-27-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/cikti/2026-12-27/reels-2026-12-27-en.mp4`) | Where is the tallest waterfall on Earth? |
 
 ## Açıklamalar
 ### 2026-12-02 · Reels · 12:00 ET
@@ -1019,4 +1020,27 @@ Follow for more ➜
 Source: Kotaku, GTABase, OfZenAndComputing
 
 #gta6 #gtavi #rockstargames #gaming #gta #gamingnews
+```
+
+### 2026-12-27 · Reels · 12:00 ET
+Video: `2026-12-27*-en.mp4` (repo: `projeler/gunluk-reels/cikti/2026-12-27/reels-2026-12-27-en.mp4`)
+
+```
+Where is the tallest waterfall on Earth?
+
+Angel Falls in Venezuela drops ~979 m, with an ~807 m uninterrupted plunge, about 19 times taller than Niagara.
+
+Follow for a new fact every day ➜
+
+Source: Britannica, UNESCO
+
+📷
+"Salto Angel (Angel Falls) Venezuela" — benedict.adam, CC BY 2.0 (https://www.flickr.com/photos/54032907@N00/2646362424)
+"Angel Falls, Venezuela" — benedict.adam, CC BY 2.0 (https://www.flickr.com/photos/54032907@N00/2646337426)
+"Angel Falls Venezuela" — Mr.Angelfish, CC BY-SA 4.0 (https://commons.wikimedia.org/w/index.php?curid=93757900)
+"Venezuela - Angel Falls" — melenama, CC BY 2.0 (https://www.flickr.com/photos/21856521@N07/4827196186)
+"Angel Falls from our camp" — davidkjelkerud, CC BY 2.0 (https://www.flickr.com/photos/44132344@N00/219287508)
+"Angel Falls" — aeruginosa, CC BY 2.0 (https://www.flickr.com/photos/94323057@N00/377400310)
+
+#angelfalls #waterfall #venezuela #nature #travel #facts #dailyfact #reels
 ```
