@@ -48,6 +48,7 @@ tablodaki her videoyu **Reel** olarak **zamanla** (hemen paylaşma). Günde 1 no
 | 2026-12-14 | GTA 6 | 19:00 ET | 01:00 (ertesi gün) | `GTA6-2026-12-14-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/kanallar/gta6/cikti/2026-12-14/reels-2026-12-14-en.mp4`) | Does GTA 6 run at 60 fps? |
 | 2026-12-15 | Reels | 12:00 ET | 18:00 | `2026-12-15-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/cikti/2026-12-15/reels-2026-12-15-en.mp4`) | Were you born with more bones? |
 | 2026-12-15 | GTA 6 | 19:00 ET | 01:00 (ertesi gün) | `GTA6-2026-12-15-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/kanallar/gta6/cikti/2026-12-15/reels-2026-12-15-en.mp4`) | How many radio stations does GTA 6 have? |
+| 2026-12-16 | Reels | 12:00 ET | 18:00 | `2026-12-16-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/cikti/2026-12-16/reels-2026-12-16-en.mp4`) | Where is the coldest place ever measured? |
 
 ## Açıklamalar
 ### 2026-12-02 · Reels · 12:00 ET
@@ -580,4 +581,26 @@ Follow for more ➜
 Source: GTABase, KeenGamer, Shacknews
 
 #gta6 #gtavi #rockstargames #gaming #gta #gamingnews
+```
+
+### 2026-12-16 · Reels · 12:00 ET
+Video: `2026-12-16*-en.mp4` (repo: `projeler/gunluk-reels/cikti/2026-12-16/reels-2026-12-16-en.mp4`)
+
+```
+Where is the coldest place ever measured?
+
+Vostok Station recorded −89.2 °C in 1983. Antarctica's ice holds ~70% of the world's fresh water and is ~1.9 km thick on average.
+
+Follow for a new fact every day ➜
+
+Source: WMO, British Antarctic Survey, USGS
+
+📷
+"Mountain Peaks" — NASA/GSFC, public domain
+"Thurston Island" — NASA/GSFC, public domain
+"Thurston Island Calving" — NASA/GSFC, public domain
+"Operation IceBridge Turns Five" — NASA/GSFC, public domain
+"Large Tabular Iceberg, South Atlantic Ocean" — NASA/JSC, public domain
+
+#antarctica #ice #cold #earth #nature #facts #dailyfact #reels
 ```
