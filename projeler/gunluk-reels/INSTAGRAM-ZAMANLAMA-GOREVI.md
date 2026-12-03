@@ -37,6 +37,7 @@ tablodaki her videoyu **Reel** olarak **zamanla** (hemen paylaşma). Günde 1 no
 | 2026-12-09 | Reels | 12:00 ET | 18:00 | `2026-12-09-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/cikti/2026-12-09/reels-2026-12-09-en.mp4`) | Is the Moon drifting away from us? |
 | 2026-12-10 | Reels | 12:00 ET | 18:00 | `2026-12-10-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/cikti/2026-12-10/reels-2026-12-10-en.mp4`) | How old is the sunlight on your face? |
 | 2026-12-09 | GTA 6 | 19:00 ET | 01:00 (ertesi gün) | `GTA6-2026-12-09-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/kanallar/gta6/cikti/2026-12-09/reels-2026-12-09-en.mp4`) | Will GTA 6 win Game of the Year? |
+| 2026-12-10 | GTA 6 | 19:00 ET | 01:00 (ertesi gün) | `GTA6-2026-12-10-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/kanallar/gta6/cikti/2026-12-10/reels-2026-12-10-en.mp4`) | Is GTA 6 the best-reviewed game ever? |
 
 ## Açıklamalar
 ### 2026-12-02 · Reels · 12:00 ET
@@ -362,6 +363,21 @@ GTA 6 leads The Game Awards 2026 with 8 nominations, including Game of the Year,
 Follow for more ➜
 
 Source: VGC, Shacknews, Dot Esports
+
+#gta6 #gtavi #rockstargames #gaming #gta #gamingnews
+```
+
+### 2026-12-10 · GTA 6 · 19:00 ET
+Video: `GTA6-2026-12-10*-en.mp4` (repo: `projeler/gunluk-reels/kanallar/gta6/cikti/2026-12-10/reels-2026-12-10-en.mp4`)
+
+```
+Is GTA 6 the best-reviewed game ever?
+
+GTA 6 scored 99 on Metacritic at launch, tying Zelda: Ocarina of Time for the highest ever. 118 of 147 PS5 reviews were perfect; OpenCritic: 98. Scores may shift as more reviews arrive.
+
+Follow for more ➜
+
+Source: Metacritic via TechPowerUp, GGRecon, Dexerto
 
 #gta6 #gtavi #rockstargames #gaming #gta #gamingnews
 ```
