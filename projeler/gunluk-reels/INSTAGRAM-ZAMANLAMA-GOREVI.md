@@ -67,6 +67,7 @@ tablodaki her videoyu **Reel** olarak **zamanla** (hemen paylaşma). Günde 1 no
 | 2026-12-24 | Reels | 12:00 ET | 18:00 | `2026-12-24-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/cikti/2026-12-24/reels-2026-12-24-en.mp4`) | How many Earths fit inside Jupiter? |
 | 2026-12-24 | GTA 6 | 19:00 ET | 01:00 (ertesi gün) | `GTA6-2026-12-24-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/kanallar/gta6/cikti/2026-12-24/reels-2026-12-24-en.mp4`) | What did Rockstar make before GTA 6? |
 | 2026-12-25 | Reels | 12:00 ET | 18:00 | `2026-12-25-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/cikti/2026-12-25/reels-2026-12-25-en.mp4`) | What color is a polar bear's skin? |
+| 2026-12-25 | GTA 6 | 19:00 ET | 01:00 (ertesi gün) | `GTA6-2026-12-25-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/kanallar/gta6/cikti/2026-12-25/reels-2026-12-25-en.mp4`) | Who really made the first GTA? |
 
 ## Açıklamalar
 ### 2026-12-02 · Reels · 12:00 ET
@@ -963,4 +964,19 @@ Source: WWF, Polar Bears International, IUCN
 "Reflections of a Polar Bear" — Smudge 9000, CC BY-SA 2.0 (https://www.flickr.com/photos/7599112@N08/9545259304)
 
 #polarbear #arctic #animals #nature #facts #dailyfact #reels
+```
+
+### 2026-12-25 · GTA 6 · 19:00 ET
+Video: `GTA6-2026-12-25*-en.mp4` (repo: `projeler/gunluk-reels/kanallar/gta6/cikti/2026-12-25/reels-2026-12-25-en.mp4`)
+
+```
+Who really made the first GTA?
+
+DMA Design (Dundee, 1988) made Lemmings (1991) and the first GTA (1997). Rockstar Games was founded in New York in 1998; DMA became Rockstar North in 2002 and leads GTA development.
+
+Follow for more ➜
+
+Source: Britannica, Rockstar Games
+
+#gta6 #gtavi #rockstargames #gaming #gta #gamingnews
 ```
