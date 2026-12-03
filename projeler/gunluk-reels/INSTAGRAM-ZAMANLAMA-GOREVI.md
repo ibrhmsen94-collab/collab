@@ -66,6 +66,7 @@ tablodaki her videoyu **Reel** olarak **zamanla** (hemen paylaşma). Günde 1 no
 | 2026-12-23 | Reels | 12:00 ET | 18:00 | `2026-12-23-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/cikti/2026-12-23/reels-2026-12-23-en.mp4`) | Which bird can fly backwards? |
 | 2026-12-24 | Reels | 12:00 ET | 18:00 | `2026-12-24-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/cikti/2026-12-24/reels-2026-12-24-en.mp4`) | How many Earths fit inside Jupiter? |
 | 2026-12-24 | GTA 6 | 19:00 ET | 01:00 (ertesi gün) | `GTA6-2026-12-24-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/kanallar/gta6/cikti/2026-12-24/reels-2026-12-24-en.mp4`) | What did Rockstar make before GTA 6? |
+| 2026-12-25 | Reels | 12:00 ET | 18:00 | `2026-12-25-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/cikti/2026-12-25/reels-2026-12-25-en.mp4`) | What color is a polar bear's skin? |
 
 ## Açıklamalar
 ### 2026-12-02 · Reels · 12:00 ET
@@ -939,4 +940,27 @@ Follow for more ➜
 Source: Take-Two via Shacknews, Metacritic, Fortune
 
 #gta6 #gtavi #rockstargames #gaming #gta #gamingnews
+```
+
+### 2026-12-25 · Reels · 12:00 ET
+Video: `2026-12-25*-en.mp4` (repo: `projeler/gunluk-reels/cikti/2026-12-25/reels-2026-12-25-en.mp4`)
+
+```
+What color is a polar bear's skin?
+
+Male polar bears reach ~700 kg. About 26,000 live in the wild. They smell seals ~1.6 km away, and their skin is black under the fur.
+
+Follow for a new fact every day ➜
+
+Source: WWF, Polar Bears International, IUCN
+
+📷
+"Polar Bear" — Noveltyy, CC BY 2.0 (https://www.flickr.com/photos/90872331@N05/8316390382)
+"Polar Bear" — Eric F Savage, CC BY-SA 2.0 (https://www.flickr.com/photos/88541773@N00/2866953134)
+"Polar Bear" — Eric F Savage, CC BY-SA 2.0 (https://www.flickr.com/photos/88541773@N00/2866117435)
+"Polar Bear" — James G. Milles, CC BY 2.0 (https://www.flickr.com/photos/29413243@N00/2019728144)
+"Polar bears, Arctic National Wildlife Refuge" — USFWS Headquarters, CC BY 2.0 (https://www.flickr.com/photos/50838842@N06/8229603479)
+"Reflections of a Polar Bear" — Smudge 9000, CC BY-SA 2.0 (https://www.flickr.com/photos/7599112@N08/9545259304)
+
+#polarbear #arctic #animals #nature #facts #dailyfact #reels
 ```
