@@ -54,6 +54,7 @@ tablodaki her videoyu **Reel** olarak **zamanla** (hemen paylaşma). Günde 1 no
 | 2026-12-17 | GTA 6 | 19:00 ET | 01:00 (ertesi gün) | `GTA6-2026-12-17-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/kanallar/gta6/cikti/2026-12-17/reels-2026-12-17-en.mp4`) | How did GTA start? |
 | 2026-12-18 | Reels | 12:00 ET | 18:00 | `2026-12-18-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/cikti/2026-12-18/reels-2026-12-18-en.mp4`) | How many bones are in a giraffe's neck? |
 | 2026-12-18 | GTA 6 | 19:00 ET | 01:00 (ertesi gün) | `GTA6-2026-12-18-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/kanallar/gta6/cikti/2026-12-18/reels-2026-12-18-en.mp4`) | Which game made GTA 3D? |
+| 2026-12-19 | Reels | 12:00 ET | 18:00 | `2026-12-19-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/cikti/2026-12-19/reels-2026-12-19-en.mp4`) | What is older than trees? |
 
 ## Açıklamalar
 ### 2026-12-02 · Reels · 12:00 ET
@@ -699,4 +700,27 @@ Follow for more ➜
 Source: Britannica, Metacritic, GameSpot (Take-Two 2011)
 
 #gta6 #gtavi #rockstargames #gaming #gta #gamingnews
+```
+
+### 2026-12-19 · Reels · 12:00 ET
+Video: `2026-12-19*-en.mp4` (repo: `projeler/gunluk-reels/cikti/2026-12-19/reels-2026-12-19-en.mp4`)
+
+```
+What is older than trees?
+
+Sharks appeared ~450 million years ago, before trees. Over 500 species are known; the whale shark can reach ~18 m.
+
+Follow for a new fact every day ➜
+
+Source: Natural History Museum, Smithsonian, Britannica
+
+📷
+"SeaWorld - Sharks Underwater Grill" — hyku, CC BY 2.0 (https://www.flickr.com/photos/12734746@N00/357829283)
+"SeaWorld - Sharks Underwater Grill" — hyku, CC BY 2.0 (https://www.flickr.com/photos/12734746@N00/357825869)
+"SeaWorld - Sharks Underwater Grill" — hyku, CC BY 2.0 (https://www.flickr.com/photos/12734746@N00/357829558)
+"SeaWorld - Sharks Underwater Grill" — hyku, CC BY 2.0 (https://www.flickr.com/photos/12734746@N00/357825266)
+"SeaWorld - Sharks Underwater Grill" — hyku, CC BY 2.0 (https://www.flickr.com/photos/12734746@N00/357828518)
+"SeaWorld - Sharks Underwater Grill" — hyku, CC BY 2.0 (https://www.flickr.com/photos/12734746@N00/357831115)
+
+#sharks #ocean #animals #nature #facts #dailyfact #reels
 ```
