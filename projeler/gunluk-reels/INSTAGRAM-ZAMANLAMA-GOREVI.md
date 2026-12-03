@@ -63,6 +63,7 @@ tablodaki her videoyu **Reel** olarak **zamanla** (hemen paylaşma). Günde 1 no
 | 2026-12-22 | Reels | 12:00 ET | 18:00 | `2026-12-22-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/cikti/2026-12-22/reels-2026-12-22-en.mp4`) | How deep can a penguin dive? |
 | 2026-12-22 | GTA 6 | 19:00 ET | 01:00 (ertesi gün) | `GTA6-2026-12-22-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/kanallar/gta6/cikti/2026-12-22/reels-2026-12-22-en.mp4`) | How did GTA 5 make $1 billion so fast? |
 | 2026-12-23 | GTA 6 | 19:00 ET | 01:00 (ertesi gün) | `GTA6-2026-12-23-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/kanallar/gta6/cikti/2026-12-23/reels-2026-12-23-en.mp4`) | Where is GTA 6 Online? |
+| 2026-12-23 | Reels | 12:00 ET | 18:00 | `2026-12-23-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/cikti/2026-12-23/reels-2026-12-23-en.mp4`) | Which bird can fly backwards? |
 
 ## Açıklamalar
 ### 2026-12-02 · Reels · 12:00 ET
@@ -875,4 +876,27 @@ Follow for more ➜
 Source: Rockstar Newswire, GamesRadar
 
 #gta6 #gtavi #rockstargames #gaming #gta #gamingnews
+```
+
+### 2026-12-23 · Reels · 12:00 ET
+Video: `2026-12-23*-en.mp4` (repo: `projeler/gunluk-reels/cikti/2026-12-23/reels-2026-12-23-en.mp4`)
+
+```
+Which bird can fly backwards?
+
+Hummingbirds beat their wings up to ~80 times per second, their hearts top 1,200 beats per minute, and the bee hummingbird weighs ~2 g.
+
+Follow for a new fact every day ➜
+
+Source: Britannica, Smithsonian, Audubon
+
+📷
+"Hummingbird" — AnnCam, CC BY 2.0 (https://www.flickr.com/photos/90994070@N00/4700774401)
+"Hummingbird" — AcrylicArtist, CC BY 2.0 (https://www.flickr.com/photos/50898682@N07/7673337672)
+"Booted Racket-tail Hummingbird (Female)" — Andy Morffew, CC BY 2.0 (https://www.flickr.com/photos/66020093@N03/42752738251)
+"Hummingbird" — szeke, CC BY-SA 2.0 (https://www.flickr.com/photos/43355249@N00/46505247075)
+"Anna's Hummingbird" — Becky Matsubara, CC BY 2.0 (https://www.flickr.com/photos/130819719@N05/25419266637)
+"Volcano Hummingbird (Selasphorus flammula) landing" — Chris Jimenez - Take Me To The Wild, CC BY-SA 2.0 (https://www.flickr.com/photos/53366290@N08/15314993766)
+
+#hummingbird #birds #animals #nature #facts #dailyfact #reels
 ```
