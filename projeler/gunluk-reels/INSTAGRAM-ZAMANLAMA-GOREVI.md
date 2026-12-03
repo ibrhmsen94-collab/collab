@@ -71,6 +71,7 @@ tablodaki her videoyu **Reel** olarak **zamanla** (hemen paylaşma). Günde 1 no
 | 2026-12-26 | Reels | 12:00 ET | 18:00 | `2026-12-26-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/cikti/2026-12-26/reels-2026-12-26-en.mp4`) | How many ants live on Earth? |
 | 2026-12-26 | GTA 6 | 19:00 ET | 01:00 (ertesi gün) | `GTA6-2026-12-26-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/kanallar/gta6/cikti/2026-12-26/reels-2026-12-26-en.mp4`) | How many cars are in GTA 6? |
 | 2026-12-27 | Reels | 12:00 ET | 18:00 | `2026-12-27-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/cikti/2026-12-27/reels-2026-12-27-en.mp4`) | Where is the tallest waterfall on Earth? |
+| 2026-12-27 | GTA 6 | 19:00 ET | 01:00 (ertesi gün) | `GTA6-2026-12-27-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/kanallar/gta6/cikti/2026-12-27/reels-2026-12-27-en.mp4`) | Was Trailer 2 bigger than Trailer 1? |
 
 ## Açıklamalar
 ### 2026-12-02 · Reels · 12:00 ET
@@ -1043,4 +1044,19 @@ Source: Britannica, UNESCO
 "Angel Falls" — aeruginosa, CC BY 2.0 (https://www.flickr.com/photos/94323057@N00/377400310)
 
 #angelfalls #waterfall #venezuela #nature #travel #facts #dailyfact #reels
+```
+
+### 2026-12-27 · GTA 6 · 19:00 ET
+Video: `GTA6-2026-12-27*-en.mp4` (repo: `projeler/gunluk-reels/kanallar/gta6/cikti/2026-12-27/reels-2026-12-27-en.mp4`)
+
+```
+Was Trailer 2 bigger than Trailer 1?
+
+Rockstar says GTA 6 Trailer 2 (May 2025) hit 475M views across platforms in 24 hours, beating Deadpool & Wolverine's 365M. On YouTube alone it got ~75M, short of Trailer 1's 90.4M record.
+
+Follow for more ➜
+
+Source: Rockstar via TechRadar, Hollywood Reporter, TweakTown
+
+#gta6 #gtavi #rockstargames #gaming #gta #gamingnews
 ```
