@@ -77,6 +77,7 @@ tablodaki her videoyu **Reel** olarak **zamanla** (hemen paylaşma). Günde 1 no
 | 2026-12-28 | GTA 6 | 19:00 ET | 01:00 (ertesi gün) | `GTA6-2026-12-28-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/kanallar/gta6/cikti/2026-12-28/reels-2026-12-28-en.mp4`) | What a year for GTA 6 |
 | 2026-12-29 | GTA 6 | 19:00 ET | 01:00 (ertesi gün) | `GTA6-2026-12-29-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/kanallar/gta6/cikti/2026-12-29/reels-2026-12-29-en.mp4`) | When is GTA 6 coming to PC? |
 | 2026-12-30 | Reels | 12:00 ET | 18:00 | `2026-12-30-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/cikti/2026-12-30/reels-2026-12-30-en.mp4`) | Why can't you sink in the Dead Sea? |
+| 2026-12-31 | Reels | 12:00 ET | 18:00 | `2026-12-31-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/cikti/2026-12-31/reels-2026-12-31-en.mp4`) | How far did you travel this year? |
 
 ## Açıklamalar
 ### 2026-12-02 · Reels · 12:00 ET
@@ -1163,4 +1164,27 @@ Source: Britannica, NASA Earth Observatory
 "Dead Sea Salts" — TheBoth, CC BY 2.0 (https://www.flickr.com/photos/7503706@N06/6979209436)
 
 #deadsea #travel #earth #nature #science #facts #dailyfact #reels
+```
+
+### 2026-12-31 · Reels · 12:00 ET
+Video: `2026-12-31*-en.mp4` (repo: `projeler/gunluk-reels/cikti/2026-12-31/reels-2026-12-31-en.mp4`)
+
+```
+How far did you travel this year?
+
+Earth travels ~940 million km around the Sun each year at ~107,000 km/h. A lap takes ~365 days 6 hours, which is why we have leap years.
+
+Follow for a new fact every day ➜
+
+Source: NASA, Britannica
+
+📷
+"Most Amazing High Definition Image of Earth - Blue Marble 2012" — NASA/GSFC, public domain
+"NASA Blue Marble 2007 West" — NASA/GSFC, public domain
+"Eastern Hemisphere - Blue Marble 2012" — NASA/GSFC, public domain
+"NASA Blue Marble 2007 East" — NASA/GSFC, public domain
+"Black Marble - City Lights 2012" — NASA/GSFC, public domain
+"Black Marble - City Lights 2012 [hd animation]" — NASA/GSFC, public domain
+
+#newyear #earth #space #astronomy #science #facts #dailyfact #reels
 ```
