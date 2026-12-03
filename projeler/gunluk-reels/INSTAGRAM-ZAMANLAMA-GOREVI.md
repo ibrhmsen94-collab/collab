@@ -72,6 +72,7 @@ tablodaki her videoyu **Reel** olarak **zamanla** (hemen paylaşma). Günde 1 no
 | 2026-12-26 | GTA 6 | 19:00 ET | 01:00 (ertesi gün) | `GTA6-2026-12-26-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/kanallar/gta6/cikti/2026-12-26/reels-2026-12-26-en.mp4`) | How many cars are in GTA 6? |
 | 2026-12-27 | Reels | 12:00 ET | 18:00 | `2026-12-27-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/cikti/2026-12-27/reels-2026-12-27-en.mp4`) | Where is the tallest waterfall on Earth? |
 | 2026-12-27 | GTA 6 | 19:00 ET | 01:00 (ertesi gün) | `GTA6-2026-12-27-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/kanallar/gta6/cikti/2026-12-27/reels-2026-12-27-en.mp4`) | Was Trailer 2 bigger than Trailer 1? |
+| 2026-12-28 | Reels | 12:00 ET | 18:00 | `2026-12-28-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/cikti/2026-12-28/reels-2026-12-28-en.mp4`) | Where is a day longer than a year? |
 
 ## Açıklamalar
 ### 2026-12-02 · Reels · 12:00 ET
@@ -1059,4 +1060,27 @@ Follow for more ➜
 Source: Rockstar via TechRadar, Hollywood Reporter, TweakTown
 
 #gta6 #gtavi #rockstargames #gaming #gta #gamingnews
+```
+
+### 2026-12-28 · Reels · 12:00 ET
+Video: `2026-12-28*-en.mp4` (repo: `projeler/gunluk-reels/cikti/2026-12-28/reels-2026-12-28-en.mp4`)
+
+```
+Where is a day longer than a year?
+
+Venus spins once every ~243 Earth days but orbits the Sun in ~225, so its day is longer than its year. Its surface tops 460 °C, and it spins backwards.
+
+Follow for a new fact every day ➜
+
+Source: NASA, ESA
+
+📷
+"Morning Star" — NASA/JPL, public domain
+"Four Views of Venus High Pass Filter" — NASA/JPL, public domain
+"Venus - Multiple Views of High-level Clouds" — NASA/JPL, public domain
+"Venus Cloud Tops Viewed by Hubble" — NASA/JPL, public domain
+"Venus - Simple Cylindrical Map of Surface Western Half" — NASA/JPL, public domain
+"Toxic Wasteland or Lush Paradise? Artist Concept" — NASA/JPL, public domain
+
+#venus #space #planets #astronomy #science #facts #dailyfact #reels
 ```
