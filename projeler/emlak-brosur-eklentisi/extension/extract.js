@@ -35,7 +35,10 @@
       const el = [...doc.querySelectorAll('[class*="price" i],[id*="price" i],[class*="preis" i],[class*="fiyat" i],[data-testid*="price" i]')].find((e) => /\d/.test(e.textContent));
       const src = el ? clean(el.textContent) : text;
       const m = src.match(/(€|EUR|CHF|£|\$|₺|TL)\s?(\d{1,3}(?:[.,'  ]\d{3})+|\d{4,})|(\d{1,3}(?:[.,'  ]\d{3})+|\d{4,})(?:,-)?\s?(€|EUR|CHF|£|\$|₺|TL)/);
-      if (m) { price = (m[2] || m[3]).replace(/[\s ']/g, '.'); currency = m[1] || m[4]; }
+      if (m) { price = (m[2] || m[3]).replace(/[\s\u00a0']/g, '.'); currency = m[1] || m[4]; }
+      // "€ 1,2 Mio." / "2.5 Millionen" / "1,5 milyon"
+      const mm = src.match(/(€|EUR|CHF|£|\$|₺|TL)?\s?(\d+(?:[.,]\d+)?)\s?(Mio\.?|Millionen|Million|milyon|million|M)(?![a-z])\s?(€|EUR|CHF|£|\$|₺|TL)?/i);
+      if (mm && (mm[1] || mm[4] || !price)) { price = String(Math.round(Number(mm[2].replace(',', '.')) * 1e6)); currency = mm[1] || mm[4] || currency; }
     }
     const curMap = { '€': 'EUR', '$': 'USD', '£': 'GBP', '₺': 'TRY', TL: 'TRY' };
     currency = curMap[currency] || currency || '';
@@ -47,7 +50,7 @@
 
     // Görseller
     const imgs = [];
-    const add = (u) => { const a = abs(u); if (a && !imgs.includes(a) && !/\.svg(\?|$)|logo|icon|sprite|avatar|placeholder/i.test(a)) imgs.push(a); };
+    const add = (u) => { if (!u || typeof u !== "string") return; const a = abs(u); if (!a || imgs.includes(a)) return; const path = new URL(a).pathname; if (!/\.svg$|(^|[\/_.-])(logo|icons?|sprite|avatar|placeholder)([\/_.-]|$)/i.test(path)) imgs.push(a); };
     const ldImg = pick((n) => n.image || n.photo);
     (Array.isArray(ldImg) ? ldImg : [ldImg]).forEach((i) => add(typeof i === 'object' && i ? i.url || i.contentUrl : i));
     doc.querySelectorAll('meta[property="og:image"],meta[property="og:image:url"]').forEach((m) => add(m.content));

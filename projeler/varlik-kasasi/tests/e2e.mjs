@@ -98,6 +98,7 @@ try {
 
   // yedeği geri yükle (dialog parolası secret-pass-1)
   await page.setInputFiles('#backupIn', backupPath);
+  await page.fill('dialog input', 'secret-pass-1'); await page.click('dialog .primary');
   await page.getByText('Backup restored.', { exact: false }).waitFor(); ok('yedek geri yüklendi');
 
   // mobil

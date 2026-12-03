@@ -19,7 +19,7 @@ async function main() {
   root.innerHTML = `
   <form id="f">
     ${field('title', d.title)}
-    <div class="two">${field('price', d.price)}<label>${u.currency}<select name="currency">${['EUR', 'CHF', 'GBP', 'USD', 'TRY', 'AED'].map((c) => `<option ${c === (d.currency || 'EUR') ? 'selected' : ''}>${c}</option>`).join('')}</select></label></div>
+    <div class="two">${field('price', d.price)}<label>${u.currency}<select name="currency">${[...new Set(['EUR', 'CHF', 'GBP', 'USD', 'TRY', 'AED', ...(/^[A-Z]{3}$/.test(d.currency || '') ? [d.currency] : [])])].map((c) => `<option ${c === (d.currency || 'EUR') ? 'selected' : ''}>${c}</option>`).join('')}</select></label></div>
     <label class="check"><input type="checkbox" name="hidePrice" ${brand.hidePrice ? 'checked' : ''}> ${u.hidePrice}</label>
     ${field('address', d.address)}
     <div class="four">${field('area', d.area)}${field('rooms', d.rooms)}${field('bedrooms', d.bedrooms)}${field('bathrooms', d.bathrooms)}</div>

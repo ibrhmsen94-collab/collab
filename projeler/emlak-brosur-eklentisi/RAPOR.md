@@ -15,12 +15,19 @@ Analizdeki #33: emlak danışmanları için Chrome MV3 eklentisi. Açık olan il
   - Tüm metinlerin HTML'i kaçışlanır, yalnızca http(s) görsel adreslerine izin verilir, renk değeri doğrulanır.
 
 ## Test
-`npm test` → 8/8 uçtan uca adım geçti:
+`npm test` → 10/10 uçtan uca adım geçti:
 - İki farklı ilan yapısından veri çıkarma
 - Popup → broşür akışı
 - PDF'in tam 2 sayfa olması
 - Noir şablon, fiyat gizleme, XSS denemesi
 - Eklentinin gerçek Chromium'a hatasız yüklenmesi
+
+## Denetim (denetci) sonrası düzeltmeler
+- Listede olmayan para birimi (SEK, PLN, CAD…) artık sessizce EUR'ya dönmüyor.
+- "€ 4,2 Mio." / "Millionen" / "milyon" fiyatları doğru okunuyor. Fiyat ayrıştırma yerel biçimleri tanıyor.
+- Logo/ikon filtresi yalnızca dosya yoluna bakıyor; "silicon" gibi adlar içeren gerçek fotoğraflar artık atılmıyor.
+- Sayfa adresinin görsel diye alınması hatası giderildi.
+- Kullanılmayan "orijinal ilan" etiketi kaldırıldı.
 
 ## Paket
 `npm run zip` → `listing-brochure.zip` (Chrome Web Store'a yüklenecek dosya).

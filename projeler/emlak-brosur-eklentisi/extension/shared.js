@@ -1,7 +1,7 @@
 export const L = {
-  en: { price: 'Price', area: 'Living area', rooms: 'Rooms', bedrooms: 'Bedrooms', bathrooms: 'Bathrooms', contact: 'Your contact', onRequest: 'Price on request', listing: 'Original listing', features: 'The property' },
-  tr: { price: 'Fiyat', area: 'Yaşam alanı', rooms: 'Oda', bedrooms: 'Yatak odası', bathrooms: 'Banyo', contact: 'İletişim', onRequest: 'Fiyat talep üzerine', listing: 'Orijinal ilan', features: 'Mülk hakkında' },
-  de: { price: 'Kaufpreis', area: 'Wohnfläche', rooms: 'Zimmer', bedrooms: 'Schlafzimmer', bathrooms: 'Badezimmer', contact: 'Ihr Ansprechpartner', onRequest: 'Preis auf Anfrage', listing: 'Originalinserat', features: 'Objektbeschreibung' },
+  en: { price: 'Price', area: 'Living area', rooms: 'Rooms', bedrooms: 'Bedrooms', bathrooms: 'Bathrooms', contact: 'Your contact', onRequest: 'Price on request', features: 'The property' },
+  tr: { price: 'Fiyat', area: 'Yaşam alanı', rooms: 'Oda', bedrooms: 'Yatak odası', bathrooms: 'Banyo', contact: 'İletişim', onRequest: 'Fiyat talep üzerine', features: 'Mülk hakkında' },
+  de: { price: 'Kaufpreis', area: 'Wohnfläche', rooms: 'Zimmer', bedrooms: 'Schlafzimmer', bathrooms: 'Badezimmer', contact: 'Ihr Ansprechpartner', onRequest: 'Preis auf Anfrage', features: 'Objektbeschreibung' },
 };
 export const UI = {
   en: { extracting: 'Reading listing…', noData: 'Could not read this page. Open a property listing and try again.', title: 'Title', price: 'Price', currency: 'Currency', address: 'Address', area: 'Area (m²)', rooms: 'Rooms', bedrooms: 'Bedrooms', bathrooms: 'Bathrooms', description: 'Description', images: 'Photos (select up to 8, first = cover)', template: 'Design', language: 'Brochure language', brand: 'Your branding', agent: 'Agent name', agency: 'Agency', phone: 'Phone', email: 'E-mail', web: 'Website', accent: 'Accent colour', create: 'Create brochure', hidePrice: 'Hide price ("on request")', t_classic: 'Classic ivory', t_noir: 'Noir', t_minimal: 'Minimal white' },
@@ -9,9 +9,13 @@ export const UI = {
   de: { extracting: 'Inserat wird gelesen…', noData: 'Diese Seite konnte nicht gelesen werden. Öffnen Sie ein Immobilieninserat und versuchen Sie es erneut.', title: 'Titel', price: 'Preis', currency: 'Währung', address: 'Adresse', area: 'Fläche (m²)', rooms: 'Zimmer', bedrooms: 'Schlafzimmer', bathrooms: 'Badezimmer', description: 'Beschreibung', images: 'Fotos (bis zu 8, erstes = Titelbild)', template: 'Design', language: 'Sprache des Exposés', brand: 'Ihr Branding', agent: 'Name', agency: 'Maklerbüro', phone: 'Telefon', email: 'E-Mail', web: 'Website', accent: 'Akzentfarbe', create: 'Exposé erstellen', hidePrice: 'Preis ausblenden („auf Anfrage“)', t_classic: 'Klassisch Elfenbein', t_noir: 'Noir', t_minimal: 'Minimal Weiß' },
 };
 export const uiLang = () => { const l = (globalThis.navigator?.language || 'en').slice(0, 2); return UI[l] ? l : 'en'; };
-export function parsePrice(s) {
-  const t = String(s || '').trim().replace(/[.,]\d{1,2}$/, '');
-  const n = Number(t.replace(/\D/g, ''));
+// "1.250.000", "1,250,000.00", "2 450 000", "1,2 Mio" (popup'ta milyon çarpanı uygulanmış olur)
+export function parsePrice(v) {
+  let s = String(v || '').replace(/[\s\u00a0'’]/g, '').replace(/[^\d.,]/g, '');
+  const ld = s.lastIndexOf('.'), lc = s.lastIndexOf(',');
+  if (ld > -1 && lc > -1) { const dec = ld > lc ? '.' : ','; s = s.split(dec === '.' ? ',' : '.').join('').replace(dec, '.'); }
+  else if (ld > -1 || lc > -1) { const sep = ld > -1 ? '.' : ','; const p = s.split(sep); s = p.length > 2 || p[1].length === 3 ? p.join('') : p.join('.'); }
+  const n = Math.round(Number(s));
   return Number.isFinite(n) && n > 0 ? n : null;
 }
 export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));

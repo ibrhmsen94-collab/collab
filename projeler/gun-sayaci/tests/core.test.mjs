@@ -58,3 +58,19 @@ test('check-in: dün biten seyahati uzatır, yoksa yeni açar', () => {
 test('geçersiz kayıtlar yok sayılır', () => {
   assert.deepEqual(C.daysByCountry([{ country: 'DE', from: 'x' }, { country: 'DE', from: '2026-02-02', to: '2026-02-01' }], 2026, T), {});
 });
+
+test('check-in: başka ülkedeki devam eden seyahat kapanır, aynı ülkedeki devam eden açık kalır', () => {
+  let trips = [{ id: '1', country: 'TR', from: '2026-11-01', to: '' }];
+  trips = C.checkIn(trips, 'DE', T, () => 'n');
+  assert.equal(trips[0].to, T);
+  assert.deepEqual(C.daysByCountry(trips, 2026, '2026-12-31'), { TR: 33, DE: 1 });
+  const again = C.checkIn([{ id: '2', country: 'DE', from: '2026-11-01', to: '' }], 'DE', T, () => 'z');
+  assert.equal(again.length, 1); assert.equal(again[0].to, '');
+});
+test('geçersiz takvim tarihleri ve çok eski tarihler reddedilir; uzun seyahat hızlı', () => {
+  assert.equal(C.valid('2023-02-29'), false); assert.equal(C.valid('2024-02-29'), true); assert.equal(C.valid('2024-02-30'), false); assert.equal(C.valid('0001-01-01'), false);
+  const t0 = Date.now();
+  C.schengenStatus([{ country: 'DE', from: '1900-01-01', to: '' }], T);
+  C.daysByCountry([{ country: 'DE', from: '1900-01-01', to: '' }], 2026, T);
+  assert.ok(Date.now() - t0 < 500);
+});

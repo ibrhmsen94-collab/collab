@@ -6,7 +6,7 @@ const DAY = 86400000;
 export const toDate = (s) => new Date(s + 'T00:00:00Z');
 export const iso = (d) => d.toISOString().slice(0, 10);
 export const addDays = (s, n) => iso(new Date(toDate(s).getTime() + n * DAY));
-export const valid = (s) => /^\d{4}-\d{2}-\d{2}$/.test(s || '') && !isNaN(toDate(s));
+export const valid = (s) => /^\d{4}-\d{2}-\d{2}$/.test(s || '') && s >= '1900-01-01' && !isNaN(toDate(s)) && iso(toDate(s)) === s;
 export function todayISO(now = new Date()) {
   return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
 }
@@ -15,13 +15,14 @@ export function todayISO(now = new Date()) {
 export function tripEnd(trip, today) { return trip.to && valid(trip.to) ? trip.to : today; }
 
 /** Map<tarih, Set<ülke>> */
-export function presence(trips, today) {
+export function presence(trips, today, lo = '0000-01-01', hi = '9999-12-31') {
   const map = new Map();
   for (const tr of trips) {
     if (!valid(tr.from)) continue;
-    const end = tripEnd(tr, today);
-    if (end < tr.from) continue;
-    for (let d = tr.from; d <= end; d = addDays(d, 1)) {
+    const end = tripEnd(tr, today) < hi ? tripEnd(tr, today) : hi;
+    const start = tr.from > lo ? tr.from : lo;
+    if (end < start) continue;
+    for (let d = start; d <= end; d = addDays(d, 1)) {
       if (!map.has(d)) map.set(d, new Set());
       map.get(d).add(tr.country);
     }
@@ -31,8 +32,7 @@ export function presence(trips, today) {
 
 export function daysByCountry(trips, year, today) {
   const out = {};
-  for (const [d, set] of presence(trips, today)) {
-    if (d.slice(0, 4) !== String(year)) continue;
+  for (const [d, set] of presence(trips, today, `${year}-01-01`, `${year}-12-31`)) {
     for (const c of set) out[c] = (out[c] || 0) + 1;
   }
   return out;
@@ -51,12 +51,12 @@ export function usedOn(days, ref) {
   return n;
 }
 export function schengenStatus(trips, today) {
-  const used = usedOn(schengenDays(presence(trips, today)), today);
+  const used = usedOn(schengenDays(presence(trips, today, addDays(today, -179), today)), today);
   return { used, remaining: Math.max(0, 90 - used), overstay: used > 90 };
 }
 /** entry tarihinde girilirse kesintisiz kalınabilecek son gün (null = giriş günü bile aşar) */
 export function maxStayUntil(trips, entry, today) {
-  const days = schengenDays(presence(trips, today));
+  const days = schengenDays(presence(trips, today, addDays(entry < today ? entry : today, -180), addDays(entry > today ? entry : today, 181)));
   let last = null;
   for (let k = 0; k < 181; k++) {
     const d = addDays(entry, k);
@@ -68,7 +68,7 @@ export function maxStayUntil(trips, entry, today) {
 }
 /** Kullanım bir gün azalıyor mu? İleride ilk kez "kalan > 0" olacağı gün (şu an 0 ise) */
 export function nextFreeDay(trips, today) {
-  const days = schengenDays(presence(trips, today));
+  const days = schengenDays(presence(trips, today, addDays(today, -180), today));
   for (let k = 1; k <= 180; k++) {
     const d = addDays(today, k);
     if (usedOn(days, d) < 90) return d;
@@ -83,10 +83,19 @@ export function residencyAlerts(byCountry, warnAt = 150, limit = 183) {
     .sort((a, b) => b.days - a.days);
 }
 
-/** "Bugün buradayım": aynı ülkede dün/bugün biten seyahati uzatır, yoksa yeni seyahat açar */
+/** "Bugün buradayım": aynı ülkedeki devam eden/dün-bugün biten seyahati sürdürür, yoksa yeni açar.
+ *  Başka ülkelerde devam eden seyahatler bugün (çıkış günü) kapatılır. */
 export function checkIn(trips, country, today, idGen) {
   const yesterday = addDays(today, -1);
-  const open = trips.find((t) => t.country === country && (!t.to || t.to === today || t.to === yesterday) && t.from <= today);
-  if (open) return trips.map((t) => (t === open ? { ...t, to: today } : t));
-  return [...trips, { id: idGen(), country, from: today, to: today }];
+  let found = false;
+  const out = trips.map((t) => {
+    if (!valid(t.from) || t.from > today) return t;
+    if (t.country === country && !found && (!t.to || t.to === today || t.to === yesterday)) {
+      found = true;
+      return t.to ? { ...t, to: today } : t;
+    }
+    if (t.country !== country && !t.to) return { ...t, to: today };
+    return t;
+  });
+  return found ? out : [...out, { id: idGen(), country, from: today, to: today }];
 }

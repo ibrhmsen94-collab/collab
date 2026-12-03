@@ -2,11 +2,28 @@
 export const TYPES = ['watch', 'wine', 'art', 'car', 'jewelry', 'other'];
 const DAY = 86400000;
 
-const num = (v) => {
+// Yerel biçimli sayılar: "1.200,50", "1,200.50", "1 200", "12,5", "€ 9.800"
+export function parseNumber(v) {
+  if (typeof v === 'number') return Number.isFinite(v) ? v : NaN;
   if (v === '' || v === null || v === undefined) return NaN;
-  const n = Number(String(v).replace(',', '.'));
+  let s = String(v).replace(/[\s\u00a0'’]/g, '').replace(/[^\d.,-]/g, '');
+  if (!/\d/.test(s)) return NaN;
+  const lastDot = s.lastIndexOf('.'), lastComma = s.lastIndexOf(',');
+  if (lastDot > -1 && lastComma > -1) {
+    const dec = lastDot > lastComma ? '.' : ',';
+    s = s.split(dec === '.' ? ',' : '.').join('').replace(dec, '.');
+  } else {
+    const sep = lastDot > -1 ? '.' : lastComma > -1 ? ',' : null;
+    if (sep) {
+      const parts = s.split(sep);
+      const thousands = parts.length > 2 || (parts[1].length === 3 && parts[0].replace('-', '').length >= 1);
+      s = thousands ? parts.join('') : parts.join('.');
+    }
+  }
+  const n = Number(s);
   return Number.isFinite(n) ? n : NaN;
-};
+}
+const num = parseNumber;
 const or0 = (n) => (Number.isFinite(n) ? n : 0);
 
 export function parseDate(s) {
@@ -126,7 +143,8 @@ export function parseCSV(text) {
 
 const CSV_FIELDS = ['id', 'type', 'name', 'brand', 'reference', 'serial', 'purchaseDate', 'purchasePrice', 'currentValue', 'insuredValue', 'insuranceRenewal', 'nextService', 'vintage', 'quantity', 'drinkFrom', 'drinkTo', 'location', 'heir', 'notes'];
 const esc = (v) => {
-  const s = v === undefined || v === null ? '' : String(v);
+  let s = v === undefined || v === null ? '' : String(v);
+  if (/^[=+\-@\t\r]/.test(s) && !/^-?\d+([.,]\d+)?$/.test(s)) s = "'" + s; // formül enjeksiyonunu önle
   return /[",\n\r;]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
 };
 export function toCSV(items) {
@@ -164,12 +182,30 @@ export function importRows(rows, defaultType = 'wine', idGen = uid) {
       }
       if (!it.name) return null;
       it.type = TYPES.includes(it.type) ? it.type : defaultType;
+      for (const f of ['purchasePrice', 'currentValue', 'insuredValue', 'quantity']) if (it[f] !== undefined) { const n = num(it[f]); it[f] = Number.isFinite(n) ? n : ''; }
       if (it.vintage === '1001') it.vintage = 'NV'; // CellarTracker NV kodu
       for (const f of ['drinkFrom', 'drinkTo']) if (it[f] === '9999') delete it[f];
       it.id = idGen();
       return it;
     })
     .filter(Boolean);
+}
+
+/** Dışarıdan gelen (yedek) veriyi doğrular ve temizler */
+export function sanitizeData(d) {
+  const items = (Array.isArray(d?.items) ? d.items : [])
+    .filter((x) => x && typeof x === 'object' && typeof x.name === 'string')
+    .map((x) => {
+      const it = {};
+      for (const [k, v] of Object.entries(x)) if (/^[A-Za-z]{1,30}$/.test(k) && (v === null || ['string', 'number', 'boolean'].includes(typeof v))) it[k] = v;
+      it.id = typeof x.id === 'string' && /^[\w-]{1,40}$/.test(x.id) ? x.id : uid();
+      it.type = TYPES.includes(x.type) ? x.type : 'other';
+      it.photos = Array.isArray(x.photos) ? x.photos.filter((p) => typeof p === 'string' && /^data:image\/(jpeg|png|webp);base64,/.test(p)).slice(0, 6) : [];
+      it.valueHistory = Array.isArray(x.valueHistory) ? x.valueHistory.filter((h) => h && /^\d{4}-\d{2}-\d{2}$/.test(h.date) && Number.isFinite(h.value)).map((h) => ({ date: h.date, value: h.value })) : [];
+      return it;
+    });
+  const st = d?.settings && typeof d.settings === 'object' ? d.settings : {};
+  return { items, settings: { currency: ['EUR', 'USD', 'CHF', 'GBP', 'TRY'].includes(st.currency) ? st.currency : 'EUR', owner: typeof st.owner === 'string' ? st.owner.slice(0, 120) : '' } };
 }
 
 export function uid() {
@@ -189,7 +225,7 @@ export function unb64(str) {
   for (let i = 0; i < s.length; i++) out[i] = s.charCodeAt(i);
   return out;
 }
-export const KDF_ITER = 310000;
+export const KDF_ITER = 600000; // OWASP 2023+ önerisi (PBKDF2-SHA256)
 export async function deriveKey(pass, salt, iterations = KDF_ITER) {
   const c = globalThis.crypto.subtle;
   const base = await c.importKey('raw', enc.encode(pass), 'PBKDF2', false, ['deriveKey']);
@@ -208,6 +244,7 @@ export async function createVault(data, pass) {
 export async function openVault(blob, pass) {
   if (!blob || blob.app !== 'varlik-kasasi') throw new Error('format');
   const salt = unb64(blob.salt), iter = blob.iter || KDF_ITER;
+  if (!Number.isInteger(iter) || iter < 100000 || iter > 5000000) throw new Error('format');
   const key = await deriveKey(pass, salt, iter);
   let pt;
   try {

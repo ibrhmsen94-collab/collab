@@ -103,3 +103,6 @@ nav button { white-space: nowrap; border-color: transparent; font-size: .9rem; }
   .view { padding: 0; max-width: none; } .report { border: 0; padding: 0; }
   tr { break-inside: avoid; }
 }
+
+.dlg { border: 1px solid var(--line); border-radius: 16px; background: var(--surface); color: var(--ink); padding: 1.2rem; width: min(360px, calc(100% - 32px)); }
+.dlg::backdrop { background: #0006; } .dlg form { display: grid; gap: .8rem; } .dlg p { margin: 0; }

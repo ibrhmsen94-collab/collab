@@ -54,17 +54,17 @@ Yeni proje eklemek için aşağıdaki şablonu kopyala. Ajan `BEKLIYOR` olanlar�
 ## varlik-kasasi
 - Durum: BITTI (yayın ve ödeme hesabı kullanıcıda)
 - Amaç: Saat/şarap/sanat/araç/mücevher için şifreli, çevrimdışı koleksiyon kaydı (PWA).
-- Çıktı: `projeler/varlik-kasasi/` · birim 9/9, e2e 21/21.
+- Çıktı: `projeler/varlik-kasasi/` · birim 12/12, e2e 21/21 (denetim düzeltmeleri dahil).
 
 ## gun-sayaci
 - Durum: BITTI (yayın kullanıcıda)
 - Amaç: Schengen 90/180 ve 183 gün vergi ikametgahı sayacı (PWA).
-- Çıktı: `projeler/gun-sayaci/` · birim 10/10, e2e 15/15.
+- Çıktı: `projeler/gun-sayaci/` · birim 12/12, e2e 15/15 (denetim düzeltmeleri dahil).
 
 ## emlak-brosur-eklentisi
 - Durum: BITTI (Chrome Web Store kaydı kullanıcıda)
 - Amaç: İlan sayfasından markalı A4 lüks broşür üreten Chrome MV3 eklentisi.
-- Çıktı: `projeler/emlak-brosur-eklentisi/` · e2e 8/8.
+- Çıktı: `projeler/emlak-brosur-eklentisi/` · e2e 10/10 (denetim düzeltmeleri dahil) · paket: `listing-brochure.zip`.
 
 ## shopify-lux-eklentileri
 - Durum: ENGEL — Shopify Partner hesabı + geliştirme mağazası gerekli.

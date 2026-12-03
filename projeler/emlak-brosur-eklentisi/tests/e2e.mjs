@@ -40,6 +40,15 @@ try {
   assert.ok(b.images.some((u) => u.endsWith('photo2.jpg')) && b.images.some((u) => u.endsWith('photo5.jpg')) && !b.images.some((u) => /logo/.test(u)));
   ok('Almanca düz HTML ilanı: metinden fiyat/m²/Zimmer, lazy + srcset görselleri');
 
+  await page.goto(origin + '/fixtures/listing-mio.html');
+  const c = await page.evaluate(extractSrc);
+  assert.equal(c.price, '4200000'); assert.equal(c.currency, 'EUR'); assert.equal(c.area, '380');
+  assert.deepEqual(c.images.map((u) => new URL(u).pathname), ['/fixtures/silicon-valley/photo1.jpg']);
+  ok('"€ 4,2 Mio." fiyatı; logo/ikon yolları elenir, "silicon" gibi adlar korunur');
+  const { parsePrice } = await import(new URL('../extension/shared.js', import.meta.url));
+  assert.deepEqual(['1.250.000', '1,250,000.00', '2 450 000', '4200000', '1.200,50', ''].map(parsePrice), [1250000, 1250000, 2450000, 4200000, 1201, null]);
+  ok('parsePrice yerel biçimler');
+
   // Popup (chrome API taklidi) → broşür
   const pp = await browser.newPage({ viewport: { width: 400, height: 900 }, locale: 'de-DE' }); watch(pp);
   await pp.addInitScript((data) => {

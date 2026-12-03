@@ -29,7 +29,31 @@ const safeImg = (src) => (typeof src === 'string' && /^data:image\/(jpeg|png|web
 const today = () => C.todayISO();
 document.documentElement.lang = lang;
 
-async function persist() { await kvSet('vault', await C.seal(S.data, S.key, S.salt, S.iter)); }
+const bc = 'BroadcastChannel' in self ? new BroadcastChannel('varlik-kasasi') : null;
+if (bc) bc.onmessage = () => { if (S.key) lock(); }; // başka sekme kaydetti → güncel veriyle yeniden aç
+// Kaydeder; başarısızsa önceki duruma döner ve kullanıcıya bildirir
+async function persist(prev) {
+  try {
+    await kvSet('vault', await C.seal(S.data, S.key, S.salt, S.iter));
+    bc?.postMessage('changed');
+    return true;
+  } catch {
+    if (prev) S.data = prev;
+    S.flash = t('saveErr');
+    return false;
+  }
+}
+const snap = () => structuredClone(S.data);
+function askPass(msg) {
+  return new Promise((res) => {
+    const d = document.createElement('dialog');
+    d.className = 'dlg';
+    d.innerHTML = `<form method="dialog"><p>${h(msg)}</p><input type="password" name="p" required autocomplete="off"><div class="actions"><span class="grow"></span><button value="cancel" formnovalidate>${t('cancel')}</button><button class="primary" value="ok">${t('unlock')}</button></div></form>`;
+    document.body.appendChild(d);
+    d.addEventListener('close', () => { const v = d.returnValue === 'ok' ? d.querySelector('input').value : null; d.remove(); res(v); });
+    d.showModal();
+  });
+}
 function download(name, text, type) {
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([text], { type }));
@@ -75,6 +99,7 @@ async function onLock(form) {
       Object.assign(S, { data: v.data, key: v.key, salt: v.salt, iter: v.iter });
       S.data.items ||= []; S.data.settings ||= { currency: 'EUR' };
     }
+    navigator.storage?.persist?.().catch(() => {});
     S.view = 'dashboard'; render();
   } catch (e) {
     err.textContent = t(e.message === 'wrong-pass' ? 'errPass' : e.message === 'format' ? 'errFormat' : e.message.startsWith('err') ? e.message : 'errPass');
@@ -98,7 +123,7 @@ function render() {
   S.flash = '';
 }
 
-const typeLabel = (ty) => t('t_' + ty);
+const typeLabel = (ty) => h(t('t_' + ty));
 const daysLabel = (d) => (d < 0 ? t('overdue') : d === 0 ? t('today') : t('inDays', { n: d }));
 
 const views = {
@@ -240,6 +265,17 @@ function spark(hist) {
   <small class="muted">${fdate(hist[0].date)} ${money(hist[0].value)} → ${fdate(hist.at(-1).date)} ${money(hist.at(-1).value)}</small>`;
 }
 
+async function saveForm(form) {
+  let it = readItemForm(form);
+  if (!it.name) return false;
+  const old = S.data.items.find((i) => i.id === it.id);
+  const isNew = !!it._new; delete it._new;
+  if (it.currentValue !== '' && String(old?.currentValue ?? '') !== it.currentValue) it = C.recordValue(it, it.currentValue, today());
+  const prev = snap();
+  S.data.items = isNew ? [...S.data.items, it] : S.data.items.map((i) => (i.id === it.id ? it : i));
+  return persist(prev);
+}
+
 function readItemForm(form) {
   const it = { ...S.editing };
   for (const el of form.elements) if (el.name) it[el.name] = el.value.trim();
@@ -268,12 +304,13 @@ const actions = {
   open(el) { const it = S.data.items.find((i) => i.id === el.dataset.id); if (!it) return; S.editing = structuredClone(it); S.view = 'form'; render(); },
   async del() {
     if (!confirm(t('confirmDel'))) return;
+    const prev = snap();
     S.data.items = S.data.items.filter((i) => i.id !== S.editing.id);
-    await persist(); S.editing = null; S.view = 'collection'; render();
+    await persist(prev); S.editing = null; S.view = 'collection'; render();
   },
   rmphoto(el) { const form = document.getElementById('itemForm'); S.editing = readItemForm(form); S.editing.photos.splice(Number(el.dataset.i), 1); render(); },
   print() { window.print(); },
-  async sample() { S.data.items.push(...C.sampleItems()); await persist(); S.view = 'dashboard'; render(); },
+  async sample() { const prev = snap(); S.data.items.push(...C.sampleItems()); await persist(prev); S.view = 'dashboard'; render(); },
   exportBackup() { kvGet('vault').then((b) => download(`vault-${today()}.json`, JSON.stringify(b), 'application/json')); },
   exportCsv() { download(`collection-${today()}.csv`, '﻿' + C.toCSV(S.data.items), 'text/csv'); },
 };
@@ -287,14 +324,7 @@ app.addEventListener('submit', async (e) => {
   e.preventDefault();
   const form = e.target;
   if (form.id === 'lockForm') return onLock(form);
-  if (form.id === 'itemForm') {
-    let it = readItemForm(form);
-    const prev = S.data.items.find((i) => i.id === it.id);
-    const isNew = !!it._new; delete it._new;
-    if (it.currentValue !== '' && String(prev?.currentValue ?? '') !== it.currentValue) it = C.recordValue(it, it.currentValue, today());
-    S.data.items = isNew ? [...S.data.items, it] : S.data.items.map((i) => (i.id === it.id ? it : i));
-    await persist(); S.editing = null; S.view = 'collection'; render();
-  }
+  if (form.id === 'itemForm') { if (await saveForm(form)) { S.editing = null; S.view = 'collection'; } render(); }
   if (form.id === 'passForm') {
     const err = form.querySelector('#passErr');
     if (form.p1.value.length < 8) return (err.textContent = t('errShort'));
@@ -308,8 +338,8 @@ app.addEventListener('submit', async (e) => {
 app.addEventListener('change', async (e) => {
   const el = e.target;
   if (el.name === 'type' && el.form?.id === 'itemForm') { S.editing = readItemForm(el.form); render(); }
-  if (el.id === 'currency') { S.data.settings.currency = el.value; await persist(); render(); }
-  if (el.id === 'owner') { S.data.settings.owner = el.value.trim(); await persist(); }
+  if (el.id === 'currency') { const prev = snap(); S.data.settings.currency = el.value; await persist(prev); render(); }
+  if (el.id === 'owner') { const prev = snap(); S.data.settings.owner = el.value.trim(); if (!(await persist(prev))) render(); }
   if (el.id === 'photoIn' && el.files.length) {
     S.editing = readItemForm(document.getElementById('itemForm'));
     S.editing.photos = S.editing.photos || [];
@@ -318,16 +348,19 @@ app.addEventListener('change', async (e) => {
   }
   if (el.id === 'csvIn' && el.files[0]) {
     const items = C.importRows(C.parseCSV(await readFile(el.files[0])), document.getElementById('csvType').value);
-    S.data.items.push(...items); await persist(); S.flash = t('importDone', { n: items.length }); render();
+    const prev = snap(); S.data.items.push(...items); if (await persist(prev)) S.flash = t('importDone', { n: items.length }); render();
   }
   if (el.id === 'backupIn' && el.files[0]) {
     try {
       const blob = JSON.parse(await readFile(el.files[0]));
-      const pass = prompt(t('restoreAsk'));
+      el.value = '';
+      if (!confirm(t('restoreConfirm'))) return;
+      const pass = await askPass(t('restoreAsk'));
       if (pass === null) return;
       const v = await C.openVault(blob, pass);
-      S.data = { items: v.data.items || [], settings: { currency: 'EUR', ...(v.data.settings || {}) } };
-      await persist(); S.flash = t('restoreDone');
+      const prev = snap();
+      S.data = C.sanitizeData(v.data);
+      if (await persist(prev)) S.flash = t('restoreDone');
     } catch (err) { S.flash = t(err.message === 'wrong-pass' ? 'errPass' : 'errFormat'); }
     render();
   }
@@ -340,7 +373,12 @@ app.addEventListener('input', (e) => {
 // ---------- otomatik kilit ----------
 let last = Date.now();
 for (const ev of ['pointerdown', 'keydown', 'scroll']) addEventListener(ev, () => (last = Date.now()), { passive: true });
-setInterval(() => { if (S.key && Date.now() - last > 5 * 60 * 1000) lock(); }, 15000);
+setInterval(async () => {
+  if (!S.key || Date.now() - last <= 5 * 60 * 1000) return;
+  const form = document.getElementById('itemForm');
+  if (form) await saveForm(form); // kaydedilmemiş düzenleme kaybolmasın
+  lock();
+}, 15000);
 
 if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(() => {});
 render();

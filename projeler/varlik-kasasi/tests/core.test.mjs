@@ -57,7 +57,7 @@ test('CSV: tırnak, noktalı virgül, BOM; CellarTracker eşlemesi', () => {
   assert.equal(it.name, 'Margaux; "Grand Vin"');
   assert.equal(it.vintage, 'NV');
   assert.equal(it.drinkTo, undefined);
-  assert.equal(it.currentValue, '500');
+  assert.equal(it.currentValue, 500);
   assert.equal(it.type, 'wine');
 });
 
@@ -83,4 +83,21 @@ test('şifreleme: doğru parola açar, yanlış parola reddedilir, düz metin g�
 test('büyük veri (fotoğraf) b64 dönüşümü', () => {
   const big = new Uint8Array(300000).map((_, i) => i % 256);
   assert.deepEqual(C.unb64(C.b64(big)), big);
+});
+
+test('yerel sayı biçimleri', () => {
+  const cases = [['1.200,00', 1200], ['1,200.00', 1200], ['1 200', 1200], ['12,5', 12.5], ['9.800', 9800], ['€ 41.500', 41500], ['1.250.000', 1250000], ['0,75', 0.75], ['abc', NaN], [42, 42]];
+  for (const [i, o] of cases) Number.isNaN(o) ? assert.ok(Number.isNaN(C.parseNumber(i))) : assert.equal(C.parseNumber(i), o, i);
+  const [it] = C.importRows(C.parseCSV('Wine;Valuation;Price\nX;"1.200,00";"1,000.00"\n'), 'wine', () => 'a');
+  assert.equal(C.itemValue(it), 1200); assert.equal(C.itemCost(it), 1000);
+});
+test('CSV formül enjeksiyonu nötrlenir, negatif sayı korunur', () => {
+  const csv = C.toCSV([{ id: '1', type: 'art', name: '=HYPERLINK("x")', notes: '-5', brand: '@SUM(A1)' }]);
+  assert.ok(csv.includes(`"'=HYPERLINK(""x"")"`)); assert.ok(csv.includes(",-5")); assert.ok(csv.includes("'@SUM(A1)"));
+});
+test('yedek verisi temizlenir; aşırı iterasyon reddedilir', async () => {
+  const d = C.sanitizeData({ items: [{ name: 'A', type: '<img src=x>', photos: ['javascript:x', 'data:image/png;base64,AAAA'], evil: { a: 1 } }, 'x', null], settings: { currency: 'XXX' } });
+  assert.equal(d.items.length, 1); assert.equal(d.items[0].type, 'other'); assert.deepEqual(d.items[0].photos, ['data:image/png;base64,AAAA']); assert.equal(d.items[0].evil, undefined); assert.equal(d.settings.currency, 'EUR');
+  const { blob } = await C.createVault({ items: [] }, 'parola-12345');
+  await assert.rejects(C.openVault({ ...blob, iter: 999999999 }, 'parola-12345'), /format/);
 });

@@ -132,7 +132,7 @@ app.addEventListener('change', async (e) => {
   else if (el.id === 'imp' && el.files[0]) {
     try {
       const j = JSON.parse(await el.files[0].text());
-      const list = (j.trips || []).filter((x) => C.valid(x.from) && /^[A-Z]{2}$/.test(x.country) && (!x.to || C.valid(x.to)))
+      const list = (Array.isArray(j.trips) ? j.trips : []).filter((x) => x && C.valid(x.from) && /^[A-Z]{2}$/.test(x.country) && (!x.to || (C.valid(x.to) && x.to >= x.from)))
         .map((x) => ({ id: uid(), country: x.country, from: x.from, to: x.to || '' }));
       D.trips.push(...list); save(); S.flash = t('imported', { n: list.length });
     } catch { S.flash = t('badFile'); }
