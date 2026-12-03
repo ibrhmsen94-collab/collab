@@ -53,6 +53,7 @@ tablodaki her videoyu **Reel** olarak **zamanla** (hemen paylaşma). Günde 1 no
 | 2026-12-17 | Reels | 12:00 ET | 18:00 | `2026-12-17-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/cikti/2026-12-17/reels-2026-12-17-en.mp4`) | Which bird has eyes bigger than its brain? |
 | 2026-12-17 | GTA 6 | 19:00 ET | 01:00 (ertesi gün) | `GTA6-2026-12-17-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/kanallar/gta6/cikti/2026-12-17/reels-2026-12-17-en.mp4`) | How did GTA start? |
 | 2026-12-18 | Reels | 12:00 ET | 18:00 | `2026-12-18-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/cikti/2026-12-18/reels-2026-12-18-en.mp4`) | How many bones are in a giraffe's neck? |
+| 2026-12-18 | GTA 6 | 19:00 ET | 01:00 (ertesi gün) | `GTA6-2026-12-18-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/kanallar/gta6/cikti/2026-12-18/reels-2026-12-18-en.mp4`) | Which game made GTA 3D? |
 
 ## Açıklamalar
 ### 2026-12-02 · Reels · 12:00 ET
@@ -683,4 +684,19 @@ Source: Britannica, Giraffe Conservation Foundation, Smithsonian
 "Giraffe, Kruger Park, South Africa" — Dimitry B, CC BY 2.0 (https://www.flickr.com/photos/61533954@N00/8441050630)
 
 #giraffe #animals #wildlife #nature #facts #dailyfact #reels
+```
+
+### 2026-12-18 · GTA 6 · 19:00 ET
+Video: `GTA6-2026-12-18*-en.mp4` (repo: `projeler/gunluk-reels/kanallar/gta6/cikti/2026-12-18/reels-2026-12-18-en.mp4`)
+
+```
+Which game made GTA 3D?
+
+GTA III (Oct 2001) took the series to 3D in Liberty City. Per Take-Two (2011) it sold ~14.5M, Vice City 17.5M, San Andreas 27.5M, GTA IV 25M. Metascore: 97.
+
+Follow for more ➜
+
+Source: Britannica, Metacritic, GameSpot (Take-Two 2011)
+
+#gta6 #gtavi #rockstargames #gaming #gta #gamingnews
 ```
