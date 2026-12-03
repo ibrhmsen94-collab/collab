@@ -62,6 +62,7 @@ tablodaki her videoyu **Reel** olarak **zamanla** (hemen paylaşma). Günde 1 no
 | 2026-12-21 | GTA 6 | 19:00 ET | 01:00 (ertesi gün) | `GTA6-2026-12-21-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/kanallar/gta6/cikti/2026-12-21/reels-2026-12-21-en.mp4`) | How big was GTA IV's launch? |
 | 2026-12-22 | Reels | 12:00 ET | 18:00 | `2026-12-22-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/cikti/2026-12-22/reels-2026-12-22-en.mp4`) | How deep can a penguin dive? |
 | 2026-12-22 | GTA 6 | 19:00 ET | 01:00 (ertesi gün) | `GTA6-2026-12-22-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/kanallar/gta6/cikti/2026-12-22/reels-2026-12-22-en.mp4`) | How did GTA 5 make $1 billion so fast? |
+| 2026-12-23 | GTA 6 | 19:00 ET | 01:00 (ertesi gün) | `GTA6-2026-12-23-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/kanallar/gta6/cikti/2026-12-23/reels-2026-12-23-en.mp4`) | Where is GTA 6 Online? |
 
 ## Açıklamalar
 ### 2026-12-02 · Reels · 12:00 ET
@@ -857,6 +858,21 @@ GTA V hit $1B in 3 days (Sept 2013), a Guinness record for fastest entertainment
 Follow for more ➜
 
 Source: Guinness World Records, Take-Two
+
+#gta6 #gtavi #rockstargames #gaming #gta #gamingnews
+```
+
+### 2026-12-23 · GTA 6 · 19:00 ET
+Video: `GTA6-2026-12-23*-en.mp4` (repo: `projeler/gunluk-reels/kanallar/gta6/cikti/2026-12-23/reels-2026-12-23-en.mp4`)
+
+```
+Where is GTA 6 Online?
+
+GTA Online launched Oct 1, 2013, two weeks after GTA V, and still runs. Rockstar calls GTA 6 a single-player experience and has not dated an online mode; reports point to 2027 but nothing is official.
+
+Follow for more ➜
+
+Source: Rockstar Newswire, GamesRadar
 
 #gta6 #gtavi #rockstargames #gaming #gta #gamingnews
 ```
