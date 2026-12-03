@@ -46,6 +46,7 @@ tablodaki her videoyu **Reel** olarak **zamanla** (hemen paylaşma). Günde 1 no
 | 2026-12-13 | GTA 6 | 19:00 ET | 01:00 (ertesi gün) | `GTA6-2026-12-13-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/kanallar/gta6/cikti/2026-12-13/reels-2026-12-13-en.mp4`) | How long is GTA 6's story? |
 | 2026-12-14 | Reels | 12:00 ET | 18:00 | `2026-12-14-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/cikti/2026-12-14/reels-2026-12-14-en.mp4`) | Could Everest fit in the deepest ocean? |
 | 2026-12-14 | GTA 6 | 19:00 ET | 01:00 (ertesi gün) | `GTA6-2026-12-14-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/kanallar/gta6/cikti/2026-12-14/reels-2026-12-14-en.mp4`) | Does GTA 6 run at 60 fps? |
+| 2026-12-15 | Reels | 12:00 ET | 18:00 | `2026-12-15-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/cikti/2026-12-15/reels-2026-12-15-en.mp4`) | Were you born with more bones? |
 
 ## Açıklamalar
 ### 2026-12-02 · Reels · 12:00 ET
@@ -540,4 +541,27 @@ Follow for more ➜
 Source: Digital Foundry via PC Gamer, VGC, TechRadar
 
 #gta6 #gtavi #rockstargames #gaming #gta #gamingnews
+```
+
+### 2026-12-15 · Reels · 12:00 ET
+Video: `2026-12-15*-en.mp4` (repo: `projeler/gunluk-reels/cikti/2026-12-15/reels-2026-12-15-en.mp4`)
+
+```
+Were you born with more bones?
+
+Babies are born with ~300 bones and cartilage pieces; many fuse, leaving adults with 206. The ear's stapes, ~3 mm, is the smallest.
+
+Follow for a new fact every day ➜
+
+Source: Cleveland Clinic, Britannica, NIH
+
+📷
+"chest x-ray half" — Aidan Jones, CC BY-SA 2.0 (https://www.flickr.com/photos/25945304@N00/1438611641)
+"Body Composition" — gyro2, CC BY 2.0 (https://www.flickr.com/photos/29283194@N07/4782156734)
+"chest x-ray" — Aidan Jones, CC BY-SA 2.0 (https://www.flickr.com/photos/25945304@N00/1438403889)
+"Creative Commons X-Ray, stylised" — Futurilla, CC BY-SA 2.0 (https://www.flickr.com/photos/52067454@N00/5481379690)
+"Human X-Rays" — mikecogh, CC BY-SA 2.0 (https://www.flickr.com/photos/89165847@N00/14886395588)
+"Australopithecus afarensis fossil hominid (Lucy skeleton) (Hadar Formation, Pliocene, 3.2 Ma; Hadar area, Afar Triangle, northern Ethiopia, eastern Africa) 3" — James St. John, CC BY 2.0 (https://www.flickr.com/photos/47445767@N05/15460364941)
+
+#bones #skeleton #humanbody #health #science #facts #dailyfact #reels
 ```
