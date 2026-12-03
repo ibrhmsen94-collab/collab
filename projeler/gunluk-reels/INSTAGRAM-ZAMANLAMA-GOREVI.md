@@ -57,6 +57,7 @@ tablodaki her videoyu **Reel** olarak **zamanla** (hemen paylaşma). Günde 1 no
 | 2026-12-19 | Reels | 12:00 ET | 18:00 | `2026-12-19-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/cikti/2026-12-19/reels-2026-12-19-en.mp4`) | What is older than trees? |
 | 2026-12-19 | GTA 6 | 19:00 ET | 01:00 (ertesi gün) | `GTA6-2026-12-19-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/kanallar/gta6/cikti/2026-12-19/reels-2026-12-19-en.mp4`) | When did we first visit Vice City? |
 | 2026-12-20 | Reels | 12:00 ET | 18:00 | `2026-12-20-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/cikti/2026-12-20/reels-2026-12-20-en.mp4`) | Was the Sahara once green? |
+| 2026-12-20 | GTA 6 | 19:00 ET | 01:00 (ertesi gün) | `GTA6-2026-12-20-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/kanallar/gta6/cikti/2026-12-20/reels-2026-12-20-en.mp4`) | Why is San Andreas still a legend? |
 
 ## Açıklamalar
 ### 2026-12-02 · Reels · 12:00 ET
@@ -763,4 +764,19 @@ Source: Britannica, National Geographic, NASA
 "Virgin Dune" — Hamed Saber, CC BY 2.0 (https://www.flickr.com/photos/44124425616@N01/330039839)
 
 #sahara #desert #africa #earth #nature #facts #dailyfact #reels
+```
+
+### 2026-12-20 · GTA 6 · 19:00 ET
+Video: `GTA6-2026-12-20*-en.mp4` (repo: `projeler/gunluk-reels/kanallar/gta6/cikti/2026-12-20/reels-2026-12-20-en.mp4`)
+
+```
+Why is San Andreas still a legend?
+
+GTA San Andreas (Oct 2004) put three cities in one state and sold ~27.5M by 2011, the best of the PS2-era GTAs. Gap between main games: 1, 2, 4 ... and 13 years before GTA 6.
+
+Follow for more ➜
+
+Source: Britannica, GameSpot (Take-Two 2011), Metacritic
+
+#gta6 #gtavi #rockstargames #gaming #gta #gamingnews
 ```
