@@ -68,6 +68,7 @@ tablodaki her videoyu **Reel** olarak **zamanla** (hemen paylaşma). Günde 1 no
 | 2026-12-24 | GTA 6 | 19:00 ET | 01:00 (ertesi gün) | `GTA6-2026-12-24-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/kanallar/gta6/cikti/2026-12-24/reels-2026-12-24-en.mp4`) | What did Rockstar make before GTA 6? |
 | 2026-12-25 | Reels | 12:00 ET | 18:00 | `2026-12-25-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/cikti/2026-12-25/reels-2026-12-25-en.mp4`) | What color is a polar bear's skin? |
 | 2026-12-25 | GTA 6 | 19:00 ET | 01:00 (ertesi gün) | `GTA6-2026-12-25-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/kanallar/gta6/cikti/2026-12-25/reels-2026-12-25-en.mp4`) | Who really made the first GTA? |
+| 2026-12-26 | Reels | 12:00 ET | 18:00 | `2026-12-26-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/cikti/2026-12-26/reels-2026-12-26-en.mp4`) | How many ants live on Earth? |
 
 ## Açıklamalar
 ### 2026-12-02 · Reels · 12:00 ET
@@ -979,4 +980,27 @@ Follow for more ➜
 Source: Britannica, Rockstar Games
 
 #gta6 #gtavi #rockstargames #gaming #gta #gamingnews
+```
+
+### 2026-12-26 · Reels · 12:00 ET
+Video: `2026-12-26*-en.mp4` (repo: `projeler/gunluk-reels/cikti/2026-12-26/reels-2026-12-26-en.mp4`)
+
+```
+How many ants live on Earth?
+
+A 2022 PNAS study estimated ~20 quadrillion ants on Earth, ~2.5 million per person. More than 14,000 species are described.
+
+Follow for a new fact every day ➜
+
+Source: PNAS (2022), Britannica, AntWiki
+
+📷
+"Ant - Macro" — Gemma Stiles, CC BY 2.0 (https://www.flickr.com/photos/57254022@N03/5698677261)
+"Collecting #food #ant #macro" — Ahmed Rabea, CC BY-SA 2.0 (https://www.flickr.com/photos/62204521@N00/6410934815)
+"Bowsprit Ant Macro" — poplinre, CC BY-SA 2.0 (https://www.flickr.com/photos/27446776@N00/800137198)
+"Ant macro" — spotter_nl, CC BY 2.0 (https://www.flickr.com/photos/30733371@N00/28671685151)
+"[Butterfly World] Leafcutter ant macro" — gordon.milligan, CC BY 2.0 (https://www.flickr.com/photos/9858077@N03/8607374826)
+"[Butterfly World] Leafcutter ant macro" — gordon.milligan, CC BY 2.0 (https://www.flickr.com/photos/9858077@N03/8607391660)
+
+#ants #insects #animals #nature #science #facts #dailyfact #reels
 ```
