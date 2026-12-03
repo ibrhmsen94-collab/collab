@@ -73,6 +73,7 @@ tablodaki her videoyu **Reel** olarak **zamanla** (hemen paylaşma). Günde 1 no
 | 2026-12-27 | Reels | 12:00 ET | 18:00 | `2026-12-27-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/cikti/2026-12-27/reels-2026-12-27-en.mp4`) | Where is the tallest waterfall on Earth? |
 | 2026-12-27 | GTA 6 | 19:00 ET | 01:00 (ertesi gün) | `GTA6-2026-12-27-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/kanallar/gta6/cikti/2026-12-27/reels-2026-12-27-en.mp4`) | Was Trailer 2 bigger than Trailer 1? |
 | 2026-12-28 | Reels | 12:00 ET | 18:00 | `2026-12-28-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/cikti/2026-12-28/reels-2026-12-28-en.mp4`) | Where is a day longer than a year? |
+| 2026-12-29 | Reels | 12:00 ET | 18:00 | `2026-12-29-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/cikti/2026-12-29/reels-2026-12-29-en.mp4`) | Which animal can survive in space? |
 
 ## Açıklamalar
 ### 2026-12-02 · Reels · 12:00 ET
@@ -1083,4 +1084,27 @@ Source: NASA, ESA
 "Toxic Wasteland or Lush Paradise? Artist Concept" — NASA/JPL, public domain
 
 #venus #space #planets #astronomy #science #facts #dailyfact #reels
+```
+
+### 2026-12-29 · Reels · 12:00 ET
+Video: `2026-12-29*-en.mp4` (repo: `projeler/gunluk-reels/cikti/2026-12-29/reels-2026-12-29-en.mp4`)
+
+```
+Which animal can survive in space?
+
+Tardigrades are usually under 0.5 mm. Some were revived after ~30 years frozen; over 1,300 species are known, and some survived open space in 2007.
+
+Follow for a new fact every day ➜
+
+Source: Britannica, Natural History Museum, Cryobiology (2016)
+
+📷
+"A Tardigrade" — peter.v.b, PDM (https://www.flickr.com/photos/14940021@N08/15994168283)
+"Tardigrade Acutuncus Antarcticus" — Guidetti, Roberto, CC BY-SA 4.0 (https://commons.wikimedia.org/w/index.php?curid=95845958)
+"Tardigrade" — AJC1, CC BY-SA 2.0 (https://www.flickr.com/photos/47353092@N00/37884036601)
+"Tardigrade" — AJC1, CC BY-SA 2.0 (https://www.flickr.com/photos/47353092@N00/24031442908)
+"Tardigrade" — Philippe Garcelon, CC BY 2.0 (https://www.flickr.com/photos/78178083@N05/51952626085)
+"A waterbear / Tardigrade through a microscope" — Rosa Menkman, CC BY 2.0 (https://www.flickr.com/photos/68716054@N00/26227298163)
+
+#tardigrade #waterbear #animals #science #facts #dailyfact #reels
 ```
