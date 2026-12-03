@@ -50,6 +50,7 @@ tablodaki her videoyu **Reel** olarak **zamanla** (hemen paylaşma). Günde 1 no
 | 2026-12-15 | GTA 6 | 19:00 ET | 01:00 (ertesi gün) | `GTA6-2026-12-15-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/kanallar/gta6/cikti/2026-12-15/reels-2026-12-15-en.mp4`) | How many radio stations does GTA 6 have? |
 | 2026-12-16 | Reels | 12:00 ET | 18:00 | `2026-12-16-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/cikti/2026-12-16/reels-2026-12-16-en.mp4`) | Where is the coldest place ever measured? |
 | 2026-12-16 | GTA 6 | 19:00 ET | 01:00 (ertesi gün) | `GTA6-2026-12-16-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/kanallar/gta6/cikti/2026-12-16/reels-2026-12-16-en.mp4`) | Who plays Jason and Lucia? |
+| 2026-12-17 | Reels | 12:00 ET | 18:00 | `2026-12-17-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/cikti/2026-12-17/reels-2026-12-17-en.mp4`) | Which bird has eyes bigger than its brain? |
 
 ## Açıklamalar
 ### 2026-12-02 · Reels · 12:00 ET
@@ -619,4 +620,27 @@ Follow for more ➜
 Source: Notebookcheck, SCMP, Beebom
 
 #gta6 #gtavi #rockstargames #gaming #gta #gamingnews
+```
+
+### 2026-12-17 · Reels · 12:00 ET
+Video: `2026-12-17*-en.mp4` (repo: `projeler/gunluk-reels/cikti/2026-12-17/reels-2026-12-17-en.mp4`)
+
+```
+Which bird has eyes bigger than its brain?
+
+The ostrich runs at about 70 km/h, lays eggs of ~1.4 kg and has ~5 cm eyes, larger than its brain.
+
+Follow for a new fact every day ➜
+
+Source: Britannica, San Diego Zoo, Smithsonian
+
+📷
+"Ostrich - Creative Commons 2009 high resolution" — zoutedrop, CC BY 2.0 (https://www.flickr.com/photos/24028533@N03/4116996137)
+"Evil Ostrich?" — jimbowen0306, CC BY 2.0 (https://www.flickr.com/photos/82538566@N00/2417094659)
+"Masai Ostrich" — blieusong, CC BY-SA 2.0 (https://www.flickr.com/photos/75729488@N03/7234068808)
+"Ostrich Head - Game Park near Johannesburg 1992" — Gareth1953 All Right Now, CC BY 2.0 (https://www.flickr.com/photos/40837632@N05/4480694161)
+"Ostrich" — wwarby, CC BY 2.0 (https://www.flickr.com/photos/26782864@N00/4915793804)
+"Ostrich (male)" — Marie Hale, CC BY 2.0 (https://www.flickr.com/photos/15016964@N02/5917699497)
+
+#ostrich #birds #animals #nature #facts #dailyfact #reels
 ```
