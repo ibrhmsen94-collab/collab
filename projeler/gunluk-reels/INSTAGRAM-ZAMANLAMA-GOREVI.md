@@ -65,6 +65,7 @@ tablodaki her videoyu **Reel** olarak **zamanla** (hemen paylaşma). Günde 1 no
 | 2026-12-23 | GTA 6 | 19:00 ET | 01:00 (ertesi gün) | `GTA6-2026-12-23-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/kanallar/gta6/cikti/2026-12-23/reels-2026-12-23-en.mp4`) | Where is GTA 6 Online? |
 | 2026-12-23 | Reels | 12:00 ET | 18:00 | `2026-12-23-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/cikti/2026-12-23/reels-2026-12-23-en.mp4`) | Which bird can fly backwards? |
 | 2026-12-24 | Reels | 12:00 ET | 18:00 | `2026-12-24-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/cikti/2026-12-24/reels-2026-12-24-en.mp4`) | How many Earths fit inside Jupiter? |
+| 2026-12-24 | GTA 6 | 19:00 ET | 01:00 (ertesi gün) | `GTA6-2026-12-24-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/kanallar/gta6/cikti/2026-12-24/reels-2026-12-24-en.mp4`) | What did Rockstar make before GTA 6? |
 
 ## Açıklamalar
 ### 2026-12-02 · Reels · 12:00 ET
@@ -923,4 +924,19 @@ Source: NASA, Britannica
 "NASA's Juno Mission Images Jupiter's Belts and Zones" — NASA/JPL, public domain
 
 #jupiter #space #planets #astronomy #science #facts #dailyfact #reels
+```
+
+### 2026-12-24 · GTA 6 · 19:00 ET
+Video: `GTA6-2026-12-24*-en.mp4` (repo: `projeler/gunluk-reels/kanallar/gta6/cikti/2026-12-24/reels-2026-12-24-en.mp4`)
+
+```
+What did Rockstar make before GTA 6?
+
+Red Dead Redemption 2 (Oct 2018) made $725M in 3 days, scored 97 and passed 61M copies by early 2024, Rockstar's second best-seller after GTA V.
+
+Follow for more ➜
+
+Source: Take-Two via Shacknews, Metacritic, Fortune
+
+#gta6 #gtavi #rockstargames #gaming #gta #gamingnews
 ```
