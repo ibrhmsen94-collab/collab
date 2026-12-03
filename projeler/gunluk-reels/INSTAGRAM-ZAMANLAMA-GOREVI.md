@@ -61,6 +61,7 @@ tablodaki her videoyu **Reel** olarak **zamanla** (hemen paylaşma). Günde 1 no
 | 2026-12-21 | Reels | 12:00 ET | 18:00 | `2026-12-21-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/cikti/2026-12-21/reels-2026-12-21-en.mp4`) | Why is today the shortest day? |
 | 2026-12-21 | GTA 6 | 19:00 ET | 01:00 (ertesi gün) | `GTA6-2026-12-21-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/kanallar/gta6/cikti/2026-12-21/reels-2026-12-21-en.mp4`) | How big was GTA IV's launch? |
 | 2026-12-22 | Reels | 12:00 ET | 18:00 | `2026-12-22-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/cikti/2026-12-22/reels-2026-12-22-en.mp4`) | How deep can a penguin dive? |
+| 2026-12-22 | GTA 6 | 19:00 ET | 01:00 (ertesi gün) | `GTA6-2026-12-22-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/kanallar/gta6/cikti/2026-12-22/reels-2026-12-22-en.mp4`) | How did GTA 5 make $1 billion so fast? |
 
 ## Açıklamalar
 ### 2026-12-02 · Reels · 12:00 ET
@@ -843,4 +844,19 @@ Source: Britannica, British Antarctic Survey, WWF
 "Emperor Penguins" — Christopher.Michel, CC BY 2.0 (https://www.flickr.com/photos/50979393@N00/11240231165)
 
 #penguin #antarctica #animals #nature #facts #dailyfact #reels
+```
+
+### 2026-12-22 · GTA 6 · 19:00 ET
+Video: `GTA6-2026-12-22*-en.mp4` (repo: `projeler/gunluk-reels/kanallar/gta6/cikti/2026-12-22/reels-2026-12-22-en.mp4`)
+
+```
+How did GTA 5 make $1 billion so fast?
+
+GTA V hit $1B in 3 days (Sept 2013), a Guinness record for fastest entertainment property to $1B. Take-Two puts it at nearly 235 million copies (Nov 2026). GTA 6 sold 32.5M before release.
+
+Follow for more ➜
+
+Source: Guinness World Records, Take-Two
+
+#gta6 #gtavi #rockstargames #gaming #gta #gamingnews
 ```
