@@ -45,6 +45,7 @@ tablodaki her videoyu **Reel** olarak **zamanla** (hemen paylaşma). Günde 1 no
 | 2026-12-13 | Reels | 12:00 ET | 18:00 | `2026-12-13-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/cikti/2026-12-13/reels-2026-12-13-en.mp4`) | Which animal is pregnant for almost 2 years? |
 | 2026-12-13 | GTA 6 | 19:00 ET | 01:00 (ertesi gün) | `GTA6-2026-12-13-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/kanallar/gta6/cikti/2026-12-13/reels-2026-12-13-en.mp4`) | How long is GTA 6's story? |
 | 2026-12-14 | Reels | 12:00 ET | 18:00 | `2026-12-14-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/cikti/2026-12-14/reels-2026-12-14-en.mp4`) | Could Everest fit in the deepest ocean? |
+| 2026-12-14 | GTA 6 | 19:00 ET | 01:00 (ertesi gün) | `GTA6-2026-12-14-…-en.mp4` (yoksa repo: `projeler/gunluk-reels/kanallar/gta6/cikti/2026-12-14/reels-2026-12-14-en.mp4`) | Does GTA 6 run at 60 fps? |
 
 ## Açıklamalar
 ### 2026-12-02 · Reels · 12:00 ET
@@ -524,4 +525,19 @@ Source: NOAA, Britannica
 "reef0894" — NOAA Photo Library, CC BY 2.0 (https://www.flickr.com/photos/51647007@N08/9687201924)
 
 #ocean #marianatrench #deepsea #earth #science #facts #dailyfact #reels
+```
+
+### 2026-12-14 · GTA 6 · 19:00 ET
+Video: `GTA6-2026-12-14*-en.mp4` (repo: `projeler/gunluk-reels/kanallar/gta6/cikti/2026-12-14/reels-2026-12-14-en.mp4`)
+
+```
+Does GTA 6 run at 60 fps?
+
+Digital Foundry: GTA 6 targets 30 fps at ~1440p internal on PS5 and PS5 Pro. The Pro held a near-flawless 30 fps over 50+ hours; base PS5 dips in heavy scenes. 60 fps on console is considered very unlikely.
+
+Follow for more ➜
+
+Source: Digital Foundry via PC Gamer, VGC, TechRadar
+
+#gta6 #gtavi #rockstargames #gaming #gta #gamingnews
 ```
