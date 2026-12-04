@@ -1,0 +1,8 @@
+Uykum: telefona kurulabilir web sürümü (PWA)
+
+Bu klasör herhangi bir https adresinin köküne konduğunda çalışır (Netlify Drop, Cloudflare Pages, Vercel).
+iPhone: Safari > Paylaş > Ana Ekrana Ekle. Android: Chrome > Uygulamayı yükle.
+Kurulduktan sonra internetsiz çalışır; veriler yalnızca o telefonda kalır.
+
+Web sürümünün sınırları: hareket ölçümü ve alarm yalnızca uygulama açıkken (ekran açık) çalışır,
+mikrofon ölçümü ve uygulama kilidi yoktur, zamanlanmış hatırlatmalar mağaza sürümündedir.
