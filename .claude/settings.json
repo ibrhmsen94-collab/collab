@@ -12,7 +12,14 @@
       "Bash(git log:*)",
       "Bash(git diff:*)",
       "Bash(git checkout -b:*)",
-      "Bash(git branch:*)"
+      "Bash(git branch:*)",
+      "Bash(gh api -X PUT repos/ibrhmsen94-collab/collab/pulls/*/merge*)",
+      "Bash(gh api repos/ibrhmsen94-collab/collab/merges*)",
+      "mcp__claude-code-remote__create_trigger",
+      "mcp__claude-code-remote__update_trigger",
+      "mcp__claude-code-remote__fire_trigger",
+      "Bash(curl:*)",
+      "Bash(wget:*)"
     ]
   }
 }
