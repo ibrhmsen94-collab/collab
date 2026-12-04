@@ -9,7 +9,7 @@ export function parseNumber(v) {
   if (!/\d/.test(s)) return NaN;
   const ld = s.lastIndexOf('.'), lc = s.lastIndexOf(',');
   if (ld > -1 && lc > -1) { const dec = ld > lc ? '.' : ','; s = s.split(dec === '.' ? ',' : '.').join('').replace(dec, '.'); }
-  else if (ld > -1 || lc > -1) { const sep = ld > -1 ? '.' : ','; const p = s.split(sep); s = p.length > 2 || p[1].length === 3 ? p.join('') : p.join('.'); }
+  else if (ld > -1 || lc > -1) { const sep = ld > -1 ? '.' : ','; const p = s.split(sep); const int = p[0].replace('-', ''); s = p.length > 2 || (p[1].length === 3 && int.length >= 1 && int.length <= 3 && int !== '0') ? p.join('') : p.join('.'); }
   const x = Number(s);
   return Number.isFinite(x) ? x : NaN;
 }
@@ -119,15 +119,23 @@ export function parseCSV(text) {
 const KIND_ALIASES = { call: ['call', 'capital call', 'contribution', 'kapitalabruf', 'çağrı'], distribution: ['distribution', 'dist', 'ausschüttung', 'dağıtım'], nav: ['nav', 'valuation', 'bewertung', 'değerleme'], expected: ['expected', 'planned', 'forecast', 'beklenen'] };
 export function normKind(s) { s = String(s || '').trim().toLowerCase(); return Object.keys(KIND_ALIASES).find((k) => KIND_ALIASES[k].includes(s)) || null; }
 /** CSV satırları (date, fund, type, amount[, currency]) → yeni fonlar + akışlar */
-export function importFlows(rows, funds, idGen) {
+export function importFlows(rows, funds, idGen, existing = []) {
   const byName = new Map(funds.map((f) => [f.name.toLowerCase(), f]));
   const newFunds = [], newFlows = []; let skipped = 0;
+  const seen = new Set((existing || []).map((f) => `${f.fundId}|${f.date}|${f.kind}|${n(f.amount)}`));
   for (const r of rows) {
     const date = r.date || r.datum || r.tarih, name = (r.fund || r.fonds || r.fon || '').trim(), kind = normKind(r.type || r.kind || r.typ || r.tür);
     const amount = n(r.amount ?? r.betrag ?? r.tutar);
     if (!validDate(date) || !name || !kind || !(amount > 0)) { skipped++; continue; }
     let f = byName.get(name.toLowerCase());
-    if (!f) { f = { id: idGen(), name, type: 'fund', currency: (r.currency || 'EUR').toUpperCase().slice(0, 3), commitment: 0, fxToBase: 1 }; byName.set(name.toLowerCase(), f); newFunds.push(f); }
+    if (!f) {
+      const cur = String(r.currency || 'EUR').trim().toUpperCase();
+      if (!/^[A-Z]{3}$/.test(cur)) { skipped++; continue; }
+      f = { id: idGen(), name, type: 'fund', currency: cur, commitment: 0, fxToBase: 1 }; byName.set(name.toLowerCase(), f); newFunds.push(f);
+    }
+    const sig = `${f.id}|${date}|${kind}|${amount}`;
+    if (seen.has(sig)) { skipped++; continue; }
+    seen.add(sig);
     newFlows.push({ id: idGen(), fundId: f.id, date, kind, amount });
   }
   return { newFunds, newFlows, skipped };
@@ -160,9 +168,12 @@ export async function openVault(blob, pass) {
   if (!blob || blob.app !== APP_ID) throw new Error('format');
   const iter = blob.iter || KDF_ITER;
   if (!Number.isInteger(iter) || iter < 100000 || iter > 5000000) throw new Error('format');
-  const salt = unb64(blob.salt), key = await deriveKey(pass, salt, iter);
-  let pt; try { pt = await globalThis.crypto.subtle.decrypt({ name: 'AES-GCM', iv: unb64(blob.iv) }, key, unb64(blob.ct)); } catch { throw new Error('wrong-pass'); }
-  return { data: JSON.parse(dec.decode(pt)), key, salt, iter };
+  let salt, iv, ct;
+  try { salt = unb64(blob.salt); iv = unb64(blob.iv); ct = unb64(blob.ct); } catch { throw new Error('format'); }
+  const key = await deriveKey(pass, salt, iter);
+  let pt; try { pt = await globalThis.crypto.subtle.decrypt({ name: 'AES-GCM', iv }, key, ct); } catch { throw new Error('wrong-pass'); }
+  let data; try { data = JSON.parse(dec.decode(pt)); } catch { throw new Error('format'); }
+  return { data, key, salt, iter };
 }
 export function sanitizeData(d) {
   const str = (v, l = 120) => (typeof v === 'string' ? v.slice(0, l) : '');

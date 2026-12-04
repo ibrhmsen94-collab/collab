@@ -134,7 +134,7 @@ const views = {
       ${inp('name', 'text', 'required maxlength="120"')}${inp('manager')}
       <label>${t('type')}<select name="type">${C.FUND_TYPES.map((ty) => `<option value="${ty}" ${ty === f.type ? 'selected' : ''}>${t('ty_' + ty)}</option>`).join('')}</select></label>
       ${inp('vintage', 'text', 'maxlength="4" inputmode="numeric"')}
-      <label>${t('currency')}<select name="currency">${['EUR', 'USD', 'GBP', 'CHF', 'SEK', 'NOK', 'DKK', 'JPY', 'TRY'].map((c) => `<option ${c === f.currency ? 'selected' : ''}>${c}</option>`).join('')}</select></label>
+      <label>${t('currency')}<select name="currency">${[...new Set(['EUR', 'USD', 'GBP', 'CHF', 'SEK', 'NOK', 'DKK', 'JPY', 'TRY', f.currency].filter(Boolean))].map((c) => `<option ${c === f.currency ? 'selected' : ''}>${c}</option>`).join('')}</select></label>
       ${inp('commitment', 'number', 'min="0"')}${inp('fxToBase', 'number', 'min="0"')}
       <label class="wide">${t('notes')}<textarea name="notes" rows="2">${h(f.notes)}</textarea></label>
       <div class="actions wide">${isNew ? '' : `<button type="button" class="danger" data-action="delFund">${t('del')}</button>`}<span class="grow"></span><button type="button" data-action="go" data-view="funds">${t('cancel')}</button><button class="primary" type="submit">${t('save')}</button></div>
@@ -223,11 +223,11 @@ app.addEventListener('submit', async (e) => {
 });
 app.addEventListener('change', async (e) => {
   const el = e.target;
-  if (el.id === 'base') { const prev = snap(); S.data.settings.base = el.value; await persist(prev); render(); }
+  if (el.id === 'base') { const prev = snap(); S.data.settings.base = el.value; let other = false; for (const f of S.data.funds) { if (f.currency === el.value) f.fxToBase = 1; else other = true; } if (await persist(prev) && other) S.flash = t('fxCheck'); render(); }
   if (el.id === 'csvIn' && el.files[0]) {
     const file = el.files[0]; el.value = '';
     if (!(await needPro())) return;
-    const { newFunds, newFlows, skipped } = C.importFlows(C.parseCSV(await readFile(file)), S.data.funds, C.uid);
+    const { newFunds, newFlows, skipped } = C.importFlows(C.parseCSV(await readFile(file)), S.data.funds, C.uid, S.data.flows);
     const prev = snap(); S.data.funds.push(...newFunds); S.data.flows.push(...newFlows);
     if (await persist(prev)) S.flash = t('importDone', { n: newFlows.length, s: skipped }); render();
   }

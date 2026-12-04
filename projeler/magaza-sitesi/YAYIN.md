@@ -15,7 +15,7 @@ Her şey hazır. Sizin yapmanız gereken yalnız **hesap açmak, 1 dosyayı dold
 | `extension.*` | Chrome eklentisi için aynı alanlar + `chromeStoreUrl` |
 | `printables.*` | Etsy/Gumroad ürün linkleri (boşsa düğme gizlenir) |
 
-Sonra: `cd projeler/magaza-sitesi && npm run build` → `cikti/site.zip`, `cikti/listing-brochure.zip`, `cikti/chrome-store/*.png`.
+Sonra: `cd projeler/magaza-sitesi && npm run release` (Impressum/e-posta boşsa durur; denemek için `npm run build`) → `cikti/site.zip`, `cikti/listing-brochure.zip`, `cikti/chrome-store/*.png`.
 Hatalı link/eksik productId varsa derleme durur ve nedenini söyler.
 
 ## 1) Siteyi yayınla (5 dk, ücretsiz) — ÖNERİLEN: Cloudflare Pages
@@ -27,7 +27,7 @@ Hatalı link/eksik productId varsa derleme durur ve nedenini söyler.
 - `_headers` dosyası Netlify ve Cloudflare'de güvenlik başlıklarını ve service worker önbellek ayarını uygular.
 
 ## 2) Ödeme / lisans (15 dk) — ÖNERİLEN: Lemon Squeezy (AB KDV'sini satıcı adına öder)
-**Lemon Squeezy**: Store aç → Products → New → fiyat (Vault 39 €, Days 19 €, LP Ledger 79 €, Brochure Pro 29 €) → **License keys: ON** (activation limit 3–5) → Publish → ürün ID + store ID + checkout linki → `store.config.json` → `npm run build` → yeniden yükle.
+**Lemon Squeezy**: Store aç → Products → New → fiyat (Vault 39 €, Days 19 €, LP Ledger 79 €, Brochure Pro 29 €) → **License keys: ON** (activation limit 3–5) → Publish → ürün ID + store ID + checkout linki → `store.config.json` → `npm run release` → yeniden yükle.
 **Gumroad**: New product → Digital → fiyat → Settings'te **"Generate a unique license key per sale"** açık → product ID'yi kopyala → `provider: "gumroad"`.
 Uygulama tarafı hazır: anahtar girilir, tarayıcıdan doğrudan doğrulanır, 7 günde bir yenilenir, internet yoksa 45 gün çalışmaya devam eder.
 
@@ -49,4 +49,4 @@ Dosyalar: `projeler/koleksiyoner-defterleri/cikti/paketler/*.zip` + görseller `
 - Product Hunt'a üçü birlikte "Quietware" olarak.
 
 ## Hızlı sıra
-Cloudflare Pages'e `provider: none` ile hemen yayınla → Lemon Squeezy hesabı onaylanınca ID'leri yaz ve yeniden yükle → Etsy/Gumroad defterler → Chrome Web Store.
+Impressum + e-postayı doldur → `npm run release` → Cloudflare Pages'e `provider: none` ile hemen yayınla → Lemon Squeezy hesabı onaylanınca ID'leri yaz, `npm run release` ve yeniden yükle → Etsy/Gumroad defterler → Chrome Web Store.

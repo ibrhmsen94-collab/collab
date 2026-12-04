@@ -28,4 +28,4 @@ Konumdan otomatik ülke algılama, takvim/uçuş e-postası içe aktarma, vergi 
 
 ## Pro sürüm (lisans)
 Ayar `config.js` (veya `magaza-sitesi/store.config.json` üzerinden). Varsayılan `provider: 'none'` = her şey ücretsiz. Ayrıntı: `../ortak/RAPOR.md`, yayın: `../magaza-sitesi/YAYIN.md`.
-- Ücretsiz: Schengen sayacı ve seyahatler · Pro: planlayıcı, ülke başına 183 gün çubukları/uyarılar, dışa/içe aktarma. Test: `tests/e2e-pro.mjs`.
+- Ücretsiz: Schengen sayacı ve seyahatler · Pro: planlayıcı, ülke başına 183 gün çubukları/uyarılar, içe aktarma (dışa aktarma ücretsiz — veri taşınabilirliği). Test: `tests/e2e-pro.mjs`.

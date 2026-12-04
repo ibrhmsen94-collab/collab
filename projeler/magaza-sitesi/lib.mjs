@@ -9,7 +9,7 @@ export function licenseOf(c, where) {
 export function injectConfig(src, lic) {
   const line = `export const LICENSE = ${JSON.stringify(lic)};`;
   if (!/^export const LICENSE = .*;$/m.test(src)) throw new Error('config.js içinde LICENSE satırı yok');
-  return src.replace(/^export const LICENSE = .*;$/m, line);
+  return src.replace(/^export const LICENSE = .*;$/m, () => line);
 }
 export const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 export function render(html, vars) {
@@ -18,3 +18,12 @@ export function render(html, vars) {
   return html.replace(/\{\{([\w.]+)\}\}/g, (m, k) => { if (!(k in vars)) throw new Error(`bilinmeyen yer tutucu ${m}`); return esc(vars[k]); });
 }
 
+
+/** Yayına çıkmadan doldurulması gereken yer tutucular (Impressum, e-posta) */
+export function placeholders(cfg) {
+  const bad = [];
+  const chk = (k, v) => { v = String(v ?? ''); if (!v.trim() || /\[[^\]]*\]/.test(v) || /@example\.(com|org)$/i.test(v)) bad.push(k); };
+  chk('contactEmail', cfg.contactEmail);
+  for (const k of ['name', 'street', 'city']) chk(`imprint.${k}`, cfg.imprint?.[k]);
+  return bad;
+}

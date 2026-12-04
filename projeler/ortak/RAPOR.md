@@ -6,4 +6,4 @@
 - Lemon Squeezy'de product/store ID eşleşmesi kontrol edilir (başka mağazanın anahtarı geçmez).
 - `openUnlockDialog`: satın al linki (yalnız https) + anahtar girişi.
 - Kopyalar: varlik-kasasi, gun-sayaci, lp-defteri, emlak-brosur-eklentisi. `tests/kopya.test.mjs` hepsinin aynı olduğunu doğrular.
-- Test: `npm test` 9/9.
+- Test: `npm test` 10/10.

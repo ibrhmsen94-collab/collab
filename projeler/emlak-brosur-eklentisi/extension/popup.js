@@ -3,7 +3,7 @@ import { LICENSE, FREE_PER_MONTH } from './config.js';
 import { createLicense, openUnlockDialog } from './license.js';
 const lic = createLicense({ app: 'brochure', config: LICENSE });
 lic.refresh().catch(() => {});
-const month = () => new Date().toISOString().slice(0, 7);
+const month = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`; };
 async function usedThisMonth() { const u = (await store.get('local', 'usage')) || {}; return u.month === month() ? u.count || 0 : 0; }
 const u = UI[uiLang()];
 const root = document.getElementById('root');
@@ -58,10 +58,10 @@ async function main() {
     const b = { agent: g('agent'), agency: g('agency'), phone: g('phone'), email: g('email'), web: g('web'), accent: safeColor(g('accent')), template: g('template'), lang: g('lang'), hidePrice: fd.get('hidePrice') === 'on' };
     await store.set('sync', 'brand', b);
     const data = { title: g('title'), price: g('price'), currency: g('currency'), address: g('address'), area: g('area'), rooms: g('rooms'), bedrooms: g('bedrooms'), bathrooms: g('bathrooms'), description: g('description'), images: fd.getAll('img').map(safeUrl).filter(Boolean).slice(0, 8), url: safeUrl(d.url), brand: b, credit: !lic.isPro() };
-    if (!lic.isPro()) await store.set('local', 'usage', { month: month(), count: (await usedThisMonth()) + 1 });
     await store.set('local', 'brochure', data);
-    if (globalThis.chrome?.tabs) chrome.tabs.create({ url: chrome.runtime.getURL('brochure.html') });
-    else location.href = 'brochure.html';
+    const count = async () => { if (!lic.isPro()) await store.set('local', 'usage', { month: month(), count: (await usedThisMonth()) + 1 }); };
+    if (globalThis.chrome?.tabs) { await chrome.tabs.create({ url: chrome.runtime.getURL('brochure.html') }); await count(); }
+    else { await count(); location.href = 'brochure.html'; }
   });
 }
 main();

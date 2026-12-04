@@ -11,7 +11,13 @@ Fonlara/doğrudan yatırımlara LP olarak giren varlıklı bireyler ve küçük 
 - Ücretsiz: 2 fon · Pro (79 € önerilen): sınırsız fon + CSV. Ayar: `app/config.js`.
 
 ## Test
-`npm test` → birim 7/7 (XIRR Excel doküman örneği 0.373362535), e2e 22 adım (lisanslı Gumroad senaryosu dahil). Ekran görüntüleri: `ekran-goruntuleri/`.
+`npm test` → birim 8/8 (XIRR Excel doküman örneği 0.373362535), e2e 22 adım (lisanslı Gumroad senaryosu dahil). Ekran görüntüleri: `ekran-goruntuleri/`.
 
 ## Sınırlar
 Yatırım tavsiyesi değildir. Lisans istemci taraflıdır (teknik kullanıcı atlatabilir; niş için kabul edildi).
+
+## Denetim sonrası düzeltmeler
+- CSV tekrar içe aktarımında mükerrer akışlar atlanıyor; geçersiz para birimi satırları atlanıyor; formda bilinmeyen para birimi korunuyor.
+- Baz para birimi değişince aynı para birimli fonların kuru 1'e çekiliyor, diğerleri için uyarı.
+- `parseNumber`: "0.125" / "1234.567" ondalık okunuyor. Bozuk kasa dosyası `format` hatası veriyor.
+- Lisans: 429/HTML/beklenmeyen yanıt Pro'yu silmiyor; productId olmadan anahtar kabul edilmiyor (tüm uygulamalar).

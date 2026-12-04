@@ -72,3 +72,17 @@ test('örnek veri tutarlı', () => {
   const d = C.sampleData(T); const p = C.portfolio(d.funds, d.flows, T);
   assert.ok(p.tvpi > 1 && p.irr > 0 && p.upcoming.length === 2);
 });
+
+test('denetim: parseNumber ondalık, CSV mükerrer ve para birimi, bozuk kasa', async () => {
+  assert.equal(C.parseNumber('0.125'), 0.125);
+  assert.equal(C.parseNumber('1234.567'), 1234.567);
+  assert.equal(C.parseNumber('10.000'), 10000);
+  assert.equal(C.parseNumber('-2,500'), -2500);
+  let i = 0; const id = () => 'id' + i++;
+  const rows = [{ date: '2024-01-01', fund: 'A', type: 'call', amount: '100', currency: 'USD' }, { date: '2024-01-01', fund: 'B', type: 'call', amount: '5', currency: 'US$' }];
+  const a = C.importFlows(rows, [], id);
+  assert.equal(a.newFunds.length, 1); assert.equal(a.newFunds[0].currency, 'USD'); assert.equal(a.skipped, 1);
+  const b = C.importFlows(rows.slice(0, 1), a.newFunds, id, a.newFlows);
+  assert.equal(b.newFlows.length, 0); assert.equal(b.skipped, 1);
+  await assert.rejects(C.openVault({ app: 'lp-ledger', iter: 100000, salt: '!!!', iv: 'x', ct: 'x' }, 'p'), /format/);
+});

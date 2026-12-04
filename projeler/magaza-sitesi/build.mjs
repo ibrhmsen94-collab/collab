@@ -8,8 +8,14 @@ const here = dirname(fileURLToPath(import.meta.url));
 const R = (...p) => join(here, ...p);
 const cfg = JSON.parse(readFileSync(process.env.STORE_CONFIG || R('store.config.json'), 'utf8'));
 
-import { licenseOf, injectConfig, render, httpsOrEmpty } from './lib.mjs';
+import { licenseOf, injectConfig, render, httpsOrEmpty, placeholders } from './lib.mjs';
 
+const missing = placeholders(cfg);
+if (missing.length) {
+  const msg = `Doldurulmamış alanlar (store.config.json): ${missing.join(', ')}`;
+  if (process.argv.includes('--release')) throw new Error(msg + ' — Impressum ve e-posta olmadan yayın yapılamaz.');
+  console.warn('UYARI: ' + msg + ' (yayın derlemesi için: npm run release)');
+}
 const today = new Date().toISOString().slice(0, 10);
 const apps = Object.fromEntries(Object.entries(cfg.apps).map(([id, a]) => [id, { ...a, lic: licenseOf(a, `apps.${id}`) }]));
 const ext = licenseOf(cfg.extension, 'extension');

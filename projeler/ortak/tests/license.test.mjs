@@ -52,3 +52,19 @@ test('ağ hatasında kayıtlı lisans silinmez', async () => {
   await l.activate('k'); fail = true; t += 10 * DAY; await l.refresh();
   assert.equal(l.isPro(), true);
 });
+
+test('belirsiz yanıtlar lisansı silmez (429, HTML, beklenmeyen JSON); productId yoksa reddedilir', async () => {
+  const g = { provider: 'gumroad', productId: 'p' };
+  assert.deepEqual(await verifyKey(g, 'k', resp(429, { success: false })), { ok: false, error: 'network' });
+  assert.deepEqual(await verifyKey(g, 'k', async () => ({ status: 200, json: async () => { throw new Error('html'); } })), { ok: false, error: 'network' });
+  assert.deepEqual(await verifyKey(g, 'k', resp(200, { foo: 1 })), { ok: false, error: 'network' });
+  assert.deepEqual(await verifyKey(g, 'k', resp(404, { success: false })), { ok: false, error: 'invalid' });
+  assert.deepEqual(await verifyKey({ provider: 'lemonsqueezy', productId: '' }, 'k', resp(200, { valid: true, meta: {} })), { ok: false, error: 'invalid' });
+  assert.deepEqual(await verifyKey({ provider: 'lemonsqueezy', productId: '1' }, 'k', resp(200, { error: 'x' })), { ok: false, error: 'network' });
+  let t = 0; const store = new Map();
+  const mem = { getItem: (k) => store.get(k) ?? null, setItem: (k, v) => store.set(k, v), removeItem: (k) => store.delete(k) };
+  let r = resp(200, { success: true, purchase: {} });
+  const l = createLicense({ app: 'z', config: g, storage: mem, now: () => t, fetchFn: (...a) => r(...a) });
+  await l.activate('KEY'); t = 8 * 86400000; r = resp(429, {});
+  await l.refresh(); assert.equal(l.isPro(), true);
+});

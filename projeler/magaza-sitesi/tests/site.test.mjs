@@ -102,3 +102,12 @@ test('derleme + tarayıcıda site ve uygulamalar', async () => {
     assert.deepEqual(errors, []);
   } finally { await browser.close(); srv.close(); }
 });
+
+test('denetim: $ kalıpları ve yer tutucu kontrolü', async () => {
+  const { placeholders } = await import('../lib.mjs');
+  const r = injectConfig("export const LICENSE = {};\n", { provider: 'gumroad', productId: 'p', storeId: '', checkoutUrl: "https://a.gumroad.com/l/x?q=$&$'" });
+  assert.ok(r.includes("q=$&$'") && !r.includes('{};'));
+  assert.deepEqual(placeholders({ contactEmail: 'hello@example.com', imprint: { name: '[Vor- und Nachname]', street: 'Hauptstr. 1', city: '' } }), ['contactEmail', 'imprint.name', 'imprint.city']);
+  assert.deepEqual(placeholders({ contactEmail: 'a@b.de', imprint: { name: 'A B', street: 'S 1', city: '10115 Berlin' } }), []);
+  assert.throws(() => execFileSync('node', [join(root, 'build.mjs'), '--release'], { env: { ...process.env, DIST: mkdtempSync(join(tmpdir(), 'qd-')), OUT: mkdtempSync(join(tmpdir(), 'qo-')) }, stdio: 'pipe' }), /Impressum/);
+});

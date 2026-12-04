@@ -7,6 +7,8 @@ export const RECHECK_DAYS = 7, GRACE_DAYS = 45;
 export async function verifyKey(config, key, fetchFn = fetch) {
   key = String(key || '').trim();
   if (!key) return { ok: false, error: 'invalid' };
+  // Ürün kimliği olmadan başka ürünün/mağazanın anahtarı kabul edilmesin
+  if (config.provider !== 'none' && !String(config.productId || '').trim()) return { ok: false, error: 'invalid' };
   let res;
   try {
     if (config.provider === 'gumroad') {
@@ -22,17 +24,21 @@ export async function verifyKey(config, key, fetchFn = fetch) {
   } catch {
     return { ok: false, error: 'network' };
   }
-  let j = {};
-  try { j = await res.json(); } catch {}
-  if (res.status >= 500) return { ok: false, error: 'network' };
+  // Yalnız açık bir red 'invalid' sayılır; çözülemeyen gövde (captive portal), 429 ve 5xx → 'network' (kayıtlı lisans korunur)
+  if (res.status >= 500 || res.status === 429) return { ok: false, error: 'network' };
+  let j;
+  try { j = await res.json(); } catch { return { ok: false, error: 'network' }; }
+  if (!j || typeof j !== 'object') return { ok: false, error: 'network' };
   if (config.provider === 'gumroad') {
+    if (j.success !== true && j.success !== false) return { ok: false, error: 'network' };
     const p = j.purchase || {};
     const ok = j.success === true && !p.refunded && !p.chargebacked && !p.disputed && !p.subscription_ended_at && !p.subscription_failed_at && !p.subscription_cancelled_at;
     return ok ? { ok: true } : { ok: false, error: 'invalid' };
   }
+  if (j.valid !== true && j.valid !== false) return { ok: false, error: 'network' };
   const st = j.license_key?.status;
   const ok = j.valid === true && st !== 'expired' && st !== 'disabled'
-    && (!config.productId || String(j.meta?.product_id) === String(config.productId))
+    && String(j.meta?.product_id) === String(config.productId)
     && (!config.storeId || String(j.meta?.store_id) === String(config.storeId));
   return ok ? { ok: true } : { ok: false, error: 'invalid' };
 }
