@@ -1,0 +1,1 @@
+{"name":"koleksiyoner-defterleri","private":true,"type":"module","scripts":{"build":"node src/build.mjs","test":"node src/build.mjs && node tests/check.mjs"},"devDependencies":{"@fontsource/cormorant-garamond":"^5.3.0","@fontsource/inter":"^5.3.0"}}

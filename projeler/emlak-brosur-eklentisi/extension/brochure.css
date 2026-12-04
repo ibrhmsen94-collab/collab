@@ -26,3 +26,4 @@ footer { padding: 6mm 16mm; font-size: 7.5pt; letter-spacing: .25em; text-transf
 .contact { align-self: start; border-left: 1px solid var(--acc); padding-left: 6mm; font-size: 9pt; } .contact p { margin: 0 0 1.2mm; } .contact .name { font-family: var(--serif); font-size: 14pt; margin-bottom: 2mm; }
 @media print { html { background: none; } .noprint { display: none; } .page { margin: 0; box-shadow: none; } }
 @media screen and (max-width: 820px) { .page { zoom: .45; } }
+.credit { float: right; letter-spacing: .05em; text-transform: none; opacity: .7; }

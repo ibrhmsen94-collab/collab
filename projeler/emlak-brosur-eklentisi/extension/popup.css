@@ -13,3 +13,8 @@ input[type=color] { padding: 2px; height: 32px; }
 .img input { position: absolute; top: 4px; left: 4px; } .img input:checked + img { opacity: 1; outline: 2px solid var(--acc); }
 details summary { cursor: pointer; font-weight: 600; margin: 4px 0; }
 .primary { font: inherit; font-weight: 600; padding: 10px; border: 0; border-radius: 999px; background: var(--acc); color: #fff; cursor: pointer; }
+
+.plan { margin: 0 0 8px; font-size: 12px; color: #777; } .link { border: 0; background: none; color: var(--acc); font: inherit; font-weight: 600; cursor: pointer; padding: 0; text-decoration: underline; }
+.dlg { border: 1px solid var(--line); border-radius: 14px; padding: 14px; width: 330px; } .dlg form { display: grid; gap: 9px; } .dlg h2 { font-size: 15px; margin: 0; } .dlg p { margin: 0; }
+.dlg .err { color: #b42318; min-height: 1.2em; } .dlg .actions { display: flex; gap: 6px; } .dlg .grow { flex: 1; } .dlg .actions button { font: inherit; padding: 7px 12px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: inherit; cursor: pointer; }
+.dlg .buy { display: block; text-align: center; padding: 8px; border-radius: 999px; border: 1px solid var(--acc); color: var(--acc); text-decoration: none; font-weight: 600; }

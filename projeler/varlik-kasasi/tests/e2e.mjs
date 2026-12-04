@@ -70,7 +70,7 @@ try {
   assert.ok(!raw.includes('Rolex') && !raw.includes('Cartier')); ok('IndexedDB yalnızca şifreli veri tutuyor');
 
   await page.click('nav >> text=Insurance report');
-  assert.equal(await page.locator('.report tbody tr').count(), 7); ok('sigorta raporu 7 satır');
+  assert.equal(await page.locator('.report tbody tr').count(), 8); ok('sigorta raporu 8 satır');
   await page.fill('#owner', 'J. Doe'); await page.locator('#owner').blur();
   await page.screenshot({ path: shots + 'masaustu-rapor.png', fullPage: true });
   const pdf = await page.pdf({ format: 'A4' }); assert.ok(pdf.length > 10000); ok('PDF çıktısı üretildi');

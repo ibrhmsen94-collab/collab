@@ -106,3 +106,6 @@ nav button { white-space: nowrap; border-color: transparent; font-size: .9rem; }
 
 .dlg { border: 1px solid var(--line); border-radius: 16px; background: var(--surface); color: var(--ink); padding: 1.2rem; width: min(360px, calc(100% - 32px)); }
 .dlg::backdrop { background: #0006; } .dlg form { display: grid; gap: .8rem; } .dlg p { margin: 0; }
+
+.pro { font-style: normal; font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; color: var(--gold); border: 1px solid var(--gold); border-radius: 999px; padding: .05rem .45rem; margin-left: .3rem; font-family: var(--sans); }
+.dlg h2 { margin: 0; } .dlg label { display: grid; gap: .3rem; } .dlg .buy { display: block; text-align: center; padding: .6rem; border-radius: 999px; border: 1px solid var(--gold); color: var(--gold); text-decoration: none; font-weight: 600; } .dlg .actions { display: flex; gap: .5rem; }

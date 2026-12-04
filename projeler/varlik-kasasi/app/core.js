@@ -1,5 +1,6 @@
 // Varlık Kasası — saf iş mantığı (DOM yok, Node'da test edilebilir)
-export const TYPES = ['watch', 'wine', 'art', 'car', 'jewelry', 'other'];
+export const TYPES = ['watch', 'wine', 'spirits', 'cigar', 'art', 'car', 'jewelry', 'other'];
+export const COUNTED = ['wine', 'spirits', 'cigar']; // adetli kategoriler
 const DAY = 86400000;
 
 // Yerel biçimli sayılar: "1.200,50", "1,200.50", "1 200", "12,5", "€ 9.800"
@@ -42,7 +43,7 @@ export function daysUntil(dateStr, todayStr) {
 }
 
 export function qty(item) {
-  if (item.type !== 'wine') return 1;
+  if (!COUNTED.includes(item.type)) return 1;
   const q = num(item.quantity);
   return Number.isFinite(q) ? Math.max(0, Math.floor(q)) : 1;
 }
@@ -262,6 +263,7 @@ export function sampleItems() {
     { id: uid(), type: 'watch', name: 'Royal Oak 15510ST', brand: 'Audemars Piguet', reference: '15510ST.OO.1320ST.06', purchaseDate: '2023-02-01', purchasePrice: 32000, currentValue: 41500, insuredValue: 41500, valueHistory: [] },
     { id: uid(), type: 'wine', name: 'Château Margaux', brand: 'Château Margaux', vintage: '2010', quantity: 6, purchasePrice: 650, currentValue: 980, drinkFrom: y - 2, drinkTo: y, location: 'Cellar B3', valueHistory: [] },
     { id: uid(), type: 'wine', name: 'Barolo Monfortino', brand: 'Giacomo Conterno', vintage: '2015', quantity: 3, purchasePrice: 900, currentValue: 1200, drinkFrom: y + 3, drinkTo: y + 25, valueHistory: [] },
+    { id: uid(), type: 'spirits', name: 'Single Malt 25 Year Old', brand: 'Example Distillery', vintage: '1998', quantity: 2, purchasePrice: 1400, currentValue: 1650, insuredValue: 0, location: 'Cellar B1', valueHistory: [] },
     { id: uid(), type: 'art', name: 'Untitled (Blue)', brand: 'Local artist', purchaseDate: '2019-09-20', purchasePrice: 18000, currentValue: 24000, insuredValue: 0, heir: 'Daughter', valueHistory: [] },
     { id: uid(), type: 'car', name: '911 Carrera (993)', brand: 'Porsche', serial: 'WP0ZZZ99ZTS3xxxxx', purchasePrice: 78000, currentValue: 96000, insuredValue: 90000, nextService: `${y}-12-20`, valueHistory: [] },
   ];

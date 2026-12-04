@@ -40,3 +40,9 @@ input, select { font: inherit; color: var(--ink); background: var(--bg); border:
 .trips .n { font-variant-numeric: tabular-nums; }
 @media (max-width: 560px) { .trips button { grid-template-columns: 1fr auto; } .trips button .muted { grid-column: 1 / -1; grid-row: 2; } .ringrow { flex-direction: column; align-items: flex-start; } }
 #year { flex: none; } .card h2 + form + h2 { margin-top: 1.2rem; }
+
+.pro { font-style: normal; font-size: .65rem; letter-spacing: .1em; text-transform: uppercase; color: var(--acc); border: 1px solid var(--acc); border-radius: 999px; padding: .05rem .45rem; vertical-align: middle; }
+.procard { border: 1px dashed var(--line); border-radius: 12px; padding: .8rem; display: grid; gap: .5rem; justify-items: start; margin-bottom: .8rem; } .procard p { margin: 0; }
+.dlg { border: 1px solid var(--line); border-radius: 16px; background: var(--card); color: var(--ink); padding: 1.2rem; width: min(360px, calc(100% - 32px)); } .dlg::backdrop { background: #0006; }
+.dlg form { display: grid; gap: .8rem; } .dlg h2, .dlg p { margin: 0; } .dlg label { display: grid; gap: .3rem; font-size: .85rem; color: var(--muted); } .dlg .err { color: var(--bad); min-height: 1.2em; }
+.dlg .actions { display: flex; gap: .5rem; } .dlg .grow { flex: 1; } .dlg .buy { display: block; text-align: center; padding: .6rem; border-radius: 999px; border: 1px solid var(--acc); color: var(--acc); text-decoration: none; font-weight: 600; }

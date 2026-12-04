@@ -35,7 +35,7 @@ else {
       <div class="desc"><p class="k">${l.features}</p><p>${esc(d.description)}</p></div>
       ${contact}
     </div>
-    <footer>${esc(b.agency || b.agent)}${b.phone ? ' · ' + esc(b.phone) : ''}</footer>
+    <footer>${esc(b.agency || b.agent)}${b.phone ? ' · ' + esc(b.phone) : ''}${d.credit ? `<span class="credit">${l.credit}</span>` : ''}</footer>
   </section>`;
 }
 document.getElementById('print').addEventListener('click', () => print());

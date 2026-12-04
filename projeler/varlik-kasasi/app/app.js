@@ -1,5 +1,9 @@
 import * as C from './core.js';
 import { STR, LANGS } from './i18n.js';
+import { LICENSE, FREE_LIMIT } from './config.js';
+import { createLicense, openUnlockDialog } from './license.js';
+const lic = createLicense({ app: 'vault', config: LICENSE });
+lic.refresh().catch(() => {});
 
 // ---------- depolama (IndexedDB, yalnızca şifreli blob) ----------
 const DB = 'varlik-kasasi', STORE = 'kv';
@@ -27,6 +31,8 @@ const money = (n) => new Intl.NumberFormat(loc(), { style: 'currency', currency:
 const fdate = (d) => { const x = C.parseDate(d); return x ? x.toLocaleDateString(loc(), { timeZone: 'UTC', year: 'numeric', month: 'short', day: 'numeric' }) : h(d); };
 const safeImg = (src) => (typeof src === 'string' && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(src) ? src : '');
 const today = () => C.todayISO();
+const unlockPro = () => openUnlockDialog(lic, { title: t('proTitle'), body: t('proBody') + ' ' + t('freeLimit', { n: FREE_LIMIT }), buy: t('buy'), enter: t('enterKey'), activate: t('activate'), cancel: t('cancel'), invalid: t('invalidKey'), network: t('network') }).then((ok) => { if (ok) render(); return ok; });
+const canAdd = (n = 1) => lic.isPro() || S.data.items.length + n <= FREE_LIMIT;
 document.documentElement.lang = lang;
 
 const bc = 'BroadcastChannel' in self ? new BroadcastChannel('varlik-kasasi') : null;
@@ -114,7 +120,7 @@ function render() {
   const tabs = ['dashboard', 'collection', 'report', 'settings'];
   app.innerHTML = `
   <header class="top">
-    <div class="brand">${crest()}<span>${t('appName')}</span></div>
+    <div class="brand">${crest()}<span>${t('appName')}</span>${lic.configured && lic.isPro() ? `<em class="pro">${t('pro')}</em>` : ''}</div>
     <nav>${tabs.map((v) => `<button data-action="go" data-view="${v}" class="${S.view === v || (v === 'collection' && S.view === 'form') ? 'on' : ''}">${t(v)}</button>`).join('')}</nav>
     <button class="ghost" data-action="lock" title="${t('lock')}">🔒 <span class="hide-s">${t('lock')}</span></button>
   </header>
@@ -161,15 +167,15 @@ const views = {
   },
 
   form() {
-    const it = S.editing, wine = it.type === 'wine';
-    const f = (name, type = 'text', extra = '') => `<label>${t(name)}${name === 'currentValue' && wine ? ` <small>(${t('perBottle')})</small>` : ''}<input name="${name}" type="${type}" value="${h(it[name])}" ${type === 'number' ? 'step="any" inputmode="decimal"' : ''} ${extra}></label>`;
+    const it = S.editing, wine = it.type === 'wine', counted = C.COUNTED.includes(it.type);
+    const f = (name, type = 'text', extra = '') => `<label>${t(name)}${name === 'currentValue' && counted ? ` <small>(${t('perBottle')})</small>` : ''}<input name="${name}" type="${type}" value="${h(it[name])}" ${type === 'number' ? 'step="any" inputmode="decimal"' : ''} ${extra}></label>`;
     const hist = (it.valueHistory || []).filter((p) => Number.isFinite(p.value));
     return `
     <form id="itemForm" class="card form" autocomplete="off">
       <h2>${it._new ? t('add') : h(it.name)}</h2>
       <label>${t('type')}<select name="type">${C.TYPES.map((ty) => `<option value="${ty}" ${ty === it.type ? 'selected' : ''}>${typeLabel(ty)}</option>`).join('')}</select></label>
       ${f('name', 'text', 'required')}${f('brand')}
-      ${wine ? f('vintage') + f('quantity', 'number', 'min="0"') + f('drinkFrom', 'number') + f('drinkTo', 'number') : f('reference') + f('serial') + f('nextService', 'date')}
+      ${wine ? f('vintage') + f('quantity', 'number', 'min="0"') + f('drinkFrom', 'number') + f('drinkTo', 'number') : counted ? f('vintage') + f('quantity', 'number', 'min="0"') + f('reference') : f('reference') + f('serial') + f('nextService', 'date')}
       ${f('purchaseDate', 'date')}${f('purchasePrice', 'number', 'min="0"')}${f('currentValue', 'number', 'min="0"')}
       ${f('insuredValue', 'number', 'min="0"')}${f('insuranceRenewal', 'date')}
       ${f('location')}${f('heir')}
@@ -189,6 +195,7 @@ const views = {
   },
 
   report() {
+    if (!lic.isPro()) return `<section class="empty card">${crest()}<h2>${t('report')}</h2><p class="muted">${t('proFeature')} ${t('proBody')}</p><div class="actions"><button class="primary" data-action="pro">${t('activate')}</button></div></section>`;
     const items = [...S.data.items].sort((a, b) => C.itemValue(b) - C.itemValue(a));
     const tot = C.totals(items);
     const ins = items.reduce((s, i) => s + (Number(i.insuredValue) || 0), 0);
@@ -201,7 +208,7 @@ const views = {
         <tbody>${items.map((it, i) => `<tr>
           <td>${i + 1}</td><td>${safeImg(it.photos?.[0]) ? `<img src="${safeImg(it.photos[0])}" alt="">` : ''}</td>
           <td>${typeLabel(it.type)}</td>
-          <td><b>${h(it.brand)}</b> ${h(it.name)}${it.type === 'wine' ? ` ${h(it.vintage)} × ${C.qty(it)}` : ''}${it.location ? `<br><small>${t('location')}: ${h(it.location)}</small>` : ''}</td>
+          <td><b>${h(it.brand)}</b> ${h(it.name)}${C.COUNTED.includes(it.type) ? ` ${h(it.vintage)} × ${C.qty(it)}` : ''}${it.location ? `<br><small>${t('location')}: ${h(it.location)}</small>` : ''}</td>
           <td><small>${h(it.serial)}${it.serial && it.reference ? '<br>' : ''}${h(it.reference)}</small></td>
           <td>${it.purchaseDate ? fdate(it.purchaseDate) : ''}</td>
           <td class="num">${money(C.itemValue(it))}</td><td class="num">${it.insuredValue ? money(it.insuredValue) : '—'}</td></tr>`).join('')}</tbody>
@@ -219,6 +226,7 @@ const views = {
         <label>${t('currency')}<select id="currency">${['EUR', 'USD', 'CHF', 'GBP', 'TRY'].map((c) => `<option ${c === st.currency ? 'selected' : ''}>${c}</option>`).join('')}</select></label>
         <p class="muted">${t('autolock')}</p>
       </section>
+      ${lic.configured ? `<section class="card"><h2>${t('pro')}</h2>${lic.isPro() ? `<p>✓ ${t('proActive')} <small class="muted">${h(lic.maskedKey())}</small></p><button data-action="removeKey">${t('removeKey')}</button>` : `<p class="muted">${t('proBody')} ${t('freeLimit', { n: FREE_LIMIT })}</p><button class="primary" data-action="pro">${t('activate')}</button>`}</section>` : ''}
       <section class="card"><h2>${t('backup')}</h2>
         <button data-action="exportBackup">${t('exportBackup')}</button>
         <label class="btn">${t('importBackup')}<input type="file" id="backupIn" accept=".json,.vault,application/json" hidden></label>
@@ -253,7 +261,7 @@ function listHTML() {
     return `<button class="item" data-action="open" data-id="${h(it.id)}">
       <div class="thumb">${img ? `<img src="${img}" alt="">` : `<span>${h(typeLabel(it.type)[0])}</span>`}</div>
       <div class="meta"><small>${typeLabel(it.type)}${it.brand ? ' · ' + h(it.brand) : ''}</small><b>${h(it.name)}${it.type === 'wine' && it.vintage ? ' ' + h(it.vintage) : ''}</b>
-        <span>${money(C.itemValue(it))}${it.type === 'wine' ? ` · ${C.qty(it)} ${t('quantity').toLowerCase()}` : ''}${ds ? ` <em class="badge ${ds}">${t('d_' + ds)}</em>` : ''}</span></div>
+        <span>${money(C.itemValue(it))}${C.COUNTED.includes(it.type) ? ` · ${C.qty(it)} ${t('quantity').toLowerCase()}` : ''}${ds ? ` <em class="badge ${ds}">${t('d_' + ds)}</em>` : ''}</span></div>
     </button>`;
   }).join('');
 }
@@ -300,7 +308,7 @@ const actions = {
   go(el) { S.view = el.dataset.view; S.editing = null; render(); },
   lock,
   filter(el) { S.filter = el.dataset.type; S.view = 'collection'; render(); },
-  new() { S.editing = { _new: true, id: C.uid(), type: S.filter !== 'all' ? S.filter : 'watch', photos: [], valueHistory: [] }; S.view = 'form'; render(); },
+  async new() { if (!canAdd() && !(await unlockPro())) return; S.editing = { _new: true, id: C.uid(), type: S.filter !== 'all' ? S.filter : 'watch', photos: [], valueHistory: [] }; S.view = 'form'; render(); },
   open(el) { const it = S.data.items.find((i) => i.id === el.dataset.id); if (!it) return; S.editing = structuredClone(it); S.view = 'form'; render(); },
   async del() {
     if (!confirm(t('confirmDel'))) return;
@@ -310,7 +318,9 @@ const actions = {
   },
   rmphoto(el) { const form = document.getElementById('itemForm'); S.editing = readItemForm(form); S.editing.photos.splice(Number(el.dataset.i), 1); render(); },
   print() { window.print(); },
-  async sample() { const prev = snap(); S.data.items.push(...C.sampleItems()); await persist(prev); S.view = 'dashboard'; render(); },
+  async pro() { await unlockPro(); },
+  removeKey() { lic.deactivate(); render(); },
+  async sample() { const prev = snap(); const smp = C.sampleItems(); S.data.items.push(...(lic.isPro() ? smp : smp.slice(0, Math.max(0, FREE_LIMIT - S.data.items.length)))); await persist(prev); S.view = 'dashboard'; render(); },
   exportBackup() { kvGet('vault').then((b) => download(`vault-${today()}.json`, JSON.stringify(b), 'application/json')); },
   exportCsv() { download(`collection-${today()}.csv`, '﻿' + C.toCSV(S.data.items), 'text/csv'); },
 };
@@ -347,6 +357,7 @@ app.addEventListener('change', async (e) => {
     render();
   }
   if (el.id === 'csvIn' && el.files[0]) {
+    if (!lic.isPro() && !(await unlockPro())) { el.value = ''; return; }
     const items = C.importRows(C.parseCSV(await readFile(el.files[0])), document.getElementById('csvType').value);
     const prev = snap(); S.data.items.push(...items); if (await persist(prev)) S.flash = t('importDone', { n: items.length }); render();
   }

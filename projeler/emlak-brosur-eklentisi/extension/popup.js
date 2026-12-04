@@ -1,4 +1,10 @@
 import { UI, uiLang, esc, safeUrl, safeColor, store } from './shared.js';
+import { LICENSE, FREE_PER_MONTH } from './config.js';
+import { createLicense, openUnlockDialog } from './license.js';
+const lic = createLicense({ app: 'brochure', config: LICENSE });
+lic.refresh().catch(() => {});
+const month = () => new Date().toISOString().slice(0, 7);
+async function usedThisMonth() { const u = (await store.get('local', 'usage')) || {}; return u.month === month() ? u.count || 0 : 0; }
 const u = UI[uiLang()];
 const root = document.getElementById('root');
 document.getElementById('status').textContent = u.extracting;
@@ -16,7 +22,10 @@ async function main() {
   try { d = await readListing(); } catch { d = null; }
   if (!d || (!d.title && !d.images?.length)) { root.innerHTML = `<p class="status">${u.noData}</p>`; return; }
   const brand = Object.assign({ agent: '', agency: '', phone: '', email: '', web: '', accent: '#a07c3b', template: 'classic', lang: uiLang(), hidePrice: false }, (await store.get('sync', 'brand')) || {});
+  const used = await usedThisMonth();
+  const unlock = () => openUnlockDialog(lic, { title: u.proTitle, body: u.proBody, buy: u.buy, enter: u.enterKey, activate: u.activate, cancel: u.cancel, invalid: u.invalidKey, network: u.network });
   root.innerHTML = `
+  ${lic.configured ? `<p class="plan">${lic.isPro() ? `✓ ${u.proActive}` : `${esc(u.left.replace('{n}', Math.max(0, FREE_PER_MONTH - used)))} · <button type="button" id="goPro" class="link">${u.pro}</button>`}</p>` : ''}
   <form id="f">
     ${field('title', d.title)}
     <div class="two">${field('price', d.price)}<label>${u.currency}<select name="currency">${[...new Set(['EUR', 'CHF', 'GBP', 'USD', 'TRY', 'AED', ...(/^[A-Z]{3}$/.test(d.currency || '') ? [d.currency] : [])])].map((c) => `<option ${c === (d.currency || 'EUR') ? 'selected' : ''}>${c}</option>`).join('')}</select></label></div>
@@ -36,16 +45,20 @@ async function main() {
     <button class="primary" type="submit">${u.create}</button>
   </form>`;
   const form = root.querySelector('#f');
+  root.querySelector('#goPro')?.addEventListener('click', async () => { if (await unlock()) location.reload(); });
   form.addEventListener('change', (e) => {
     if (e.target.name === 'img' && form.querySelectorAll('[name=img]:checked').length > 8) e.target.checked = false;
   });
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
+    const pro = lic.isPro();
+    if (!pro && (await usedThisMonth()) >= FREE_PER_MONTH && !(await unlock())) return;
     const fd = new FormData(form);
     const g = (k) => String(fd.get(k) || '').trim();
     const b = { agent: g('agent'), agency: g('agency'), phone: g('phone'), email: g('email'), web: g('web'), accent: safeColor(g('accent')), template: g('template'), lang: g('lang'), hidePrice: fd.get('hidePrice') === 'on' };
     await store.set('sync', 'brand', b);
-    const data = { title: g('title'), price: g('price'), currency: g('currency'), address: g('address'), area: g('area'), rooms: g('rooms'), bedrooms: g('bedrooms'), bathrooms: g('bathrooms'), description: g('description'), images: fd.getAll('img').map(safeUrl).filter(Boolean).slice(0, 8), url: safeUrl(d.url), brand: b };
+    const data = { title: g('title'), price: g('price'), currency: g('currency'), address: g('address'), area: g('area'), rooms: g('rooms'), bedrooms: g('bedrooms'), bathrooms: g('bathrooms'), description: g('description'), images: fd.getAll('img').map(safeUrl).filter(Boolean).slice(0, 8), url: safeUrl(d.url), brand: b, credit: !lic.isPro() };
+    if (!lic.isPro()) await store.set('local', 'usage', { month: month(), count: (await usedThisMonth()) + 1 });
     await store.set('local', 'brochure', data);
     if (globalThis.chrome?.tabs) chrome.tabs.create({ url: chrome.runtime.getURL('brochure.html') });
     else location.href = 'brochure.html';

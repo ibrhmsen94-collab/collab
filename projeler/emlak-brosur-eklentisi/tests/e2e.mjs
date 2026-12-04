@@ -69,7 +69,7 @@ try {
   await pp.locator('.p1 h1').waitFor();
   assert.equal(await pp.locator('.page').count(), 2);
   assert.match(await pp.locator('.price').innerText(), /€2,450,000/);
-  assert.equal(await pp.locator('.gallery img').count(), 5); ok('broşür: 2 sayfa, fiyat biçimi, 5 galeri fotoğrafı');
+  assert.equal(await pp.locator('.gallery img').count(), 5); assert.equal(await pp.locator('.credit').count(), 0); ok('broşür: 2 sayfa, fiyat biçimi, 5 galeri fotoğrafı, ücretsiz modda alt bilgi yok');
   await pp.waitForFunction(() => [...document.images].every((i) => i.complete));
   await pp.screenshot({ path: shots + 'brosur-klasik.png', fullPage: true });
   const pdf = await pp.pdf({ preferCSSPageSize: true, printBackground: true });
@@ -83,6 +83,24 @@ try {
   assert.equal(await pp.locator('h1 img').count(), 0); ok('noir şablon, fiyat gizleme, HTML kaçışı');
   await pp.waitForFunction(() => [...document.images].every((i) => i.complete));
   await pp.screenshot({ path: shots + 'brosur-noir.png', fullPage: true });
+
+  // Lisanslı mod: ayda 3 ücretsiz broşür, sonra kilit penceresi
+  const lp = await browser.newPage({ viewport: { width: 400, height: 900 }, locale: 'en-GB' }); watch(lp);
+  await lp.route('**/config.js', (r) => r.fulfill({ contentType: 'text/javascript', body: "export const LICENSE = { provider: 'gumroad', productId: 'b', checkoutUrl: 'https://example.gumroad.com/l/b' }; export const FREE_PER_MONTH = 3;" }));
+  await lp.route('https://api.gumroad.com/**', (r) => { const good = (r.request().postData() || '').includes('license_key=GOOD'); return r.fulfill({ status: good ? 200 : 404, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify({ success: good, purchase: {} }) }); });
+  await lp.addInitScript((data) => { globalThis.chrome = { tabs: { query: async () => [{ id: 1 }], create: () => { location.href = 'brochure.html'; } }, scripting: { executeScript: async () => [{ result: data }] }, runtime: { getURL: (p) => p } }; }, a);
+  for (let i = 0; i < 3; i++) {
+    await lp.goto(origin + '/ext/popup.html'); await lp.locator('.plan').waitFor();
+    assert.match(await lp.locator('.plan').innerText(), new RegExp(`${3 - i} free brochures left`));
+    await lp.click('button.primary'); await lp.waitForURL(/brochure\.html/); await lp.locator('.credit').waitFor();
+  }
+  ok('3 ücretsiz broşür, alt bilgi satırıyla');
+  await lp.goto(origin + '/ext/popup.html'); await lp.locator('.plan').waitFor(); await lp.click('button.primary');
+  await lp.locator('dialog.unlock').waitFor(); ok('4. broşürde kilit');
+  await lp.fill('dialog [name=key]', 'GOOD-1'); await lp.click('dialog .primary');
+  await lp.waitForURL(/brochure\.html/); await lp.locator('.p1 h1').waitFor();
+  assert.equal(await lp.locator('.credit').count(), 0); ok('Pro: sınırsız, alt bilgi yok');
+  await lp.close();
 
   // Gerçek eklenti yüklemesi (manifest doğrulama)
   const ctx = await chromium.launchPersistentContext('', { channel: 'chromium', args: [`--disable-extensions-except=${ext}`, `--load-extension=${ext}`] });

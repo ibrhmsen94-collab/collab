@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node --test tests/core.test.mjs && node tests/e2e.mjs",
+    "test": "node --test tests/core.test.mjs && node tests/e2e.mjs && node tests/e2e-pro.mjs",
     "serve": "python3 -m http.server 8090 -d app"
   }
 }

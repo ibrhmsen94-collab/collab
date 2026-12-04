@@ -1,0 +1,1 @@
+{"name":"lp-defteri","private":true,"type":"module","scripts":{"test":"node --test tests/core.test.mjs && node tests/e2e.mjs","serve":"python3 -m http.server 8091 -d app"}}
