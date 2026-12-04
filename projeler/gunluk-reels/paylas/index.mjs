@@ -43,6 +43,12 @@ async function main() {
   const env = process.env;
   const isler = plan(env, durum);
   for (const i of isler) console.log(i.atla ? `- ${i.k}: atlandı (${i.atla})` : `- ${i.k}: yüklenecek`);
+  const eksik = [...new Set(isler.filter((i) => i.atla === "kimlik bilgisi yok").map((i) => i.k.split("-")[0]))];
+  if (eksik.length) {
+    const msg = `${tarih}: ${eksik.join(", ")} için kimlik bilgisi (GitHub Secrets) yok — bu platformlara HİÇBİR ŞEY yüklenmedi.`;
+    console.log(`::warning title=Paylaşım yapılmadı::${msg}`);
+    if (env.GITHUB_STEP_SUMMARY) writeFileSync(env.GITHUB_STEP_SUMMARY, `### ⚠️ Paylaşım yapılmadı\n${msg}\n`, { flag: "a" });
+  }
   if (kuru) return;
 
   const tok = {};
