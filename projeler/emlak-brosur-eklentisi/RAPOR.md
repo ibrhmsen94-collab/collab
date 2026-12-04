@@ -35,3 +35,7 @@ Analizdeki #33: emlak danışmanları için Chrome MV3 eklentisi. Açık olan il
 ## Sınırlar
 - Bazı portallar başka sitelerden görsel yüklenmesini (hotlink) engelleyebilir. Bu durumda broşürde o fotoğraf boş kalır.
 - Lisans/ödeme entegrasyonu (ör. Lemon Squeezy lisans anahtarı) mağaza ve ödeme hesabı açıldıktan sonra eklenecek.
+
+## Pro sürüm (lisans)
+Ayar `config.js` (veya `magaza-sitesi/store.config.json` üzerinden). Varsayılan `provider: 'none'` = her şey ücretsiz. Ayrıntı: `../ortak/RAPOR.md`, yayın: `../magaza-sitesi/YAYIN.md`.
+- Ücretsiz: ayda 3 broşür (altbilgide küçük kredi satırı) · Pro: sınırsız, kredi satırı yok. e2e 13/13. Güncel paket: `../magaza-sitesi/cikti/listing-brochure.zip`.

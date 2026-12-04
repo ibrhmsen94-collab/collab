@@ -1,0 +1,19 @@
+{
+  "_not": "Tek ayar dosyası. provider: none | gumroad | lemonsqueezy. Boş bırakılan link sitede gizlenir.",
+  "brand": "Quietware",
+  "contactEmail": "hello@example.com",
+  "imprint": {
+    "name": "[Vor- und Nachname]",
+    "street": "[Straße Hausnummer]",
+    "city": "[PLZ Ort]",
+    "country": "Deutschland",
+    "vatId": ""
+  },
+  "apps": {
+    "vault": { "src": "../varlik-kasasi/app", "provider": "none", "productId": "", "storeId": "", "checkoutUrl": "" },
+    "days":  { "src": "../gun-sayaci/app",    "provider": "none", "productId": "", "storeId": "", "checkoutUrl": "" },
+    "lp":    { "src": "../lp-defteri/app",    "provider": "none", "productId": "", "storeId": "", "checkoutUrl": "" }
+  },
+  "extension": { "provider": "none", "productId": "", "storeId": "", "checkoutUrl": "", "chromeStoreUrl": "" },
+  "printables": { "watch": "", "wine": "", "legacy": "", "bundle": "" }
+}

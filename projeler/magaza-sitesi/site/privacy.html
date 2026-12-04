@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en" data-l="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Privacy — {{brand}}</title><link rel="stylesheet" href="styles.css"><link rel="icon" href="favicon.svg"><script src="site.js" defer></script></head>
+<body><div class="wrap"><header><a class="logo" href="./">{{brand}}</a><div class="lang"><button data-set="en">EN</button> <button data-set="de">DE</button></div></header>
+<main class="legal">
+<div lang="en">
+<h1>Privacy policy</h1>
+<p>Last updated: {{date}}. Controller: {{imprint.name}}, {{imprint.street}}, {{imprint.city}}, {{imprint.country}} · {{contactEmail}}</p>
+<h2>1. Your content stays on your device</h2>
+<p>Vault, Days and LP Ledger store everything you enter only in your browser (IndexedDB / localStorage) on your device. Vault and LP Ledger encrypt it with your password (AES-256-GCM). We have no server that receives, stores or can read this content. The Chrome extension “Listing to Luxury Brochure” reads the page you choose only when you click it, and stores your branding settings in Chrome’s local storage.</p>
+<h2>2. Licence check</h2>
+<p>If you buy a Pro licence and enter the key, the app sends the key and product ID directly from your browser to our payment provider (Gumroad, Inc. or Lemon Squeezy LLC) to check it — again about every 7 days. No other data is sent. Legal basis: Art. 6(1)(b) GDPR (contract). The payment provider processes your purchase under its own privacy policy as merchant of record.</p>
+<h2>3. Hosting</h2>
+<p>This website is served by a hosting provider (e.g. Netlify, Cloudflare or GitHub Pages) that processes technically necessary server logs (IP address, time, requested file) for security and delivery. Legal basis: Art. 6(1)(f) GDPR. We use no cookies, no analytics and no third-party trackers.</p>
+<h2>4. Your rights</h2>
+<p>You have the rights of access, rectification, erasure, restriction, portability and objection (Art. 15–21 GDPR) and may complain to a supervisory authority. Because your app data never reaches us, you can delete it at any time by clearing the app’s site data.</p>
+</div>
+<div lang="de">
+<h1>Datenschutzerklärung</h1>
+<p>Stand: {{date}}. Verantwortlicher: {{imprint.name}}, {{imprint.street}}, {{imprint.city}}, {{imprint.country}} · {{contactEmail}}</p>
+<h2>1. Ihre Inhalte bleiben auf Ihrem Gerät</h2>
+<p>Vault, Days und LP Ledger speichern alle Eingaben ausschließlich in Ihrem Browser (IndexedDB / localStorage) auf Ihrem Gerät. Vault und LP Ledger verschlüsseln sie mit Ihrem Passwort (AES-256-GCM). Wir betreiben keinen Server, der diese Inhalte empfängt, speichert oder lesen kann. Die Chrome-Erweiterung „Listing to Luxury Brochure“ liest die gewählte Seite nur auf Ihren Klick und speichert Ihre Branding-Einstellungen lokal in Chrome.</p>
+<h2>2. Lizenzprüfung</h2>
+<p>Wenn Sie eine Pro-Lizenz kaufen und den Schlüssel eingeben, sendet die App den Schlüssel und die Produkt-ID direkt aus Ihrem Browser an unseren Zahlungsanbieter (Gumroad, Inc. oder Lemon Squeezy LLC) zur Prüfung — erneut etwa alle 7 Tage. Weitere Daten werden nicht übertragen. Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO. Der Zahlungsanbieter verarbeitet Ihren Kauf als Merchant of Record nach eigener Datenschutzerklärung.</p>
+<h2>3. Hosting</h2>
+<p>Diese Website wird von einem Hosting-Anbieter (z. B. Netlify, Cloudflare oder GitHub Pages) ausgeliefert, der technisch notwendige Server-Logs (IP-Adresse, Zeitpunkt, abgerufene Datei) zur Sicherheit und Auslieferung verarbeitet. Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO. Wir verwenden keine Cookies, keine Analyse-Tools und keine Tracker Dritter.</p>
+<h2>4. Ihre Rechte</h2>
+<p>Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung, Datenübertragbarkeit und Widerspruch (Art. 15–21 DSGVO) sowie auf Beschwerde bei einer Aufsichtsbehörde. Da Ihre App-Daten uns nie erreichen, können Sie sie jederzeit durch Löschen der Website-Daten entfernen.</p>
+</div>
+</main>
+<footer><span>© {{year}} {{brand}}</span><a href="./">Home</a><a href="imprint.html">Impressum</a></footer></div></body></html>

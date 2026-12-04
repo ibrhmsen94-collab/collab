@@ -25,3 +25,7 @@ Analizdeki #9 Çok Ülkeli Gün Sayacı: Schengen 90/180 kuralı ve 183 gün ver
 
 ## Ücretli sürüm için genişletme alanı
 Konumdan otomatik ülke algılama, takvim/uçuş e-postası içe aktarma, vergi danışmanına PDF rapor.
+
+## Pro sürüm (lisans)
+Ayar `config.js` (veya `magaza-sitesi/store.config.json` üzerinden). Varsayılan `provider: 'none'` = her şey ücretsiz. Ayrıntı: `../ortak/RAPOR.md`, yayın: `../magaza-sitesi/YAYIN.md`.
+- Ücretsiz: Schengen sayacı ve seyahatler · Pro: planlayıcı, ülke başına 183 gün çubukları/uyarılar, dışa/içe aktarma. Test: `tests/e2e-pro.mjs`.

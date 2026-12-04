@@ -216,3 +216,25 @@ Ucuz fiyat bu kitlede **güven kaybıdır**; zengin kullanıcı 2,99 € uygulam
 - **Yayın (GitHub Pages / Chrome Web Store):** dışa dönük yayın kullanıcı onayı gerektiriyor; Chrome Web Store tek seferlik 5 $ geliştirici kaydı gerektiriyor.
 - **Ödeme/lisans (Lemon Squeezy, Gumroad):** satıcı hesabı ve vergi bilgisi kullanıcıya ait.
 - **Yerel iOS widget sürümleri:** Xcode (macOS) ve Apple Developer hesabı (99 $/yıl) gerektiriyor.
+
+## 9. Ek araştırma ve ikinci dalga (04.12.2026)
+**Elenenler**
+- At sahipleri uygulamaları: pazar dolu, kitle küçük.
+- XRechnung görüntüleyici: ücretsiz resmi/açık kaynak araçlar var, varlıklı kitleyle ilgisi yok.
+
+**Seçilenler**
+- **LP Ledger** (fırsat #-yeni): bireysel LP / küçük family office için boşluk doğrulandı. Kurumsal araçlar (Carta LP, Allvue, Addepar) pahalı veya kurumsal; bireyler Excel kullanıyor. Uygulandı → `projeler/lp-defteri/`.
+- **Premium basılabilir defterler**: saat, şarap ve "legacy file" (aile acil durum dosyası). Etsy/Gumroad'da yayını en kolay ürün; stok ve destek yükü yok. Uygulandı → `projeler/koleksiyoner-defterleri/`.
+- Vault'a alkollü içki ve puro türleri eklendi (aynı koleksiyoncu kitlesi).
+
+**Para kazanma: sunucusuz lisans**
+| | Gumroad | Lemon Squeezy |
+|---|---|---|
+| Lisans API (tarayıcıdan, CORS) | Var | Var |
+| AB KDV (merchant of record) | Var | Var |
+| Kurulum | En hızlı | Biraz daha uzun, mağaza onayı var |
+Seçim: ikisi de destekleniyor; varsayılan öneri Lemon Squeezy (store ID ile anahtar eşleştirme).
+
+**Barındırma**: Cloudflare Pages (ücretsiz, zip yükleme, `_headers`) > Netlify (Drop çok kolay ama hesapsız site silinir) > GitHub Pages.
+
+Kaynaklar: Gumroad License Keys yardım sayfası (help.gumroad.com), Lemon Squeezy License API belgeleri (docs.lemonsqueezy.com/api/license-api), Cloudflare Pages Direct Upload belgeleri (developers.cloudflare.com/pages), Chrome Web Store geliştirici kaydı (developer.chrome.com/docs/webstore).

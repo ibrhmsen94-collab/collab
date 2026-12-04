@@ -69,3 +69,23 @@ Yeni proje eklemek için aşağıdaki şablonu kopyala. Ajan `BEKLIYOR` olanlar�
 ## shopify-lux-eklentileri
 - Durum: ENGEL — Shopify Partner hesabı + geliştirme mağazası gerekli.
 - Amaç: Bekleme listesi/tahsis (#24), randevulu satış (#20), Dijital Ürün Pasaportu (#21).
+
+## ortak
+- Durum: BITTI
+- Amaç: Sunucusuz Gumroad/Lemon Squeezy lisans modülü (Pro katmanları için).
+- Çıktı: `projeler/ortak/` · test 9/9.
+
+## lp-defteri
+- Durum: BITTI (yayın kullanıcıda)
+- Amaç: Bireysel LP'ler için çevrimdışı, şifreli private markets portföyü (IRR/TVPI/DPI, J-eğrisi).
+- Çıktı: `projeler/lp-defteri/` · birim 7/7, e2e 22/22.
+
+## koleksiyoner-defterleri
+- Durum: ENGEL — üretim BITTI; Etsy/Gumroad hesabı ve yayın kullanıcıda.
+- Amaç: Saat, şarap ve vasiyet/aile dosyası için premium basılabilir PDF defterler (EN/DE, A4/Letter).
+- Çıktı: `projeler/koleksiyoner-defterleri/cikti/` · 12 PDF, 6 liste görseli, 3 satış paketi · test 18/18.
+
+## magaza-sitesi
+- Durum: ENGEL — site/paketler hazır; hosting, ödeme ve Chrome geliştirici hesabı (5 $) kullanıcıda.
+- Amaç: Tüm ürünler için tek ayarla derlenen vitrin sitesi + yayın kılavuzu.
+- Çıktı: `projeler/magaza-sitesi/` (`YAYIN.md`, `cikti/site.zip`, `cikti/listing-brochure.zip`, `cikti/chrome-store/`) · test 4/4.

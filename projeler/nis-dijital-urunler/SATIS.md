@@ -42,3 +42,11 @@ Stop rebuilding exposés in Canva. Open any listing, click once, and get a two-p
 - "Price on request" option for off-market listings
 - No account, no servers: runs entirely in your browser
 **Hedef kanallar:** LinkedIn (lüks emlak danışmanları), IVD/RDM üyeleri, Engel & Völkers / Sotheby's franchise danışmanları, Facebook emlakçı grupları.
+
+## 4) LP Ledger — Private Markets Portfolio (PWA)
+**EN:** Your private-markets portfolio, without the spreadsheet. Log capital calls, distributions and NAVs for every fund, co-invest and SPV; see IRR, TVPI, DPI, unfunded commitments, upcoming calls and your J-curve — encrypted on your own device. No account, no cloud.
+**DE:** Ihr Private-Markets-Portfolio ohne Excel. Capital Calls, Ausschüttungen und NAVs je Fonds, Co-Invest und SPV erfassen; IRR, TVPI, DPI, offene Zusagen, anstehende Calls und J-Kurve — verschlüsselt auf Ihrem Gerät.
+Fiyat: ücretsiz 2 fon · Pro 79 € tek sefer (alternatif: 9 €/ay). Hedef kanal: LinkedIn family-office grupları, Show HN, r/fatFIRE.
+
+## 5) Basılabilir defterler
+Liste metinleri, etiketler ve fiyatlar: `projeler/koleksiyoner-defterleri/RAPOR.md`. Paket: 3'ü bir arada 39 €.

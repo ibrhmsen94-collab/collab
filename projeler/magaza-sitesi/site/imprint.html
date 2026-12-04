@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="de" data-l="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex">
+<title>Impressum — {{brand}}</title><link rel="stylesheet" href="styles.css"><link rel="icon" href="favicon.svg"></head>
+<body><div class="wrap"><header><a class="logo" href="./">{{brand}}</a></header>
+<main class="legal">
+<h1>Impressum</h1>
+<h2>Angaben gemäß § 5 DDG</h2>
+<p>{{imprint.name}}<br>{{imprint.street}}<br>{{imprint.city}}<br>{{imprint.country}}</p>
+<h2>Kontakt</h2>
+<p>E-Mail: <a href="mailto:{{contactEmail}}">{{contactEmail}}</a></p>
+<p data-need="imprint.vatId">Umsatzsteuer-ID gemäß § 27a UStG: {{imprint.vatId}}</p>
+<h2>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
+<p>{{imprint.name}}, Anschrift wie oben</p>
+<h2>Verbraucherstreitbeilegung</h2>
+<p>Wir sind nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
+</main>
+<footer><span>© {{year}} {{brand}}</span><a href="./">Home</a><a href="privacy.html">Datenschutz</a></footer></div></body></html>

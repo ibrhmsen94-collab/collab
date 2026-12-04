@@ -1,0 +1,1 @@
+{"name":"magaza-sitesi","private":true,"type":"module","scripts":{"build":"node build.mjs && node cws-assets.mjs","test":"node build.mjs && node tests/site.test.mjs"}}

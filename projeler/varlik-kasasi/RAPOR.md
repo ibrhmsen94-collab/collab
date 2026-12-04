@@ -44,3 +44,7 @@ Analizdeki #1 Saat Kasası, #2 Sanat Defteri, #3 Şarap Olgunluk, #6 Klasik Ara�
 - iOS ana ekran widget'ı PWA ile yapılamaz; yerel SwiftUI/WidgetKit sürümü Xcode gerektirir.
 - Piyasa değeri otomatik çekilmez. Chrono24 ve Wine-Searcher API'leri ücretli/kapalı; değer kullanıcı girişiyle tutulur.
 - Parola unutulursa veri kurtarılamaz (bilinçli tasarım).
+
+## Pro sürüm (lisans)
+Ayar `config.js` (veya `magaza-sitesi/store.config.json` üzerinden). Varsayılan `provider: 'none'` = her şey ücretsiz. Ayrıntı: `../ortak/RAPOR.md`, yayın: `../magaza-sitesi/YAYIN.md`.
+- Ücretsiz: 10 parça · Pro: sınırsız, sigorta raporu, CSV içe aktarma. Yeni türler: alkollü içki ve puro (adet/vintage). Test: `tests/e2e-pro.mjs` (Lemon Squeezy).
