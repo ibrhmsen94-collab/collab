@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GitHub Tam Yetki</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday-work: clear, step by step, friendly but exact
+   IDEA GitHub's own settings screens, redrawn small, with the exact button circled
+   PICTURE live test board (what works now) + a mini screen per step showing where to click
+   COLOUR GitHub white/#0d1117, ink, green #1f883d action, blue #0969da links, coral #fd5d3a click ring
+   TYPE Mona Sans 800 titles + Mona Sans text
+   LAYOUT top: title + progress left, test board right; then one column of steps (text left, mini screen right); phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1117);--ink:light-dark(#1f2328,#e6edf3);--mut:light-dark(#59636e,#9198a1);--line:light-dark(#d1d9e0,#30363d);--panel:light-dark(#f6f8fa,#151b23);--green:light-dark(#1f883d,#2ea043);--blue:light-dark(#0969da,#4493f8);--red:light-dark(#cf222e,#f85149);--amber:light-dark(#9a6700,#d29922);--hit:#fd5d3a;--top:light-dark(#f6f8fa,#010409)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Mona Sans",-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;overflow-x:clip}
+a{color:var(--blue)}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.head{background:var(--top);border-bottom:1px solid var(--line)}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(20px,3vw,48px);align-items:start}
+h1{font-size:clamp(32px,4.4vw,50px);line-height:1.05;letter-spacing:-.02em;font-weight:800;margin:0 0 14px;text-wrap:balance}
+h2{font-size:clamp(24px,2.6vw,32px);line-height:1.1;letter-spacing:-.01em;margin:0 0 6px;font-weight:800}
+h3{font-size:20px;line-height:1.25;margin:0 0 6px}
+p{margin:0 0 12px}
+.lead{font-size:17px;color:var(--mut);max-width:60ch}
+.prog{margin:22px 0 10px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
+.meter{height:12px;background:var(--line);border-radius:6px;overflow:hidden;margin:10px 0 6px}
+.meter i{display:block;height:100%;width:0;background:var(--green);transition:width .4s}
+.big{font-size:clamp(30px,4vw,44px);font-weight:800;line-height:1}
+.board{border:1px solid var(--line);border-radius:12px;background:var(--bg);overflow:hidden}
+.board h3{padding:12px 16px;margin:0;border-bottom:1px solid var(--line);background:var(--panel);font-size:16px}
+.tests{list-style:none;margin:0;padding:6px 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.tests li{display:flex;gap:8px;align-items:flex-start;padding:5px 16px;font-size:14px;line-height:1.35}
+.dot{flex:none;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800;color:#fff;margin-top:1px}
+.ok{background:var(--green)}.no{background:var(--red)}.wa{background:var(--amber)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;padding:10px 16px;border-top:1px solid var(--line);font-size:13px;color:var(--mut)}
+.legend span{display:flex;gap:6px;align-items:center}
+.nav{display:flex;gap:8px;overflow-x:auto;padding:12px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg)}
+@media(min-width:900px){.nav{position:sticky;top:0;z-index:5}}
+.nav a{flex:none;font-size:14px;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:20px;padding:6px 12px;white-space:nowrap}
+.nav a.d{background:var(--green);border-color:var(--green);color:#fff}
+.step{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,3vw,40px);padding:28px 0;border-top:1px solid var(--line)}
+.step:first-child{border-top:0}
+.sh{display:flex;gap:12px;align-items:flex-start}
+.ck{flex:none;width:30px;height:30px;margin:2px 0 0;accent-color:var(--green);cursor:pointer}
+.who{display:inline-block;font-size:13px;font-weight:600;border-radius:12px;padding:1px 9px;margin-left:4px;vertical-align:2px;border:1px solid var(--line);color:var(--mut)}
+.why{color:var(--mut)}
+ol.path{margin:8px 0 12px;padding-left:22px}
+ol.path li{margin:4px 0}
+kbd{font:600 14px/1.5 "Mona Sans",sans-serif;overflow-wrap:anywhere;background:var(--panel);border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:1px 6px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.opts{display:grid;gap:8px;margin:10px 0}
+.opt{border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:15px}
+.opt.rec{border-color:var(--green);background:color-mix(in srgb,var(--green) 8%,var(--bg))}
+.opt b.tag{display:inline-block;font-size:12px;background:var(--green);color:#fff;border-radius:10px;padding:1px 8px;margin-left:6px}
+.warn{border-left:4px solid var(--amber);background:color-mix(in srgb,var(--amber) 10%,var(--bg));padding:10px 12px;border-radius:0 8px 8px 0;font-size:15px;margin:10px 0}
+/* mini GitHub screens */
+.win{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg);box-shadow:0 8px 24px -16px rgba(0,0,0,.4);font-size:13px;line-height:1.4;align-self:start}
+.url{display:flex;gap:6px;align-items:center;padding:8px 10px;background:var(--panel);border-bottom:1px solid var(--line)}
+.url i{width:9px;height:9px;border-radius:50%;background:var(--line)}
+.url span{flex:1;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:2px 8px;color:var(--mut);overflow-wrap:anywhere;font-size:12px}
+.scr{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr)}
+.scr.full{grid-template-columns:minmax(0,1fr)}
+.side{border-right:1px solid var(--line);padding:8px 0}
+.side div{padding:4px 10px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.side .g{font-size:11px;font-weight:600;padding-top:8px}
+.side .on{color:var(--ink);font-weight:600;box-shadow:inset 3px 0 var(--hit);background:var(--panel)}
+.main{padding:12px;display:grid;gap:8px;align-content:start}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.btn{display:inline-block;border:1px solid var(--line);background:var(--panel);border-radius:6px;padding:4px 10px;font-weight:600;white-space:nowrap}
+.btn.gr{background:var(--green);border-color:var(--green);color:#fff}
+.btn.rd{color:var(--red)}
+.rad{display:inline-block;width:12px;height:12px;border-radius:50%;border:2px solid var(--mut);vertical-align:-1px;margin-right:4px}
+.rad.on{border:4px solid var(--blue)}
+.cb{display:inline-block;width:12px;height:12px;border-radius:3px;border:2px solid var(--mut);vertical-align:-1px;margin-right:4px}
+.cb.on{background:var(--blue);border-color:var(--blue)}
+.fld{border:1px solid var(--line);border-radius:6px;padding:4px 8px;color:var(--mut)}
+.t{font-weight:600}
+.hit{position:relative;outline:3px solid var(--hit);outline-offset:3px;border-radius:6px}
+.n{position:absolute;top:-12px;right:-12px;width:20px;height:20px;border-radius:50%;background:var(--hit);color:#fff;font-size:12px;font-weight:800;display:grid;place-items:center;z-index:1}
+@media (prefers-reduced-motion:no-preference){.hit{animation:pulse 2s ease-in-out infinite}}
+@keyframes pulse{50%{outline-color:color-mix(in srgb,var(--hit) 35%,transparent)}}
+.foot{background:var(--panel);border-top:1px solid var(--line);font-size:15px;color:var(--mut)}
+@media(max-width:860px){.hero,.step{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.tests{grid-template-columns:minmax(0,1fr)}.scr{grid-template-columns:minmax(0,7em) minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header class="head band"><div class="wrap hero">
+  <div>
+    <h1>GitHub'da tam yetki: 11 adımda bilgisayardaki gibi çalış</h1>
+    <p class="lead">İzinleri gerçek işlemlerle test ettim. Okuma, yazma, PR ve issue çalışıyor. Bazı kapılar ise kapalı: bir kısmını sen açabilirsin, bir kısmını Claude platformu kilitli tutuyor. Her adımda nereye tıklayacağın turuncu halkayla gösteriliyor; bitirdiğin adımı tikle.</p>
+    <div class="prog">
+      <div class="row" style="justify-content:space-between"><span class="big" id="pc">0/11</span><span class="why" id="pt">adım tamam</span></div>
+      <div class="meter"><i id="pm"></i></div>
+      <span class="why" style="font-size:14px">Tikler bu cihazda saklanır.</span>
+    </div>
+  </div>
+  <div class="board">
+    <h3>Test sonucu: 4 Aralık, collab deposu</h3>
+    <ul class="tests" id="tests"></ul>
+    <div class="legend"><span><i class="dot ok">✓</i>çalışıyor</span><span><i class="dot wa">!</i>sen açabilirsin</span><span><i class="dot no">×</i>platform kilidi, değişmez</span></div>
+  </div>
+</div></header>
+<nav class="nav" id="nav"></nav>
+<main class="band"><div class="wrap" id="steps"></div></main>
+<footer class="foot band"><div class="wrap">
+  <h2 style="color:var(--ink)">Kilitli kalanlar için yol</h2>
+  <p><b>Release oluşturma ve dosya ekleme</b>, <b>secret okuma/yazma</b>, <b>webhook</b>, <b>ortak çalışan ekleme</b> ve <b>Pages</b> bu bulut oturumlarında Claude için kapalı. Hiçbir ayar bunu açmıyor. Bu işler için: büyük dosyaları sen Releases'e yüklersin ya da ben depoya commit ederim; secret'ları sen girersin, ben neyi nereye yazacağını hazırlarım. Bilgisayarındaki Claude Code (Adım 9) bu kilitlere takılmaz, çünkü kendi GitHub girişini kullanır.</p>
+  <p>Hiçbir anahtarı veya şifreyi sohbete yapıştırma. Hepsi GitHub'daki kutulara girilir.</p>
+</div></footer>
+<script>
+{
+const T=[
+ ["ok","Depoyu indirme (clone/fetch)"],["ok","Dosya okuma"],["ok","Commit + push (claude/* dalları)"],["ok","PR açma, okuma, yorum"],
+ ["ok","Issue açma, yorum, kapatma"],["ok","Workflow elle tetikleme"],["ok","Actions kayıtlarını okuma"],["ok","Zamanlanmış görev oluşturma"],
+ ["wa","PR birleştirme (otomatik mod engeller)"],["wa","Dal silme (otomatik mod engeller)"],["wa","Dependabot uyarıları (kapalı)"],["wa","Kod/secret taraması (kapalı)"],
+ ["no","Release oluşturma + dosya yükleme"],["no","Actions secrets okuma/yazma"],["no","Webhook, collaborator, Pages"],["no","Başka depoları listeleme"]];
+const tests=document.getElementById('tests');
+tests.innerHTML=T.map(([c,t])=>`<li><i class="dot ${c}">${c=='ok'?'✓':c=='wa'?'!':'×'}</i>${t}</li>`).join('');
+
+const side=(items,on)=>`<div class="side">${items.map(x=>x.startsWith('#')?`<div class="g">${x.slice(1)}</div>`:`<div class="${x==on?'on':''}">${x}</div>`).join('')}</div>`;
+const H=(n,html)=>`<span class="hit"><span class="n">${n}</span>${html}</span>`;
+const win=(url,body,sd)=>`<div class="win" aria-hidden="true"><div class="url"><i></i><i></i><i></i><span>${url}</span></div><div class="scr ${sd?'':'full'}">${sd||''}<div class="main">${body}</div></div></div>`;
+const RS=['General','#Access','Collaborators','#Code and automation','Branches','Rules','Actions','Webhooks','Environments','Pages','#Security','Advanced Security','Secrets and variables'];
+const repo='github.com/ibrhmsen94-collab/collab';
+
+const S=[
+{id:'baglan',t:'GitHub hesabını Claude\'a bağla',who:'Sen',pre:1,
+ why:'Claude\'un senin adına GitHub\'a erişmesinin ilk şartı. Kontrol ettim: zaten bağlı, push çalışıyor. Sadece doğrulamak için bak.',
+ path:['<a href="https://claude.ai/connect-github">claude.ai/connect-github</a> adresini aç','GitHub satırında <kbd>Connected</kbd> yazıyorsa tamam','Yazmıyorsa <kbd>Connect</kbd> → GitHub\'da <kbd>Authorize Claude</kbd>'],
+ mock:win('claude.ai/connect-github',`<div class="t">Bağlantılar</div><div class="row" style="justify-content:space-between;border:1px solid var(--line);border-radius:8px;padding:8px"><span class="t">GitHub</span>${H(1,'<span class="btn gr">Connect</span>')}</div><div class="why">Bağlıysa burada "Connected" görünür</div>`)},
+{id:'app',t:'Claude uygulamasına tüm depolara erişim ver',who:'Sen',
+ why:'Şu an yalnızca collab deposu görünüyor. "All repositories" seçersen yeni açtığın her depoda da hemen çalışabilirim; tekrar ayar gerekmez.',
+ path:['<a href="https://github.com/settings/installations">github.com/settings/installations</a> aç','<kbd>Claude</kbd> satırında <kbd>Configure</kbd>','<b>Repository access</b> altında <kbd>All repositories</kbd> seç','En altta <kbd>Save</kbd>. Sarı "izin güncellemesi" uyarısı varsa <kbd>Review request</kbd> → <kbd>Accept</kbd>'],
+ opts:[['All repositories: her depo, yeni açılanlar dahil',1],['Only select repositories: sadece seçtiklerin; her yeni depoda buraya dönmen gerekir']],
+ mock:win('github.com/settings/installations',`<div class="row" style="justify-content:space-between"><span class="t">Claude</span>${H(1,'<span class="btn">Configure</span>')}</div><div class="t">Repository access</div><div>${H(2,'<span><i class="rad on"></i>All repositories</span>')}</div><div><i class="rad"></i>Only select repositories</div><div>${H(3,'<span class="btn gr">Save</span>')}</div>`,side(['#Integrations','Applications','Scheduled reminders','#Code, planning','Repositories','Codespaces'],'Applications'))},
+{id:'mod',t:'Claude oturumlarında "Auto" modunu kullan',who:'Sen',
+ why:'Auto modunda dosya düzenleme, komut, push gibi işleri sormadan yaparım. Bulut oturumlarında "Bypass" yok; en geniş seçenek Auto.',
+ path:['Claude uygulamasında yeni görev başlatırken mesaj kutusunun yanındaki mod menüsüne dokun','<kbd>Auto</kbd> seç (çalışan oturumda da değiştirilebilir)'],
+ mock:win('claude.ai/code',`<div class="fld" style="min-height:44px">Ne yapalım?</div><div class="row" style="justify-content:space-between"><span class="row">${H(1,'<span class="btn">Auto ▾</span>')}<span class="why">Accept edits · Plan · Auto</span></span><span class="btn gr">Gönder</span></div>`)},
+{id:'izin',t:'Engellenen işlemlere kalıcı izin ver',who:'Birlikte',
+ why:'Auto mod bile bazı işlemleri tek tek durduruyor: PR birleştirme, dal silme, zamanlanmış görev kurma/değiştirme, araç indirme. Bunları depodaki .claude/settings.json dosyasına izin olarak yazarsam bir daha sormaz. Dosyayı ben hazırlar, PR açarım; sen birleştirince devreye girer.',
+ path:['Bana sohbette hangi seçeneği istediğini yaz (örn. "izinler B")','Açtığım PR\'ı GitHub\'da aç → <kbd>Merge pull request</kbd> → <kbd>Confirm merge</kbd>','Yeni başlattığın oturumlardan itibaren geçerli'],
+ opts:[['A: Her şey serbest: merge, dal silme, görevler, indirme. En hızlısı ama silme de sorulmaz.'],['B: Merge, görev kurma ve indirme serbest; dal silme yine sorulsun',1],['C: Değişiklik yok, her seferinde sor']],
+ mock:win(repo+'/pull/…',`<div class="t">.claude/settings.json: izinler</div><div class="fld" style="font-family:ui-monospace,monospace;font-size:12px;overflow-wrap:anywhere">"allow": [ "mcp__…__create_trigger", "Bash(gh api -X PUT …/merge…)" ]</div><div>${H(1,'<span class="btn gr">Merge pull request</span>')}</div>`)},
+{id:'actions',t:'GitHub Actions\'a yazma izni ver',who:'Sen',
+ why:'Reels paylaşımı gibi otomasyonlar depoya kayıt yazıyor ve PR açabilmeli. Bu ayar kapalıysa sessizce başarısız olurlar.',
+ path:['Depoda <kbd>Settings</kbd> (üst sekmeler, en sağda)','Sol menü: <b>Actions</b> → <kbd>General</kbd>','Aşağı kaydır: <b>Workflow permissions</b> → <kbd>Read and write permissions</kbd>','<kbd>Allow GitHub Actions to create and approve pull requests</kbd> kutusunu işaretle','<kbd>Save</kbd>'],
+ mock:win(repo+'/settings/actions',`<div class="t">Workflow permissions</div><div><i class="rad"></i>Read repository contents permission</div><div>${H(1,'<span><i class="rad on"></i>Read and write permissions</span>')}</div><div>${H(2,'<span><i class="cb on"></i>Allow GitHub Actions to create and approve pull requests</span>')}</div><div>${H(3,'<span class="btn">Save</span>')}</div>`,side(RS,'Actions'))},
+{id:'guvenlik',t:'Ücretsiz güvenlik taramalarını aç',who:'Sen',
+ why:'Herkese açık depolarda ücretsiz. Açık bulunan paketleri haber verir ve düzeltme PR\'ı açar. Yanlışlıkla eklenen bir anahtarı push anında durdurur. Haftalık denetimim de bu sonuçları okur.',
+ path:['Depo <kbd>Settings</kbd> → sol menü <b>Security</b> → <kbd>Advanced Security</kbd> (eski adı "Code security")','Şunların yanındaki <kbd>Enable</kbd> düğmesine bas: <b>Dependency graph</b>, <b>Dependabot alerts</b>, <b>Dependabot security updates</b>','<b>Secret Protection</b> ve <b>Push protection</b>: <kbd>Enable</kbd>','<b>Code scanning → CodeQL analysis</b>: <kbd>Set up</kbd> → <kbd>Default</kbd> → <kbd>Enable CodeQL</kbd>'],
+ mock:win(repo+'/settings/security_analysis',`<div class="row" style="justify-content:space-between"><span>Dependabot alerts</span>${H(1,'<span class="btn">Enable</span>')}</div><div class="row" style="justify-content:space-between"><span>Dependabot security updates</span><span class="btn">Enable</span></div><div class="row" style="justify-content:space-between"><span>Secret Protection</span>${H(2,'<span class="btn">Enable</span>')}</div><div class="row" style="justify-content:space-between"><span>CodeQL analysis</span>${H(3,'<span class="btn">Set up ▾</span>')}</div>`,side(RS,'Advanced Security'))},
+{id:'gorunur',t:'Depoyu gizli (private) yap',who:'Sen',
+ why:'Depo şu an herkese açık. Satmayı planladığın ürünlerin (Vault, Days, defterler, eklentiler) kaynak kodu da dahil her şey herkesin elinde. Sızan anahtar yok ama açık durmasının bir faydası da yok.',
+ path:['Depo <kbd>Settings</kbd> → <kbd>General</kbd> (sol menüde en üstte)','En aşağı kaydır: kırmızı <b>Danger Zone</b>','<kbd>Change visibility</kbd> → <kbd>Make private</kbd> → onay yazılarını oku, depo adını yazıp onayla'],
+ opts:[['Private: kod sadece sende. Actions için ayda 2000 ücretsiz dakika var (şu anki kullanım bunun çok altında). Dependabot yine ücretsiz.',1],['Public kal: secret ve kod taraması ücretsiz kalır ama kodun herkese açık olur']],
+ warn:'Private yapınca Adım 6\'daki secret ve CodeQL taraması ücretli plana geçer; Dependabot ücretsiz kalır. Önce 6\'yı aç, sonra karar ver.',
+ mock:win(repo+'/settings',`<div class="t" style="color:var(--red)">Danger Zone</div><div class="row" style="justify-content:space-between;border:1px solid var(--red);border-radius:8px;padding:8px"><span><b>Change repository visibility</b><br><span class="why">This repository is currently public.</span></span>${H(1,'<span class="btn rd">Change visibility</span>')}</div>`,side(RS,'General'))},
+{id:'secret',t:'Reels paylaşım anahtarlarını gir',who:'Sen + ben',
+ why:'Otomatik paylaşım bugüne kadar tek video yüklemedi, çünkü anahtarlar boş. Bu adım sadece otomatik paylaşım istiyorsan gerekli. Her platformun anahtarını nasıl alacağını sırayla birlikte yaparız.',
+ path:['Depo <kbd>Settings</kbd> → <b>Secrets and variables</b> → <kbd>Actions</kbd>','<kbd>New repository secret</kbd>','Name: <b>IG_USER_ID</b> gibi, Secret: değeri yapıştır → <kbd>Add secret</kbd>','Sırası: IG_USER_ID, IG_ACCESS_TOKEN · YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN · TT_CLIENT_KEY, TT_CLIENT_SECRET, TT_REFRESH_TOKEN · GH_PAT'],
+ opts:[['Sadece Instagram otomatik: en kolayı, 2 anahtar',1],['Üç platform otomatik: 8 anahtar + GH_PAT'],['Otomatik yok, Business Suite\'ten elle: workflow\'u kapatırım']],
+ mock:win(repo+'/settings/secrets/actions',`<div class="row" style="justify-content:space-between"><span class="t">Repository secrets</span>${H(1,'<span class="btn gr">New repository secret</span>')}</div><div>Name</div><div class="fld">${H(2,'<span>IG_ACCESS_TOKEN</span>')}</div><div>Secret</div><div class="fld">••••••••••••</div><div>${H(3,'<span class="btn gr">Add secret</span>')}</div>`,side(RS,'Secrets and variables'))},
+{id:'pc',t:'Bilgisayarı (MSI) bağla',who:'Sen',
+ why:'Telefondan başlattığın bir bulut oturumu bilgisayarındaki dosyalara ulaşabilir. Ayrıca bilgisayarda kendi GitHub girişinle çalışınca release ve secret kilitleri de kalkar. Şu an "Claude" klasörün paylaşılmıyor.',
+ path:['MSI\'da Claude masaüstü uygulamasını güncelle: menü → <kbd>Check for updates</kbd>','<kbd>Settings</kbd> → <kbd>Claude Code</kbd> → <kbd>Remote Control</kbd> açık olsun','<kbd>Add folder</kbd> → gizli olmayan bir klasör seç, örn. <b>C:\\Users\\…\\Projeler\\collab</b> (AppData veya nokta ile başlayan klasör olmaz)','Kolaylık için <b>GitHub Desktop</b> kur → <kbd>File</kbd> → <kbd>Clone repository</kbd> → collab'],
+ mock:win('Claude · Settings',`<div class="row" style="justify-content:space-between"><span class="t">Remote Control</span>${H(1,'<span class="btn gr">Açık ●</span>')}</div><div class="fld">C:\\Users\\…\\Projeler\\collab</div><div>${H(2,'<span class="btn">Add folder</span>')}</div>`,side(['General','Account','#Desktop app','Claude Code','Connectors'],'Claude Code'))},
+{id:'bildirim',t:'İletişim: bildirimleri ayarla',who:'Sen',
+ why:'Bir otomasyon bozulunca ya da PR açılınca telefonuna haber gelsin. Gereksiz e-postalar gelmesin.',
+ path:['Telefona <b>GitHub Mobile</b> uygulamasını kur ve giriş yap','<a href="https://github.com/settings/notifications">github.com/settings/notifications</a> → <b>Actions</b>: <kbd>Only notify for failed workflows</kbd>','Depo sayfasında sağ üst <kbd>Watch ▾</kbd> → <kbd>Custom</kbd> → <b>Pull requests</b>, <b>Issues</b>, <b>Releases</b> → <kbd>Apply</kbd>'],
+ mock:win(repo,`<div class="row" style="justify-content:flex-end">${H(1,'<span class="btn">👁 Watch ▾</span>')}<span class="btn">Fork</span><span class="btn">☆ Star</span></div><div class="fld"><i class="rad"></i>Participating<br><i class="rad"></i>All Activity<br>${H(2,'<span><i class="rad on"></i>Custom: <i class="cb on"></i>PRs <i class="cb on"></i>Issues <i class="cb on"></i>Releases</span>')}</div>`)},
+{id:'dosya',t:'Dosya yükle, indir: deneme yap',who:'Sen',
+ why:'GitHub\'ı bir bilgisayar klasörü gibi kullanabilirsin. Küçük dosyaları tarayıcıdan sürükleyip bırakırsın; büyük videolar için Releases kullanılır.',
+ path:['Yüklemek için: depo sayfası → <kbd>Add file ▾</kbd> → <kbd>Upload files</kbd> → sürükle → <kbd>Commit changes</kbd> (tarayıcıdan en fazla 25 MB/dosya)','İndirmek için: tek dosya: dosyayı aç → <kbd>⤓ Download raw</kbd> · tümü: yeşil <kbd>Code ▾</kbd> → <kbd>Download ZIP</kbd>','Büyük dosya (2 GB\'a kadar): sağdaki <b>Releases</b> → <kbd>Draft a new release</kbd> → dosyayı sürükle → <kbd>Publish</kbd>','Deneme: <b>projeler/</b> içine bir resim yükle, bana "yükledim" yaz; ben okuyup doğrulayayım'],
+ mock:win(repo,`<div class="row" style="justify-content:space-between"><span class="btn">main ▾</span><span class="row">${H(1,'<span class="btn">Add file ▾</span>')}${H(2,'<span class="btn gr">Code ▾</span>')}</span></div><div class="fld">⬆ Upload files<br>＋ Create new file</div><div class="fld" style="text-align:right">⤓ Download ZIP</div>`)}
+];
+let st={};try{st=JSON.parse(localStorage.getItem('ghyetki')||'{}')}catch(e){}
+S.forEach(s=>{if(s.pre&&st[s.id]===undefined)st[s.id]=true});
+const box=document.getElementById('steps');
+box.innerHTML=S.map((s,i)=>`<section class="step" id="${s.id}">
+ <div><div class="sh"><input type="checkbox" class="ck" id="c-${s.id}" data-id="${s.id}" aria-label="Adım ${i+1} tamam"><div><h2>${i+1}. ${s.t}</h2><span class="who">${s.who}</span></div></div>
+ <p class="why" style="margin-top:10px">${s.why}</p>
+ ${s.opts?`<div class="opts">${s.opts.map(o=>`<div class="opt ${o[1]?'rec':''}">${o[0]}${o[1]?'<b class="tag">Benim seçimim</b>':''}</div>`).join('')}</div>`:''}
+ <ol class="path">${s.path.map(p=>`<li>${p}</li>`).join('')}</ol>
+ ${s.warn?`<div class="warn">${s.warn}</div>`:''}
+ </div>${s.mock}</section>`).join('');
+const nav=document.getElementById('nav');
+function upd(){
+ const n=S.filter(s=>st[s.id]).length;
+ document.getElementById('pc').textContent=n+'/'+S.length;
+ document.getElementById('pt').textContent=n==S.length?'hepsi tamam':'adım tamam';
+ document.getElementById('pm').style.width=(n/S.length*100)+'%';
+ nav.innerHTML=S.map((s,i)=>`<a href="#${s.id}" class="${st[s.id]?'d':''}">${st[s.id]?'✓ ':''}${i+1}. ${s.t.split(' ').slice(0,3).join(' ')}</a>`).join('');
+ S.forEach(s=>{document.getElementById('c-'+s.id).checked=!!st[s.id]});
+ try{localStorage.setItem('ghyetki',JSON.stringify(st))}catch(e){}
+}
+box.addEventListener('change',e=>{const id=e.target.dataset.id;if(id){st[id]=e.target.checked;upd()}});
+upd();
+}
+</script>
+</body>
+</html>
