@@ -43,3 +43,4 @@ node uret.mjs 2026-11-25 --taslak # hızlı önizleme
 - 2026-12-07 — Satürn ve halkaları — BITTI (toplu üretim, gerçek fotoğraflı şablon, galeride)
 - 2026-12-08 — Amazon yağmur ormanı — BITTI (toplu üretim, gerçek fotoğraflı şablon, galeride)
 - 2026-12-05 — [Haber] kanal kuruldu: `kanallar/haber/`, Facebook Sayfa Reels paylaşımı eklendi (secret bekleniyor: FB_PAGE_ID, FB_PAGE_TOKEN) — DEVAM
+- 2026-12-05 — [Haber] Nvidia CEO Senato oturumu (çip kaçakçılığı) — BITTI (galeri: haber-2026-12-05)
