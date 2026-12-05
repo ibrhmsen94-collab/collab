@@ -1,11 +1,13 @@
-name: Reels paylaş (YouTube, Instagram, TikTok)
+name: Reels paylaş (YouTube, Instagram, TikTok, Facebook)
 
 on:
   # ABD Doğu saati (ET) prime time — kış saati (UTC-5):
   #   17:00 UTC = 12:00 ET → normal Reel (EN)
   #   00:00 UTC = 19:00 ET → GTA 6 (EN)
-  # Mart'ta ABD yaz saatine (UTC-4) geçince: "0 16 * * *" ve "0 23 * * *" yap.
+  #   13:00 UTC = 08:00 ET → Günün haberi (EN)
+  # Mart'ta ABD yaz saatine (UTC-4) geçince: "0 16 * * *", "0 23 * * *" ve "0 12 * * *" yap.
   schedule:
+    - cron: "0 13 * * *"
     - cron: "0 17 * * *"
     - cron: "0 0 * * *"
   workflow_dispatch:
@@ -14,7 +16,7 @@ on:
         description: "Paylaşılacak gün (YYYY-MM-DD)"
         required: true
       kanal:
-        description: "Kanal (boş = günlük reels, gta6 = GTA 6)"
+        description: "Kanal (boş = günlük reels, gta6 = GTA 6, haber = günün haberi)"
         required: false
         default: ""
       kuru:
@@ -59,7 +61,11 @@ jobs:
           if [ -n "$ZAMANLAMA" ]; then
             # Planlı çalışma: ABD Doğu saatine göre bugünün videosu
             GUN_ET=$(TZ=America/New_York date +%Y-%m-%d)
-            if [ "$ZAMANLAMA" = "0 0 * * *" ]; then echo "liste=gta6:${GUN_ET}" >> "$GITHUB_OUTPUT"; else echo "liste=:${GUN_ET}" >> "$GITHUB_OUTPUT"; fi
+            case "$ZAMANLAMA" in
+              "0 0 * * *"|"0 23 * * *") echo "liste=gta6:${GUN_ET}" >> "$GITHUB_OUTPUT" ;;
+              "0 13 * * *"|"0 12 * * *") echo "liste=haber:${GUN_ET}" >> "$GITHUB_OUTPUT" ;;
+              *) echo "liste=:${GUN_ET}" >> "$GITHUB_OUTPUT" ;;
+            esac
           elif [ -n "$GIRDI" ]; then
             echo "liste=${KANAL_GIRDI}:${GIRDI}" >> "$GITHUB_OUTPUT"
           else
@@ -87,11 +93,14 @@ jobs:
           TT_CLIENT_KEY: ${{ secrets.TT_CLIENT_KEY }}
           TT_CLIENT_SECRET: ${{ secrets.TT_CLIENT_SECRET }}
           TT_REFRESH_TOKEN: ${{ secrets.TT_REFRESH_TOKEN }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
         run: |
           set +e; kod=0
           for kt in $LISTE; do
             export KANAL="${kt%%:*}"; t="${kt#*:}"
             echo "== ${KANAL:-gunluk} $t"
+            if [ ! -f "${KANAL:+kanallar/$KANAL/}icerik/$t.json" ]; then echo "::warning::${KANAL:-gunluk} $t için video yok, atlandı"; continue; fi
             if [ "$KURU" = "true" ]; then node paylas/index.mjs "$t" --kuru; else node paylas/index.mjs "$t" || kod=1; fi
           done
           exit $kod

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
-// Günün TR+EN videolarını YouTube, Instagram ve TikTok'a (aynı hesaplara) yükler.
+// Günün TR+EN videolarını YouTube, Instagram, TikTok ve Facebook Sayfası'na (aynı hesaplara) yükler.
 // Kullanım: node paylas/index.mjs [TARIH] [--kuru]   (--kuru: hiçbir şey yüklemez, planı yazdırır)
-// Ortam: YT_CLIENT_ID YT_CLIENT_SECRET YT_REFRESH_TOKEN | IG_USER_ID IG_ACCESS_TOKEN | TT_CLIENT_KEY TT_CLIENT_SECRET TT_REFRESH_TOKEN
+// Ortam: YT_CLIENT_ID YT_CLIENT_SECRET YT_REFRESH_TOKEN | IG_USER_ID IG_ACCESS_TOKEN | TT_CLIENT_KEY TT_CLIENT_SECRET TT_REFRESH_TOKEN | FB_PAGE_ID FB_PAGE_TOKEN
 // Eksik kimlikli platform atlanır. Sonuç cikti/TARIH/PAYLASIM-DURUM.json'a yazılır; başarıyla yüklenen tekrar yüklenmez.
 // Yenilenen tokenlar YENI_IG_TOKEN / YENI_TT_REFRESH dosyalarına yazılır (Action bunları GitHub Secrets'a geri kaydeder).
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
@@ -20,6 +20,7 @@ export function plan(env, durum) {
     youtube: !!(env.YT_CLIENT_ID && env.YT_CLIENT_SECRET && env.YT_REFRESH_TOKEN),
     instagram: !!(env.IG_USER_ID && env.IG_ACCESS_TOKEN),
     tiktok: !!(env.TT_CLIENT_KEY && env.TT_CLIENT_SECRET && env.TT_REFRESH_TOKEN),
+    facebook: !!(env.FB_PAGE_ID && env.FB_PAGE_TOKEN),
   };
   const isler = [];
   for (const p of Object.keys(hazir)) for (const d of DILLER) {
@@ -61,6 +62,8 @@ async function main() {
           catch (e) { console.warn("Instagram token yenilenemedi, mevcut token kullanılıyor:", e.message); }
         }
         sonuc = await P.instagramYukle(tok.ig, env.IG_USER_ID, video, M.instagram(ic, i.d));
+      } else if (i.p === "facebook") {
+        sonuc = await P.facebookYukle(env.FB_PAGE_TOKEN, env.FB_PAGE_ID, video, M.facebook(ic, i.d));
       } else {
         if (!tok.tt) { tok.tt = await P.tiktokToken(env); if (tok.tt.refresh) writeFileSync(join(KOK, "YENI_TT_REFRESH"), tok.tt.refresh); }
         sonuc = await P.tiktokYukle(tok.tt.access, video, M.tiktok(ic, i.d), env.TT_GIZLILIK || "PUBLIC_TO_EVERYONE");

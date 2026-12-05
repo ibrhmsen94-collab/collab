@@ -1,4 +1,4 @@
-# Otomatik paylaşım kurulumu (YouTube, Instagram, TikTok)
+# Otomatik paylaşım kurulumu (YouTube, Instagram, TikTok, Facebook)
 
 Her sabah yeni video `main` dalına geldiğinde GitHub Actions (`.github/workflows/reels-paylas.yml`)
 TR ve EN videoyu aynı hesaplara yükler. Gizli anahtarlar yalnızca **GitHub Secrets**'ta durur.
@@ -52,7 +52,23 @@ Uygulama "Development" modunda kalabilir; kendi hesabın için onay gerekmez. To
 8. Herkese açık paylaşım için uygulama sayfasından **Content Posting API audit** başvurusu yap. Onaya kadar TikTok
    hesabın **gizli** olmalı ve videolar "Sadece ben" yayınlanır.
 
+## 4. Facebook Sayfası (≈10 dk) — hemen herkese açık, Meta Business Suite'te görünür
+Ön koşul: bir Facebook Sayfan olmalı ve Instagram'daki `aiplus-reels` uygulaması kullanılabilir (aynı Meta uygulaması).
+1. developers.facebook.com → **My Apps → aiplus-reels → Use cases → Add** → **Manage everything on your Page** ekle.
+2. developers.facebook.com/tools/explorer → sağda **Meta App: aiplus-reels**, **User or Page: Get User Access Token**.
+   İzinler: `pages_show_list`, `pages_read_engagement`, `pages_manage_posts`, `publish_video` → **Generate Access Token** → Sayfanı seç, onayla.
+3. developers.facebook.com/tools/debug/accesstoken → tokenı yapıştır → **Debug** → altta **Extend Access Token** → çıkan uzun ömürlü tokenı kopyala.
+4. Graph API Explorer'a geri dön, bu uzun ömürlü tokenı Access Token kutusuna yapıştır, sorgu: `me/accounts` → **Submit**.
+   Sayfanın satırındaki `access_token` (süresiz Sayfa tokenı) → `FB_PAGE_TOKEN`, `id` → `FB_PAGE_ID` secret'ları.
+Uygulama "Development" modunda kalabilir; kendi Sayfan için onay gerekmez. Videolar Sayfa'da Reel olarak yayınlanır
+ve Meta Business Suite → İçerik bölümünde görünür.
+
 ---
+
+## Paylaşım saatleri (ABD Doğu, yalnızca EN)
+- 08:00 ET (Berlin 14:00) → günün haberi (`kanallar/haber/`)
+- 12:00 ET (Berlin 18:00) → günün bilgisi
+- 19:00 ET (Berlin 01:00) → GTA 6
 
 ## Deneme
 GitHub → **Actions → Reels paylaş → Run workflow** → tarih `2026-11-27`, **kuru** işaretli → hangi platformların hazır

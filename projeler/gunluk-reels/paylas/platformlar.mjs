@@ -1,4 +1,4 @@
-// Resmî API istemcileri: YouTube Data API v3, Instagram API (Instagram Login), TikTok Content Posting API.
+// Resmî API istemcileri: YouTube Data API v3, Instagram API (Instagram Login), TikTok Content Posting API, Facebook Sayfa Reels API.
 // Tüm gizli değerler ortam değişkeninden (GitHub Secrets) gelir; hiçbiri loglanmaz.
 import { readFileSync, statSync } from "node:fs";
 
@@ -102,4 +102,31 @@ export async function tiktokYukle(token, dosya, baslik, tercih = "PUBLIC_TO_EVER
     if (s === "FAILED") throw new Error(`TikTok yayın hatası: ${st.data?.fail_reason}`);
   }
   return { id: ini.data.publish_id, gizlilik, not: "işleniyor" };
+}
+
+// ---------- Facebook Sayfası Reels (graph.facebook.com) — Meta Business Suite'te sayfanın gönderisi olarak görünür ----------
+const FB = "https://graph.facebook.com/v23.0";
+
+export async function facebookYukle(sayfaToken, sayfaId, dosya, aciklama) {
+  const boyut = statSync(dosya).size;
+  const t = encodeURIComponent(sayfaToken);
+  const { json: bas } = await istek(`${FB}/${sayfaId}/video_reels`, {
+    method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body: new URLSearchParams({ upload_phase: "start", access_token: sayfaToken }),
+  }, "Facebook başlat");
+  await istek(bas.upload_url || `https://rupload.facebook.com/video-upload/v23.0/${bas.video_id}`, {
+    method: "POST", headers: { Authorization: `OAuth ${sayfaToken}`, offset: "0", file_size: String(boyut) }, body: readFileSync(dosya),
+  }, "Facebook yükle");
+  await istek(`${FB}/${sayfaId}/video_reels`, {
+    method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body: new URLSearchParams({ upload_phase: "finish", video_id: bas.video_id, video_state: "PUBLISHED", description: aciklama, access_token: sayfaToken }),
+  }, "Facebook yayınla");
+  for (let i = 0; i < 40; i++) {
+    await bekle(10000);
+    const { json } = await istek(`${FB}/${bas.video_id}?fields=status&access_token=${t}`, {}, "Facebook durum");
+    const st = json.status || {};
+    if (st.video_status === "error" || st.processing_phase?.status === "error") throw new Error(`Facebook işleme hatası: ${JSON.stringify(st).slice(0, 300)}`);
+    if (st.publishing_phase?.status === "complete" || st.video_status === "ready") return { id: bas.video_id, url: `https://www.facebook.com/reel/${bas.video_id}` };
+  }
+  return { id: bas.video_id, not: "işleniyor" };
 }

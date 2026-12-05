@@ -22,6 +22,18 @@ test("Instagram ve TikTok metni ≤2200 karakter, etiketli", () => {
   }
 });
 
+test("Facebook metni ≤5000 karakter, kaynaklı ve etiketli", () => {
+  for (const d of ["tr", "en"]) {
+    const m = M.facebook(ic, d);
+    assert.ok(m.length <= 5000 && m.includes("#") && m.includes(ic.kaynaklar[0]));
+  }
+});
+
+test("plan: Facebook kimliği varsa yüklenir", () => {
+  const p = plan({ FB_PAGE_ID: "1", FB_PAGE_TOKEN: "t" }, {});
+  assert.equal(p.find((x) => x.k === "facebook-en").p, "facebook");
+});
+
 test("uzun metin kesilir", () => {
   const uzun = structuredClone(ic);
   uzun.tr.aciklama = "x".repeat(5000);
@@ -37,5 +49,6 @@ test("plan: kimliği olmayan platform atlanır, paylaşılmış olan tekrar yük
   assert.equal(k["tiktok-en"].atla, "kimlik bilgisi yok");
   assert.equal(k["instagram-tr"].atla, "zaten paylaşıldı");
   assert.equal(k["instagram-en"].p, "instagram");
-  assert.equal(p.length, 6);
+  assert.equal(k["facebook-en"].atla, "kimlik bilgisi yok");
+  assert.equal(p.length, 8);
 });

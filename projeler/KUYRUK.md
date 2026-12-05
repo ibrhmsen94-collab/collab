@@ -52,6 +52,12 @@ Yeni proje eklemek için aşağıdaki şablonu kopyala. Ajan `BEKLIYOR` olanlar�
 - Teknoloji: gunluk-reels hattı, `KANAL=gta6` (veriler `projeler/gunluk-reels/kanallar/gta6/`).
 - Bitti sayılır: o günün iki videosu galeride + push ile GitHub Actions paylaşımı tetiklenmiş.
 
+## gunun-haberi
+- Durum: DEVAM (sürekli; her gün 11:37 Berlin zamanlanmış görev — bkz. projeler/gunluk-reels/kanallar/haber/GOREV.md)
+- Amaç: Her gün günün en önemli haberini TR+EN dikey video yapıp 08:00 ET'de EN olarak YouTube, Instagram, TikTok ve Facebook Sayfası'nda paylaşmak.
+- Teknoloji: gunluk-reels hattı, `KANAL=haber`.
+- Bitti sayılır: o günün videosu galeride ve push edilmiş; paylaşımı `reels-paylas.yml` 13:00 UTC'de yapar.
+
 ## dil-ogren
 - Durum: BITTI (anahtarlar/yayın kullanıcıda; bkz. projeler/dil-ogren/RAPOR.md → ENGEL)
 - Amaç: Maskotlu (Fino), yapay zekâ destekli, tüm platformlarda çalışan dil öğrenme uygulaması (LingoFox).

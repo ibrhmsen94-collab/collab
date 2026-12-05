@@ -24,3 +24,8 @@ export function tiktok(ic, dil) {
   const v = ic[dil];
   return kes(`${v.baslik} ${v.aciklama} ${[...v.etiketler.map(etiket), "#fyp"].join(" ")}`, 2200);
 }
+
+export function facebook(ic, dil) {
+  const v = ic[dil];
+  return kes([v.baslik, "", v.aciklama, "", v.kaynak, ...ic.kaynaklar, ...atif(ic), "", v.etiketler.map(etiket).join(" ")].join("\n"), 5000);
+}
