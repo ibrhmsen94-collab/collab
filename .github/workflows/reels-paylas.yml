@@ -100,7 +100,7 @@ jobs:
           for kt in $LISTE; do
             export KANAL="${kt%%:*}"; t="${kt#*:}"
             echo "== ${KANAL:-gunluk} $t"
-            if [ ! -f "${KANAL:+kanallar/$KANAL/}icerik/$t.json" ]; then echo "::warning::${KANAL:-gunluk} $t için video yok, atlandı"; continue; fi
+            if [ ! -f "${KANAL:+kanallar/$KANAL/}cikti/$t/reels-$t-en.mp4" ]; then echo "::warning::${KANAL:-gunluk} $t için video yok, atlandı"; continue; fi
             if [ "$KURU" = "true" ]; then node paylas/index.mjs "$t" --kuru; else node paylas/index.mjs "$t" || kod=1; fi
           done
           exit $kod
