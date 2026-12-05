@@ -54,7 +54,8 @@
       "teknoloji",
       "gününhaberi",
       "reels"
-    ]
+    ],
+    "gorselKaynak": "Görseller: Flickr (CC BY, CC BY-SA)"
   },
   "en": {
     "etiket": "DAILY NEWS",
@@ -99,6 +100,23 @@
       "tech",
       "dailynews",
       "reels"
-    ]
-  }
+    ],
+    "gorselKaynak": "Images: Flickr (CC BY, CC BY-SA)"
+  },
+  "gorseller": [
+    "https://live.staticflickr.com/8189/8111770801_58fd1580c0_b.jpg",
+    "https://live.staticflickr.com/3006/2743651210_61b11fa81c_b.jpg",
+    "https://live.staticflickr.com/3273/3025911233_fb4e7ace9f_b.jpg",
+    "https://live.staticflickr.com/2623/3983025093_2941e3a262_b.jpg",
+    "https://live.staticflickr.com/8018/7447867664_5f33c38285_b.jpg",
+    "https://live.staticflickr.com/7032/6614272657_491e9b50ae_b.jpg"
+  ],
+  "gorselAtif": [
+    "\"United State Capitol Building\" — Prayitno / Thank you for (12 millions +) view, CC BY 2.0 (https://www.flickr.com/photos/34128007@N04/8111770801)",
+    "\"United States Capitol Building, Washington, D.C.\" — Ken Lund, CC BY-SA 2.0 (https://www.flickr.com/photos/75683070@N00/2743651210)",
+    "\"Awaiting servers\" — bugeaters, CC BY 2.0 (https://www.flickr.com/photos/45778851@N00/3025911233)",
+    "\"wafer - 2\" — oskay, CC BY 2.0 (https://www.flickr.com/photos/17425845@N00/3983025093)",
+    "\"Army unveils RDECOM laboratory to improve agile acquisition process\" — U.S. Army Combat Capabilities Development Command, CC BY 2.0 (https://www.flickr.com/photos/34402227@N03/7447867664)",
+    "\"Container ship at Thamesport\" — suvodeb, CC BY 2.0 (https://www.flickr.com/photos/8706370@N02/6614272657)"
+  ]
 }
